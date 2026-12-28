@@ -967,6 +967,76 @@
     }
     #toast-box.show { opacity: 1; transform: translateY(0); }
 
+/* --- Member 3: Skill Assessment (Styled to VYORA Design System) --- */
+    .assessment-box {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .assessment-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--bg-forest-deep);
+    }
+    .question-description {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .option-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 9px;
+    }
+    .option-list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-ivory);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .option-list label:hover {
+      border-color: var(--bg-forest);
+      background: var(--surface-white);
+    }
+    .option-list input {
+      accent-color: var(--bg-forest-deep);
+      flex-shrink: 0;
+    }
+    .poll-row { margin-top: 14px; }
+    .poll-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+    .selected-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .selected-skills span {
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-ivory);
+      color: var(--bg-forest-deep);
+      border: 1px solid var(--border-subtle);
+    }
+
     @media print {
       body.dashboard-active { overflow: visible !important; height: auto !important; }
       .dashboard-shell { position: static !important; height: auto !important; overflow: visible !important; }
@@ -1074,7 +1144,7 @@
             </p>
             <div class="hero-ctas">
               <button class="btn btn-primary" onclick="VYORA_ROUTER.go('signup')">Start Your Journey</button>
-              <a href="#section-how" class="btn btn-secondary">Explore How It Works</a>
+              <button class="btn btn-secondary" onclick="enterDemoMode()">Explore Demo</button>
             </div>
           </div>
 
@@ -1354,9 +1424,7 @@
         <h1>Create your account</h1>
         <p>Start mapping your interests, skills, and career roadmap.</p>
       </div>
-      <div class="form-notice">
-        <strong>Frontend Demo Mode:</strong> Account creation is simulated in-session only.
-      </div>
+     
       <form id="signup-form" novalidate>
         <div class="form-group">
           <label class="form-label" for="signup-name">Full Name</label>
@@ -1389,6 +1457,81 @@
       <div class="auth-footer">
         Already have an account? <button type="button" onclick="VYORA_ROUTER.go('signin')">Sign In</button>
       </div>
+    </div>
+  </div>
+
+  <!-- FIRST-TIME STUDENT CONFIGURATION (ONBOARDING STEP 1) -->
+  <div id="view-onboarding" class="auth-view hidden">
+    <div class="auth-card" style="max-width: 640px;">
+      <div class="auth-header">
+        <span class="eyebrow">Step 1 of 2 &middot; First-Time Setup</span>
+        <h1>Configure your student profile</h1>
+        <p>Saved locally against your individual student account.</p>
+      </div>
+      <form id="onboarding-profile-form">
+        <div class="dash-grid-equal" style="margin-bottom:0;">
+          <div class="form-group"><label class="form-label" for="ob-degree">Degree / Program</label><input class="form-control" id="ob-degree" placeholder="e.g., B.E. Computer Engineering" required /></div>
+          <div class="form-group"><label class="form-label" for="ob-inst">Institution</label><input class="form-control" id="ob-inst" placeholder="Your college or university" required /></div>
+          <div class="form-group"><label class="form-label" for="ob-year">Year of Study</label><input class="form-control" id="ob-year" placeholder="e.g., Second Year" required /></div>
+          <div class="form-group"><label class="form-label" for="ob-qual">Highest Qualification</label><input class="form-control" id="ob-qual" placeholder="e.g., 12th / Diploma" required /></div>
+        </div>
+        <div class="form-group"><label class="form-label" for="ob-interests">Career Interests</label><input class="form-control" id="ob-interests" placeholder="e.g., UI Engineering, Data Analytics, Product" required /></div>
+        <div class="form-group"><label class="form-label" for="ob-tech">Technical Skills</label><input class="form-control" id="ob-tech" placeholder="e.g., HTML, CSS, JavaScript, Python" /></div>
+        <div class="form-group"><label class="form-label" for="ob-soft">Non-Technical Skills</label><input class="form-control" id="ob-soft" placeholder="e.g., Communication, Leadership, Design" /></div>
+        <div class="dash-grid-equal" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="ob-learn">Learning Preference</label>
+            <select class="form-control" id="ob-learn">
+              <option value="Hands-on projects">Hands-on projects</option>
+              <option value="Video & guided tutorials">Video &amp; guided tutorials</option>
+              <option value="Reading & documentation">Reading &amp; documentation</option>
+              <option value="Peer study & mentorship">Peer study &amp; mentorship</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label" for="ob-goal">Target Career Goal</label><input class="form-control" id="ob-goal" placeholder="e.g., Product & UX Engineer" required /></div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Save Profile &amp; Continue to Assessment</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- FIRST-TIME SKILL & INTEREST ASSESSMENT (ONBOARDING STEP 2) -->
+  <div id="view-onboarding-assessment" class="auth-view hidden">
+    <div class="auth-card" style="max-width: 600px;">
+      <div class="auth-header">
+        <span class="eyebrow">Step 2 of 2 &middot; Assessment</span>
+        <h1>Skill &amp; Interest Assessment</h1>
+        <p>Complete this check-in to generate your personalized career recommendations.</p>
+      </div>
+      <form id="onboarding-assessment-form">
+        <div class="form-group">
+          <label class="form-label" for="ob-q1">1. Which task energizes you most on a team project?</label>
+          <select class="form-control" id="ob-q1">
+            <option value="design">Designing clear layouts, interactions, and user flows</option>
+            <option value="tech">Architecting reliable code and solving engineering bugs</option>
+            <option value="data">Analyzing datasets to find measurable patterns</option>
+            <option value="business">Organizing timelines, scope, and team priorities</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ob-q2">2. Which skill would you most like to sharpen next?</label>
+          <select class="form-control" id="ob-q2">
+            <option value="design">Accessible design systems &amp; Figma</option>
+            <option value="tech">Modern frontend &amp; API engineering</option>
+            <option value="data">Python, SQL &amp; visualization</option>
+            <option value="research">User interviews &amp; usability testing</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ob-q3">3. Preferred working style?</label>
+          <select class="form-control" id="ob-q3">
+            <option value="hybrid">A mix of creative design and technical building</option>
+            <option value="deep">Deep individual problem-solving with code or data</option>
+            <option value="collab">Frequent collaboration with users and stakeholders</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Generate Recommendations &amp; Open Dashboard</button>
+      </form>
     </div>
   </div>
 
@@ -1482,14 +1625,14 @@
       libraryFilter: 'All',
       librarySearch: '',
       user: {
-        name: 'Arya Kadu',
-        email: 'arya.kadu@vyora.edu',
-        degree: 'B.E. Computer Engineering',
-        institution: 'Pune University (Demo)',
-        year: 'Third Year',
-        interests: 'UI Engineering, Product Strategy, Data Visualization',
-        skills: 'HTML/CSS, JavaScript, Figma, Python',
-        goal: 'Product & UX Engineer'
+        name: '',
+        email: '',
+        degree: '',
+        institution: '',
+        year: '',
+        interests: '',
+        skills: '',
+        goal: ''
       },
       assessmentCompleted: true,
       assessmentScore: { tech: 84, design: 88, data: 72, business: 64, research: 68 },
@@ -1532,6 +1675,49 @@
       settings: { emailDigest: true, milestoneReminders: true, showDemoNotice: true }
     };
 
+    /* SEPARATE EXAMPLE-BASED DEMO WORKSPACE (never saved to real user accounts) */
+    const DEMO_TEMPLATE = {
+      isDemo: true,
+      user: {
+        id: 'demo_workspace',
+        name: 'Sample Student',
+        email: 'demo@vyora.example',
+        degree: 'B.E. Computer Engineering',
+        institution: 'Sample Institute of Technology',
+        year: 'Third Year',
+        interests: 'UI Engineering, Product Strategy, Data Visualization',
+        skills: 'HTML/CSS, JavaScript, Figma, Python',
+        goal: 'Product & UX Engineer'
+      },
+      assessmentCompleted: true,
+      assessmentScore: { tech: 84, design: 88, data: 72, business: 64, research: 68 },
+      savedCareerIds: ['ux-eng', 'fe-dev'],
+      milestones: [
+        { id: 1, title: 'Complete VYORA Interest & Skill Assessment', term: 'Short-Term', date: 'Completed', done: true },
+        { id: 2, title: 'Build a responsive portfolio case study', term: 'Short-Term', date: 'Jan 2027', done: true },
+        { id: 3, title: 'Master accessible component patterns', term: 'Short-Term', date: 'Feb 2027', done: false },
+        { id: 4, title: 'Complete 2 usability testing sessions', term: 'Long-Term', date: 'Mar 2027', done: false }
+      ],
+      studioTasks: [
+        { id: 's1', title: 'Audit a web app for WCAG AA contrast', area: 'Accessibility', status: 'Done' },
+        { id: 's2', title: 'Design a responsive dashboard grid', area: 'UI Systems', status: 'In Progress' },
+        { id: 's3', title: 'Write SQL cohort analysis queries', area: 'Analytics', status: 'To Do' }
+      ]
+    };
+
+    function enterDemoMode() {
+      VYORA_STORE.setSession(null); // Never overwrite a real logged-in student
+      VYORA_STATE.isDemoMode = true;
+      VYORA_STATE.user = { ...DEMO_TEMPLATE.user };
+      VYORA_STATE.assessmentCompleted = DEMO_TEMPLATE.assessmentCompleted;
+      VYORA_STATE.assessmentScore = { ...DEMO_TEMPLATE.assessmentScore };
+      VYORA_STATE.savedCareerIds = [...DEMO_TEMPLATE.savedCareerIds];
+      VYORA_STATE.milestones = DEMO_TEMPLATE.milestones.map(m => ({ ...m }));
+      VYORA_STATE.studioTasks = DEMO_TEMPLATE.studioTasks.map(t => ({ ...t }));
+      showToast('Viewing example-based Demo Workspace.');
+      VYORA_ROUTER.go('dashboard');
+    }
+
     const FAQS_DATA = [
       { q: 'What is VYORA?', a: 'VYORA is a student career-navigation platform designed to help you reflect on your interests, understand your strengths, explore career paths, and build an organized roadmap.' },
       { q: 'Who can use VYORA?', a: 'College students, recent graduates, and anyone exploring career options alongside their degree can use VYORA.' },
@@ -1552,13 +1738,13 @@
         { id: 'assessment', name: 'Practice Arena' }
       ]},
       { label: 'ACADEMIC GROWTH', items: [
+        { id: 'assessment', name: 'Skill Assessment' },
         { id: 'mastery', name: 'Topic Mastery' },
         { id: 'progress', name: 'My Progress' },
         { id: 'reports', name: 'Report Cards' },
         { id: 'studio', name: 'Skill Studio' }
       ]},
       { label: 'COMMUNITY', items: [
-        { id: 'community', name: 'Student Community' },
         { id: 'saved', name: 'Shared Resources' }
       ]},
       { label: 'PERSONAL', items: [
@@ -1570,8 +1756,120 @@
     ];
 
     /* 2. ROUTER */
+    /* FRONTEND-ONLY localStorage ACCOUNT STORE */
+    const VYORA_STORE = {
+      ACCOUNTS_KEY: 'vyora_accounts_v1',
+      SESSION_KEY: 'vyora_active_user_id',
+
+      getAccounts() {
+        try { return JSON.parse(localStorage.getItem(this.ACCOUNTS_KEY)) || {}; }
+        catch { return {}; }
+      },
+      saveAccounts(map) {
+        localStorage.setItem(this.ACCOUNTS_KEY, JSON.stringify(map));
+      },
+      findByEmail(email) {
+        const clean = email.trim().toLowerCase();
+        return Object.values(this.getAccounts()).find(a => a.email === clean) || null;
+      },
+      createAccount({ name, email, password }) {
+        const cleanEmail = email.trim().toLowerCase();
+        if (this.findByEmail(cleanEmail)) {
+          throw new Error('An account with this email already exists. Please sign in.');
+        }
+        const id = 'stu_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        const accounts = this.getAccounts();
+        accounts[id] = {
+          id,
+          name: name.trim(),
+          email: cleanEmail,
+          password, // Frontend prototype only — do not use plain storage in production
+          onboardingStep: 'profile', // 'profile' | 'assessment' | 'complete'
+          profile: {},
+          assessment: null,
+          progress: {
+            savedCareerIds: [],
+            milestones: [],
+            studioTasks: []
+          }
+        };
+        this.saveAccounts(accounts);
+        this.setSession(id);
+        return accounts[id];
+      },
+      updateAccount(id, updater) {
+        const accounts = this.getAccounts();
+        if (!accounts[id]) return null;
+        updater(accounts[id]);
+        this.saveAccounts(accounts);
+        return accounts[id];
+      },
+      setSession(id) {
+        id ? localStorage.setItem(this.SESSION_KEY, id) : localStorage.removeItem(this.SESSION_KEY);
+      },
+      getActiveAccount() {
+        const id = localStorage.getItem(this.SESSION_KEY);
+        return id ? (this.getAccounts()[id] || null) : null;
+      }
+    };
+
+    function hydrateStudentState(acc) {
+      if (!acc) return;
+      VYORA_STATE.isDemoMode = false;
+      const p = acc.profile || {};
+      VYORA_STATE.user = {
+        id: acc.id,
+        name: acc.name || '',
+        email: acc.email || '',
+        onboardingStep: acc.onboardingStep,
+        degree: p.degree || '',
+        institution: p.institution || '',
+        year: p.year || '',
+        qualification: p.qualification || '',
+        interests: p.interests || '',
+        techSkills: p.techSkills || '',
+        softSkills: p.softSkills || '',
+        learningPreference: p.learningPreference || '',
+        goal: p.goal || '',
+        skills: [p.techSkills, p.softSkills].filter(Boolean).join(', ')
+      };
+      if (acc.assessment) {
+        VYORA_STATE.assessmentCompleted = true;
+        VYORA_STATE.assessmentScore = acc.assessment.scores;
+        acc.assessment.recommendations.forEach(rec => {
+          const hit = VYORA_STATE.careers.find(c => c.id === rec.id);
+          if (hit) hit.match = rec.match;
+        });
+      } else {
+        VYORA_STATE.assessmentCompleted = false;
+        VYORA_STATE.assessmentScore = { tech: 0, design: 0, data: 0, business: 0, research: 0 };
+      }
+      VYORA_STATE.savedCareerIds = acc.progress?.savedCareerIds || [];
+      VYORA_STATE.milestones = acc.progress?.milestones || [];
+      VYORA_STATE.studioTasks = acc.progress?.studioTasks || [];
+    }
+
+    function persistCurrentProgress() {
+      if (VYORA_STATE.isDemoMode) return; // Demo changes stay temporary
+      const id = VYORA_STATE.user?.id;
+      if (!id || id === 'demo_workspace') return;
+      VYORA_STORE.updateAccount(id, acc => {
+        acc.progress = {
+          savedCareerIds: VYORA_STATE.savedCareerIds,
+          milestones: VYORA_STATE.milestones,
+          studioTasks: VYORA_STATE.studioTasks
+        };
+      });
+    }
+
+    function routeByOnboarding(step) {
+      if (step === 'profile') return VYORA_ROUTER.go('onboarding');
+      if (step === 'assessment') return VYORA_ROUTER.go('onboarding-assessment');
+      return VYORA_ROUTER.go('dashboard');
+    }
+
     const VYORA_ROUTER = {
-      views: ['landing', 'signin', 'signup', 'dashboard'],
+      views: ['landing', 'signin', 'signup', 'onboarding', 'onboarding-assessment', 'dashboard'],
       go(viewName) {
         if (!this.views.includes(viewName)) viewName = 'landing';
         VYORA_STATE.activeView = viewName;
@@ -1650,7 +1948,8 @@
 
     function handleLogout() {
       closeDashSidebar();
-      showToast('Signed out of demo workspace.');
+      VYORA_STORE.setSession(null);
+      showToast('Signed out.');
       VYORA_ROUTER.go('landing');
     }
 
@@ -1754,10 +2053,16 @@
         const s = VYORA_STATE.assessmentScore;
 
         return `
+          ${VYORA_STATE.isDemoMode ? `
+            <div class="form-notice" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+              <span><strong>Demo Mode (Example Data):</strong> This is a sample workspace showing how VYORA works.</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="VYORA_ROUTER.go('signup')">Create Your Own Account</button>
+            </div>
+          ` : ''}
           <div style="margin-bottom: 6px;">
-            <h2 style="font-size: 26px; font-weight: 800;">${greet}, <span class="editorial-accent">${studentName}</span></h2><p style="color: var(--text-muted); font-size: 14.5px;">${VYORA_STATE.user.degree} &middot; Target: <strong style="color:var(--bg-forest-deep);">${VYORA_STATE.user.goal}</strong> <span class="pill" style="margin-left:6px;">Demo Data</span></p>
+            <h2 style="font-size: 26px; font-weight: 800;">${greet}, <span class="editorial-accent">${studentName}</span></h2>
+            <p style="color: var(--text-muted); font-size: 14.5px;">${VYORA_STATE.user.degree || 'Add your degree in My Profile'} &middot; Target: <strong style="color:var(--bg-forest-deep);">${VYORA_STATE.user.goal || 'Not set yet'}</strong> ${VYORA_STATE.isDemoMode ? '<span class="pill" style="margin-left:6px;">Demo Data</span>' : ''}</p>
           </div>
-
           <div class="metrics-grid">
             <div class="card">
               <div class="metric-label">Profile Completion</div>
@@ -2001,39 +2306,87 @@
       },
 
       assessment() {
+        const interestOptions = [
+          'Artificial Intelligence', 'Data and Analytics', 'Websites and Applications',
+          'Cybersecurity', 'Cloud Technology', 'Design and Creativity',
+          'Software Development', 'Problem Solving'
+        ];
+        const technicalOptions = [
+          'Python', 'C', 'Java', 'C++', 'HTML & CSS', 'JavaScript',
+          'SQL', 'Machine Learning', 'Data Analysis', 'Networking',
+          'Cloud Computing', 'Designing'
+        ];
+        const nonTechnicalOptions = [
+          'Communication', 'Teamwork', 'Creativity', 'Leadership',
+          'Critical Thinking', 'Time Management', 'Adaptability', 'Problem Solving'
+        ];
+        const careerOptions = [
+          'AI Engineer', 'Machine Learning Engineer', 'Data Scientist', 'Data Analyst',
+          'Web Developer', 'Full Stack Developer', 'Software Developer',
+          'Cybersecurity Analyst', 'Cloud Engineer', 'UI/UX Designer'
+        ];
+        const workOptions = [
+          'Building websites and applications', 'Working with data and numbers',
+          'Developing AI systems', 'Protecting systems and networks',
+          'Designing creative experiences', 'Working with cloud technology'
+        ];
+        const learningOptions = [
+          'Practical projects', 'Videos and tutorials',
+          'Reading and theory', 'Practice and problem solving'
+        ];
+
+        const cb = (items, name) => items.map(i => `<label><input type="checkbox" name="${name}" value="${i}"><span>${i}</span></label>`).join('');
+        const rb = (items, name) => items.map(i => `<label><input type="radio" name="${name}" value="${i}"><span>${i}</span></label>`).join('');
+
         return `
-          <form class="card" style="max-width:740px;" onsubmit="submitAssessment(event)">
-            <span class="eyebrow">Practice Arena</span>
-            <h3 style="font-size:22px;margin-bottom:8px;">Interest &amp; Skill Check-In</h3>
-            <p style="font-size:14px;color:var(--text-muted);margin-bottom:22px;">Select the option that best matches how you like to work. Submitting recalculates your career match percentages in-session.</p>
-            <div class="form-group">
-              <label class="form-label">1. Which task energizes you most on a team project?</label>
-              <select class="form-control" id="q1">
-                <option value="design">Designing clear layouts, interactions, and user flows</option>
-                <option value="tech">Architecting reliable code and solving engineering bugs</option>
-                <option value="data">Analyzing datasets to find measurable patterns</option>
-                <option value="business">Organizing timelines, scope, and team priorities</option>
-              </select>
+          <div style="margin-bottom:20px;">
+            <span class="eyebrow">Skill Assessment</span>
+            <h2 style="font-size:24px;font-weight:800;margin-bottom:6px;">Skill &amp; <span class="editorial-accent">Interest Assessment</span></h2>
+            <p style="font-size:14px;color:var(--text-muted);">Answer the questions below to explore your interests, technical abilities, and non-technical skills.</p>
+          </div>
+
+          <form id="assessmentForm" onsubmit="submitAssessment(event)">
+            <div class="assessment-box">
+              <h3>1. Career Interest</h3>
+              <p class="question-description">Select the areas that interest you. You can select more than one.</p>
+              <div class="option-list">${cb(interestOptions, 'interests')}</div>
             </div>
-            <div class="form-group">
-              <label class="form-label">2. Which skill would you most like to sharpen next?</label>
-              <select class="form-control" id="q2">
-                <option value="design">Accessible design systems &amp; Figma</option>
-                <option value="tech">Modern frontend &amp; API engineering</option>
-                <option value="data">Python, SQL &amp; visualization</option>
-                <option value="research">User interviews &amp; usability testing</option>
-              </select>
+
+            <div class="assessment-box">
+              <h3>2. Technical Skills</h3>
+              <p class="question-description">Select the technical skills you have learned or are interested in developing.</p>
+              <div class="option-list">${cb(technicalOptions, 'technical')}</div>
             </div>
-            <div class="form-group">
-              <label class="form-label">3. Preferred working style?</label>
-              <select class="form-control" id="q3">
-                <option value="hybrid">A mix of creative design and technical building</option>
-                <option value="deep">Deep individual problem-solving with code or data</option>
-                <option value="collab">Frequent collaboration with users and stakeholders</option>
-              </select>
+
+            <div class="assessment-box">
+              <h3>3. Non-Technical Skills</h3>
+              <p class="question-description">Select the personal and professional skills that describe you.</p>
+              <div class="option-list">${cb(nonTechnicalOptions, 'nontechnical')}</div>
             </div>
-            <button type="submit" class="btn btn-primary">Calculate Updated Matches</button>
+
+            <div class="assessment-box">
+              <h3>4. Preferred Career</h3>
+              <p class="question-description">Which career would you like to explore?</p>
+              <div class="option-list">${rb(careerOptions, 'career')}</div>
+            </div>
+
+            <div class="assessment-box">
+              <h3>5. Preferred Work Style</h3>
+              <p class="question-description">What type of work would you enjoy?</p>
+              <div class="option-list">${rb(workOptions, 'work')}</div>
+            </div>
+
+            <div class="assessment-box">
+              <h3>6. Learning Preference</h3>
+              <p class="question-description">How do you prefer to learn new skills?</p>
+              <div class="option-list">${rb(learningOptions, 'learning')}</div>
+            </div>
+
+            <p id="assessmentFormMessage" class="form-error" style="margin:12px 0;"></p>
+            <button type="submit" class="btn btn-primary">Submit Assessment</button>
           </form>
+
+          <div id="assessmentResults" style="margin-top:24px;"></div>
         `;
       },
 
@@ -2273,11 +2626,12 @@
       const idx = VYORA_STATE.savedCareerIds.indexOf(id);
       if (idx > -1) { VYORA_STATE.savedCareerIds.splice(idx, 1); showToast('Removed from Shared Resources.'); }
       else { VYORA_STATE.savedCareerIds.push(id); showToast('Saved to Shared Resources.'); }
-      if (['library', 'saved', 'overview'].includes(VYORA_STATE.activeModule)) setActiveModule(VYORA_STATE.activeModule);
-    }
+      persistCurrentProgress();
+      if (['library', 'saved', 'overview'].includes(VYORA_STATE.activeModule)) setActiveModule(VYORA_STATE.activeModule); }
     function toggleMilestone(id) {
       const m = VYORA_STATE.milestones.find(x => x.id === id);
       if (m) m.done = !m.done;
+      persistCurrentProgress();
       setActiveModule('planner');
     }
     function addMilestone(e) {
@@ -2289,35 +2643,92 @@
         date: document.getElementById('new-milestone-date').value.trim(),
         done: false
       });
+      persistCurrentProgress();
       showToast('Milestone added.');
       setActiveModule('planner');
     }
     function submitAssessment(e) {
       e.preventDefault();
-      const q1 = document.getElementById('q1').value;
-      const q2 = document.getElementById('q2').value;
-      VYORA_STATE.assessmentScore = {
-        design: q1 === 'design' || q2 === 'design' ? 92 : 70,
-        tech: q1 === 'tech' || q2 === 'tech' ? 91 : 74,
-        data: q1 === 'data' || q2 === 'data' ? 88 : 66,
-        business: q1 === 'business' ? 86 : 64,
-        research: q2 === 'research' ? 85 : 68
+      const form = e.target;
+      const msg = document.getElementById('assessmentFormMessage');
+      const checked = name => Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(i => i.value);
+      const radio = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+
+      const interests = checked('interests');
+      const technical = checked('technical');
+      const nontechnical = checked('nontechnical');
+      const preferred = radio('career');
+      const work = radio('work');
+      const learning = radio('learning');
+
+      if (!interests.length || !technical.length || !nontechnical.length || !preferred || !work || !learning) {
+        msg.textContent = 'Please answer all questions and select at least one option in each skill section.';
+        msg.classList.add('show');
+        return;
+      }
+      msg.classList.remove('show');
+
+      const m3Careers = [
+        { name: 'AI Engineer', desc: 'Develop intelligent applications and AI-powered solutions.' },
+        { name: 'Machine Learning Engineer', desc: 'Build and improve machine learning models.' },
+        { name: 'Data Scientist', desc: 'Analyze complex data and create useful predictions.' },
+        { name: 'Data Analyst', desc: 'Study data and communicate meaningful insights.' },
+        { name: 'Web Developer', desc: 'Create and maintain websites and web applications.' },
+        { name: 'Full Stack Developer', desc: 'Work on both frontend and backend development.' },
+        { name: 'Software Developer', desc: 'Design, develop and maintain software applications.' },
+        { name: 'Cybersecurity Analyst', desc: 'Help protect computer systems, networks and information.' },
+        { name: 'Cloud Engineer', desc: 'Work with cloud platforms and computing infrastructure.' },
+        { name: 'UI/UX Designer', desc: 'Design user-friendly and attractive digital experiences.' }
+      ];
+      const match = m3Careers.find(c => c.name === preferred) || m3Careers[0];
+
+      const total = interests.length + technical.length + nontechnical.length;
+      const pollRow = (label, count) => {
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="poll-row">
+            <div class="poll-label"><span>${label}</span><strong>${pct}%</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
       };
-      VYORA_STATE.careers.forEach(c => {
-        if (c.category === 'Design') c.match = Math.round((VYORA_STATE.assessmentScore.design + VYORA_STATE.assessmentScore.tech) / 2);
-        else if (c.category === 'Technology') c.match = VYORA_STATE.assessmentScore.tech;
-        else if (c.category === 'Data & AI') c.match = VYORA_STATE.assessmentScore.data;
-        else if (c.category === 'Business') c.match = VYORA_STATE.assessmentScore.business;
-        else c.match = VYORA_STATE.assessmentScore.research;
-      });
+
+      const allSelected = [...interests, ...technical, ...nontechnical];
+      const results = document.getElementById('assessmentResults');
+      results.innerHTML = `
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:18px;margin-bottom:6px;">Assessment Poll Results</h3>
+          <p style="font-size:13px;color:var(--text-muted);">Your selected interests and skills are shown below as a visual poll.</p>
+          ${pollRow('Career Interests', interests.length)}
+          ${pollRow('Technical Skills', technical.length)}
+          ${pollRow('Non-Technical Skills', nontechnical.length)}
+          <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">Percentages represent the distribution of your own selected options.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:18px;margin-bottom:6px;">Your Selected Skills &amp; Interests</h3>
+          <div class="selected-skills">${allSelected.map(s => `<span>${s}</span>`).join('')}</div>
+        </div>
+
+        <div class="card-dark">
+          <span class="eyebrow light">Your Career Match</span>
+          <h3 style="font-size:23px;margin-bottom:8px;">${match.name}</h3>
+          <p style="font-size:14px;color:var(--text-on-dark-muted);margin-bottom:16px;">${match.desc}</p>
+          <button type="button" class="btn btn-champagne btn-sm" onclick="setActiveModule('library')">Explore Academic Library &rarr;</button>
+        </div>
+      `;
+
       VYORA_STATE.assessmentCompleted = true;
-      showToast('Career matches recalculated!');
-      setActiveModule('intelligence');
+      VYORA_STATE.user.goal = match.name;
+      persistCurrentProgress();
+      showToast('Assessment submitted!');
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     function cycleStudioTask(id) {
       const order = ['To Do', 'In Progress', 'Done'];
       const t = VYORA_STATE.studioTasks.find(x => x.id === id);
       if (t) t.status = order[(order.indexOf(t.status) + 1) % order.length];
+      persistCurrentProgress();
       setActiveModule('studio');
     }
     function addCommunityPost(e) {
@@ -2455,13 +2866,17 @@
         const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
         document.getElementById('err-signin-email').classList.toggle('show', !okEmail);
         document.getElementById('err-signin-password').classList.toggle('show', pw.length < 1);
-        if (okEmail && pw.length >= 1) {
-          VYORA_STATE.user.email = em;
-          const derivedName = em.split('@')[0].replace(/[._-]+/g, ' ').replace(/ \w/g, c => c.toUpperCase());
-          if (!VYORA_STATE.user.name || VYORA_STATE.user.email !== em) VYORA_STATE.user.name = derivedName;
-          showToast(`Welcome back, ${VYORA_STATE.user.name}!`);
-          VYORA_ROUTER.go('dashboard');
+        if (!okEmail || pw.length < 1) return;
+
+        const acc = VYORA_STORE.findByEmail(em);
+        if (!acc || acc.password !== pw) {
+          showToast('Invalid email or password.');
+          return;
         }
+        VYORA_STORE.setSession(acc.id);
+        hydrateStudentState(acc);
+        showToast(`Welcome back, ${acc.name}!`);
+        routeByOnboarding(acc.onboardingStep);
       });
 
       document.getElementById('signup-form').addEventListener('submit', e => {
@@ -2475,13 +2890,71 @@
         document.getElementById('err-signup-email').classList.toggle('show', !okE);
         document.getElementById('err-signup-password').classList.toggle('show', !okP);
         document.getElementById('err-signup-confirm').classList.toggle('show', !okC);
-        if (okN && okE && okP && okC) {
-          VYORA_STATE.user.name = nm;
-          VYORA_STATE.user.email = em;
-          showToast(`Demo account created for ${nm}.`);
-          VYORA_ROUTER.go('dashboard');
+        if (!(okN && okE && okP && okC)) return;
+
+        try {
+          const acc = VYORA_STORE.createAccount({ name: nm, email: em, password: pw });
+          hydrateStudentState(acc);
+          showToast('Account created! Complete your profile setup.');
+          VYORA_ROUTER.go('onboarding');
+        } catch (err) {
+          showToast(err.message);
         }
       });
+
+      document.getElementById('onboarding-profile-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const acc = VYORA_STORE.updateAccount(VYORA_STATE.user.id, a => {
+          a.profile = {
+            degree: document.getElementById('ob-degree').value.trim(),
+            institution: document.getElementById('ob-inst').value.trim(),
+            year: document.getElementById('ob-year').value.trim(),
+            qualification: document.getElementById('ob-qual').value.trim(),
+            interests: document.getElementById('ob-interests').value.trim(),
+            techSkills: document.getElementById('ob-tech').value.trim(),
+            softSkills: document.getElementById('ob-soft').value.trim(),
+            learningPreference: document.getElementById('ob-learn').value,
+            goal: document.getElementById('ob-goal').value.trim()
+          };
+          a.onboardingStep = 'assessment';
+        });
+        if (acc) hydrateStudentState(acc);
+        VYORA_ROUTER.go('onboarding-assessment');
+      });
+
+      document.getElementById('onboarding-assessment-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const q1 = document.getElementById('ob-q1').value;
+        const q2 = document.getElementById('ob-q2').value;
+        const scores = {
+          design: (q1 === 'design' || q2 === 'design') ? 92 : 70,
+          tech: (q1 === 'tech' || q2 === 'tech') ? 91 : 74,
+          data: (q1 === 'data' || q2 === 'data') ? 88 : 66,
+          business: q1 === 'business' ? 86 : 64,
+          research: q2 === 'research' ? 85 : 68
+        };
+        const recommendations = [
+          { id: 'ux-eng', title: 'Product & UX Engineer', category: 'Design', match: Math.round((scores.design + scores.tech) / 2) },
+          { id: 'fe-dev', title: 'Frontend Software Engineer', category: 'Technology', match: scores.tech },
+          { id: 'data-analyst', title: 'Data & Product Analyst', category: 'Data & AI', match: scores.data },
+          { id: 'pm-assoc', title: 'Associate Product Manager', category: 'Business', match: scores.business },
+          { id: 'ux-res', title: 'UX Researcher', category: 'Research', match: scores.research }
+        ].sort((a, b) => b.match - a.match);
+
+        const acc = VYORA_STORE.updateAccount(VYORA_STATE.user.id, a => {
+          a.assessment = { scores, recommendations };
+          a.onboardingStep = 'complete';
+        });
+        if (acc) hydrateStudentState(acc);
+        showToast('Recommendations ready!');
+        VYORA_ROUTER.go('dashboard');
+      });
+
+      // Restore active session on page reload
+      const existingAcc = VYORA_STORE.getActiveAccount();
+      if (existingAcc) {
+        hydrateStudentState(existingAcc);
+      }
 
       // Global dashboard search bar (narrows down modules, careers, milestones, resources)
       const globalSearch = document.getElementById('dash-global-search');
