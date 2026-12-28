@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VYORA | Student Career Navigator</title>
+  <link rel="stylesheet" href="career.css">
+</head>
+<body>
+
+<div class="dashboard-shell">
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="dashboardSidebar">
+
+    <div class="sidebar__brand">
+      <a href="#overview" class="brand-logo">VYORA</a>
+      <button class="sidebar-close" id="sidebarCloseBtn">×</button>
+    </div>
+
+    <nav class="sidebar__nav">
+
+      <p class="sidebar__category">MAIN WORKSPACE</p>
+      <button class="sidebar__item active" data-module="overview">Overview</button>
+      <button class="sidebar__item" data-module="career-library">Career Library</button>
+      <button class="sidebar__item" data-module="career-intelligence">Career Intelligence</button>
+
+      <p class="sidebar__category">CAREER GROWTH</p>
+      <button class="sidebar__item" data-module="career-planner">Career Planner</button>
+      <button class="sidebar__item" data-module="skill-assessment">Skill Assessment</button>
+      <button class="sidebar__item" data-module="skill-mastery">Skill Mastery</button>
+      <button class="sidebar__item" data-module="my-progress">My Progress</button>
+      <button class="sidebar__item" data-module="career-reports">Career Reports</button>
+      <button class="sidebar__item" data-module="skill-studio">Skill Studio</button>
+
+      <p class="sidebar__category">PERSONAL</p>
+      <button class="sidebar__item" data-module="student-community">Student Community</button>
+      <button class="sidebar__item" data-module="saved-resources">Saved Resources</button>
+      <button class="sidebar__item" data-module="my-profile">My Profile</button>
+      <button class="sidebar__item" data-module="notifications">Notifications</button>
+      <button class="sidebar__item" data-module="settings">Settings</button>
+      <button class="sidebar__item" data-module="help-support">Help & Support</button>
+
+    </nav>
+
+    <div class="sidebar__footer">
+      <div class="profile-avatar">ST</div>
+      <div>
+        <strong>Student Name</strong>
+        <small>Demo Workspace</small>
+      </div>
+      <button id="logoutBtn" class="logout-btn">Logout</button>
+    </div>
+
+  </aside>
+
+  <!-- MAIN DASHBOARD -->
+  <div class="dashboard-main">
+
+    <header class="dashboard-header">
+      <div class="header-left">
+        <button id="dashboardMenuBtn" class="menu-btn">☰</button>
+        <div>
+          <p class="header-small">STUDENT WORKSPACE</p>
+          <h1 id="dashboardPageTitle">Overview</h1>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="status-dot"></span>
+        <span>My Dashboard</span>
+      </div>
+    </header>
+
+    <!-- ALL MODULES LOAD HERE -->
+    <main class="dashboard-content" id="dashboardContent">
+
+      <section class="welcome-section">
+        <p class="eyebrow">WELCOME TO VYORA</p>
+        <h2>Discover your career direction.</h2>
+        <p>Explore your interests, understand your skills and find career paths that match your goals.</p>
+        <button class="primary-btn" data-go="skill-assessment">Take Skill Assessment</button>
+      </section>
+
+      <div class="overview-grid">
+        <div class="overview-card">
+          <span class="card-icon">◎</span>
+          <h3>Skill Assessment</h3>
+          <p>Understand your technical and non-technical skills.</p>
+          <button class="text-btn" data-go="skill-assessment">Start Assessment →</button>
+        </div>
+
+        <div class="overview-card">
+          <span class="card-icon">⌘</span>
+          <h3>Career Library</h3>
+          <p>Explore different career opportunities and roles.</p>
+          <button class="text-btn" data-go="career-library">Explore Careers →</button>
+        </div>
+
+        <div class="overview-card">
+          <span class="card-icon">↗</span>
+          <h3>My Progress</h3>
+          <p>Keep track of your career exploration journey.</p>
+          <button class="text-btn" data-go="my-progress">View Progress →</button>
+        </div>
+      </div>
+
+    </main>
+  </div>
+</div>
+
+<script src="career.js"></script>
+</body>
+</html>
