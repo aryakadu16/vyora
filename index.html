@@ -1735,7 +1735,7 @@
         { id: 'library', name: 'Academic Library' },
         { id: 'intelligence', name: 'Academic Intelligence' },
         { id: 'planner', name: 'Study Planner' },
-        { id: 'assessment', name: 'Practice Arena' }
+        { id: 'practice', name: 'Practice Arena' }
       ]},
       { label: 'ACADEMIC GROWTH', items: [
         { id: 'assessment', name: 'Skill Assessment' },
@@ -2305,6 +2305,111 @@
         `;
       },
 
+      practice() {
+        const domain = VYORA_STATE.practiceDomain || 'Frontend';
+        const bank = {
+          Frontend: [
+            { q: 'Which CSS property is best for a sticky header without breaking scroll?', opts: ['overflow-x: clip on parent', 'overflow-x: hidden on body', 'position: absolute'], ans: 0 },
+            { q: 'Which HTML element improves screen-reader landmark navigation?', opts: ['&lt;div&gt;', '&lt;main&gt;', '&lt;span&gt;'], ans: 1 },
+            { q: 'What does `flex: 1` do inside a flex container?', opts: ['Fixes width to 100px', 'Allows the item to grow and shrink evenly', 'Hides overflow'], ans: 1 },
+            { q: 'Which unit scales relative to the root font size?', opts: ['em', 'rem', 'px'], ans: 1 },
+            { q: 'Which attribute prevents a button from submitting a form?', opts: ['type="button"', 'type="reset"', 'novalidate'], ans: 0 },
+            { q: 'Which CSS layout excels at two-dimensional rows and columns?', opts: ['Flexbox', 'CSS Grid', 'Float'], ans: 1 }
+          ],
+          Data: [
+            { q: 'Which SQL clause filters grouped aggregate results?', opts: ['WHERE', 'HAVING', 'ORDER BY'], ans: 1 },
+            { q: 'Which metric is most robust against extreme outliers?', opts: ['Mean', 'Median', 'Range'], ans: 1 },
+            { q: 'What does a LEFT JOIN return?', opts: ['Only matching rows', 'All rows from the left table + matches', 'Only unmatched rows'], ans: 1 },
+            { q: 'Which chart best compares trends over time?', opts: ['Pie chart', 'Line chart', 'Histogram'], ans: 1 },
+            { q: 'What is a primary key in a relational table?', opts: ['A duplicate label', 'A unique identifier for each row', 'A foreign link only'], ans: 1 },
+            { q: 'Which SQL function counts non-NULL rows?', opts: ['SUM()', 'COUNT()', 'AVG()'], ans: 1 }
+          ],
+          Product: [
+            { q: 'What is the main goal of an MVP?', opts: ['Build every feature first', 'Validate core user value quickly', 'Maximize code complexity'], ans: 1 },
+            { q: 'Which framework prioritizes Reach, Impact, Confidence, and Effort?', opts: ['RICE', 'SWOT', 'CRUD'], ans: 0 },
+            { q: 'When conducting a usability test, you should mainly:', opts: ['Explain every button first', 'Observe users completing real tasks', 'Ask if they like the colors'], ans: 1 },
+            { q: 'What does a user persona primarily capture?', opts: ['Server IP addresses', 'Goals, pain points, and behaviors of target users', 'Database schema'], ans: 1 },
+            { q: 'Which metric tracks users who keep returning after signup?', opts: ['Retention', 'Page height', 'Bounce font'], ans: 0 },
+            { q: 'What is a roadmap best used for?', opts: ['Communicating priorities and direction', 'Listing every CSS class', 'Storing user passwords'], ans: 0 }
+          ]
+        };
+
+        const pool = [...(bank[domain] || bank.Frontend)];
+        // Fisher-Yates shuffle so every quiz load picks a fresh 3-question set
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        VYORA_STATE.currentPracticeQs = pool.slice(0, 3);
+        const qs = VYORA_STATE.currentPracticeQs;
+
+        const prompts = [
+          { id: 'ip1', type: 'Behavioral', q: 'Tell me about a project where you had to fix a bug under a tight deadline.', tip: 'Use the STAR method: briefly state the Situation, the Task, the specific Action you took to debug/isolate it, and the measurable Result.' },
+          { id: 'ip2', type: 'Technical', q: 'How do you make a website responsive across mobile, tablet, and desktop?', tip: 'Mention fluid CSS Grid/Flexbox, relative units (%, rem, clamp), mobile-first media queries, and testing at 375px / 768px / 1280px.' },
+          { id: 'ip3', type: 'Portfolio', q: 'Walk me through one design or engineering trade-off you made in your best project.', tip: 'Explain the two options you considered, why you chose one based on user experience or constraints, and what you would improve next.' }
+        ];
+
+        return `
+          <div style="margin-bottom:20px;">
+            <span class="eyebrow">Hands-On Prep</span>
+            <h2 style="font-size:24px;font-weight:800;margin-bottom:6px;">Practice <span class="editorial-accent">Arena</span></h2>
+            <p style="font-size:14px;color:var(--text-muted);">Sharpen your skills with shuffled domain quizzes and interview prep prompts tailored to your journey.</p>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <h3 style="font-size:18px;">Quick Skill Drill</h3>
+                <div class="filter-bar" style="margin-bottom:0;">
+                  ${['Frontend', 'Data', 'Product'].map(d => `
+                    <button type="button" class="filter-pill ${domain === d ? 'active' : ''}" onclick="VYORA_STATE.practiceDomain='${d}'; setActiveModule('practice');">${d}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <form id="practice-quiz-form" onsubmit="scorePracticeQuiz(event, '${domain}')">
+                ${qs.map((item, idx) => `
+                  <div id="pq-card-${idx}" style="padding:14px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--bg-ivory);margin-bottom:12px;">
+                    <div style="font-weight:600;font-size:14px;color:var(--bg-forest-deep);margin-bottom:10px;">${idx + 1}. ${item.q}</div>
+                    <div style="display:grid;gap:6px;">
+                      ${item.opts.map((opt, oIdx) => `
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
+                          <input type="radio" name="pq_${idx}" value="${oIdx}" style="accent-color:var(--bg-forest-deep);" />
+                          <span>${opt}</span>
+                        </label>
+                      `).join('')}
+                    </div>
+                    <div id="pq-feedback-${idx}" class="hidden" style="margin-top:8px;font-size:12.5px;font-weight:600;"></div>
+                  </div>
+                `).join('')}
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Check Score</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="setActiveModule('practice')">New Quiz / Shuffle</button>
+                </div>
+              </form>
+              <div id="practice-quiz-result" style="margin-top:14px;"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:18px;margin-bottom:6px;">Interview Prep Prompts</h3>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Practice answering out loud, then reveal the framework tip.</p>
+              <div style="display:grid;gap:12px;">
+                ${prompts.map(p => `
+                  <div style="padding:14px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-white);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <span class="pill">${p.type}</span>
+                    </div>
+                    <div style="font-weight:600;font-size:14px;color:var(--bg-forest-deep);margin-bottom:10px;">${p.q}</div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="togglePracticeTip('${p.id}')">Reveal Answer Tip</button>
+                    <p id="tip-${p.id}" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-subtle);font-size:13px;color:var(--text-body);">${p.tip}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
       assessment() {
         const interestOptions = [
           'Artificial Intelligence', 'Data and Analytics', 'Websites and Applications',
@@ -2767,6 +2872,52 @@
       VYORA_STATE.notifications.forEach(n => n.read = true);
       syncUserChrome(); renderSidebar(); setActiveModule('notifications');
       showToast('All notifications marked read.');
+    }
+
+    function togglePracticeTip(id) {
+      const el = document.getElementById(`tip-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function scorePracticeQuiz(e, domain) {
+      e.preventDefault();
+      const qs = VYORA_STATE.currentPracticeQs || [];
+      let score = 0, answered = 0;
+
+      qs.forEach((item, idx) => {
+        const picked = e.target.querySelector(`input[name="pq_${idx}"]:checked`);
+        if (picked) answered++;
+      });
+
+      const out = document.getElementById('practice-quiz-result');
+      if (answered < qs.length) {
+        out.innerHTML = `<div class="form-notice danger">Please answer all ${qs.length} questions before checking your score.</div>`;
+        return;
+      }
+
+      qs.forEach((item, idx) => {
+        const picked = Number(e.target.querySelector(`input[name="pq_${idx}"]:checked`).value);
+        const card = document.getElementById(`pq-card-${idx}`);
+        const fb = document.getElementById(`pq-feedback-${idx}`);
+        const isCorrect = picked === item.ans;
+
+        if (isCorrect) {
+          score++;
+          card.style.borderColor = '#B7D8CA';
+          card.style.background = 'var(--status-success-bg)';
+          fb.style.color = 'var(--status-success)';
+          fb.innerHTML = 'Correct!';
+        } else {
+          card.style.borderColor = '#F0C4C4';
+          card.style.background = 'var(--status-danger-bg)';
+          fb.style.color = 'var(--status-danger)';
+          fb.innerHTML = `Incorrect — Correct answer: <strong>${item.opts[item.ans]}</strong>`;
+        }
+        fb.classList.remove('hidden');
+      });
+
+      out.innerHTML = `<div class="form-notice success"><strong>${domain} Drill Score: ${score} / ${qs.length}</strong> — ${score === qs.length ? 'Perfect score! Hit "New Quiz / Shuffle" for fresh questions.' : 'Check the highlighted cards above to review what you missed.'}</div>`;
+      showToast(`Scored ${score}/${qs.length} in ${domain} drill!`);
     }
 
     let toastTimer;
