@@ -1,0 +1,3378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VYORA — Discover your potential. Define your future.</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23173D32'/%3E%3Cg stroke='%23173D32' stroke-width='2.2' stroke-linejoin='round' fill='%23D8C49A'%3E%3Cpolygon points='28,22 39,41 17,41'/%3E%3Cpolygon points='72,22 83,41 61,41'/%3E%3Cpolygon points='17,41 39,41 28,60'/%3E%3Cpolygon points='39,41 50,60 28,60'/%3E%3Cpolygon points='61,41 83,41 72,60'/%3E%3Cpolygon points='61,41 72,60 50,60'/%3E%3Cpolygon points='28,60 50,60 39,79'/%3E%3Cpolygon points='50,60 72,60 61,79'/%3E%3Cpolygon points='50,60 61,79 39,79'/%3E%3Cpolygon points='39,79 61,79 50,94'/%3E%3C/g%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Inter:wght@400;500;600&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & GLOBAL SYSTEM
+       ========================================================================== */
+    :root {
+      --bg-forest-deep: #173D32;
+      --bg-forest: #285747;
+      --bg-forest-hover: #1E493B;
+      --accent-champagne: #D8C49A;
+      --accent-champagne-hover: #C8B282;
+      --bg-ivory: #F7F4EC;
+      --bg-ivory-alt: #EFECE2;
+      --surface-white: #FFFFFF;
+
+      --text-primary: #173D32;
+      --text-body: #46534B;
+      --text-muted: #6A726A;
+      --text-on-dark: #F7F4EC;
+      --text-on-dark-muted: #C5CEC9;
+
+      --border-subtle: #E5E2D8;
+      --border-strong: #CFCBC0;
+      --border-on-dark: rgba(216, 196, 154, 0.22);
+
+      --status-success: #1E5641;
+      --status-success-bg: #EAF3EF;
+      --status-warning: #8A5A10;
+      --status-warning-bg: #FBF4E4;
+      --status-danger: #9B2C2C;
+      --status-danger-bg: #FDF2F2;
+
+      --font-display: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-editorial: 'Cormorant Garamond', Georgia, serif;
+
+      --radius-sm: 6px;
+      --radius-md: 10px;
+      --radius-lg: 14px;
+      --shadow-xs: 0 1px 2px rgba(23, 61, 50, 0.04);
+      --shadow-sm: 0 4px 12px rgba(23, 61, 50, 0.05);
+      --shadow-md: 0 12px 28px rgba(23, 61, 50, 0.08);
+      --shadow-lg: 0 24px 48px rgba(23, 61, 50, 0.14);
+
+      --nav-height: 76px;
+      --sidebar-width: 264px;
+      --dash-header-height: 68px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* NOTE: NO overflow-x: hidden on html or body! That breaks position: sticky on the navbar. */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      font-family: var(--font-body);
+      font-size: 15px;
+      line-height: 1.6;
+      color: var(--text-body);
+      background-color: var(--bg-ivory);
+    }
+
+    body.lock-scroll {
+      overflow: hidden;
+    }
+
+    /* Strictly prevent outer body scrolling when the dashboard is active */
+    body.dashboard-active {
+      overflow: hidden;
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      font-family: var(--font-display);
+      color: var(--text-primary);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    /* Subtle editorial italic serif accent — used sparingly */
+    .editorial-accent {
+      font-family: var(--font-editorial);
+      font-style: italic;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      font-size: 1.08em;
+      line-height: 1;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+    button { cursor: pointer; background: none; border: none; }
+    button:focus-visible, a:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+      outline: 2px solid var(--bg-forest);
+      outline-offset: 2px;
+    }
+
+    .hidden { display: none !important; }
+    .container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+    @media (min-width: 768px) {
+      .container { padding: 0 40px; }
+    }
+
+    /* Scroll-Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ==========================================================================
+       2. BRAND LOGO & BUTTONS
+       ========================================================================== */
+    .brand-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      flex-shrink: 0;
+    }
+    .logo-box {
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
+      background-color: var(--bg-forest-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid rgba(216, 196, 154, 0.25);
+    }
+    .logo-box.lg {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+    }
+    .brand-wordmark {
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bg-forest-deep);
+      line-height: 1;
+    }
+    .brand-wordmark.light {
+      color: var(--accent-champagne);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 14px;
+      padding: 11px 22px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.12s ease;
+      white-space: nowrap;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn-primary {
+      background-color: var(--bg-forest-deep);
+      color: var(--surface-white);
+      border-color: var(--bg-forest-deep);
+    }
+    .btn-primary:hover {
+      background-color: var(--bg-forest);
+      border-color: var(--bg-forest);
+    }
+    .btn-forest {
+      background-color: var(--bg-forest);
+      color: var(--surface-white);
+      border-color: var(--bg-forest);
+    }
+    .btn-forest:hover {
+      background-color: var(--bg-forest-deep);
+      border-color: var(--bg-forest-deep);
+    }
+    .btn-secondary {
+      background-color: var(--surface-white);
+      color: var(--bg-forest-deep);
+      border-color: var(--border-subtle);
+    }
+    .btn-secondary:hover {
+      border-color: var(--bg-forest-deep);
+      background-color: var(--bg-ivory-alt);
+    }
+    .btn-ghost {
+      background-color: transparent;
+      color: var(--bg-forest-deep);
+      border-color: transparent;
+    }
+    .btn-ghost:hover {
+      background-color: rgba(23, 61, 50, 0.06);
+    }
+    .btn-champagne {
+      background-color: var(--accent-champagne);
+      color: var(--bg-forest-deep);
+      border-color: var(--accent-champagne);
+    }
+    .btn-champagne:hover {
+      background-color: var(--accent-champagne-hover);
+      border-color: var(--accent-champagne-hover);
+    }
+    .btn-outline-light {
+      background-color: transparent;
+      color: var(--text-on-dark);
+      border-color: rgba(247, 244, 236, 0.35);
+    }
+    .btn-outline-light:hover {
+      border-color: var(--accent-champagne);
+      color: var(--accent-champagne);
+    }
+    .btn-sm { padding: 7px 14px; font-size: 13px; }
+    .btn-block { width: 100%; }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bg-forest);
+      margin-bottom: 12px;
+    }
+    .eyebrow.light { color: var(--accent-champagne); }
+
+    /* ==========================================================================
+       3. LOADING REVEAL SCREEN
+       ========================================================================== */
+    #splash-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      background-color: var(--bg-forest-deep);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: opacity 0.4s ease, visibility 0.4s ease;
+    }
+    #splash-screen.fade-out {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .splash-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 24px;
+    }
+    .splash-wordmark {
+      margin-top: 18px;
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      color: var(--accent-champagne);
+    }
+    .splash-tagline {
+      margin-top: 10px;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
+    }
+    .splash-bar {
+      width: 220px;
+      height: 2px;
+      background: rgba(216, 196, 154, 0.22);
+      border-radius: 99px;
+      margin-top: 28px;
+      overflow: hidden;
+    }
+    .splash-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent-champagne);
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .splash-caption {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--text-on-dark-muted);
+      letter-spacing: 0.04em;
+    }
+
+    /* ==========================================================================
+       4. PUBLIC LANDING PAGE (GENUINELY STICKY HEADER)
+       ========================================================================== */
+    #view-landing main {
+      overflow-x: clip; /* Safely clips horizontal overflow without breaking sticky */
+    }
+    .public-header {
+      position: sticky;
+      top: 0;
+      z-index: 150;
+      height: var(--nav-height);
+      background-color: rgba(247, 244, 236, 0.97);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      width: 100%;
+    }
+    .public-nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .public-nav-links {
+      display: none;
+      align-items: center;
+      gap: 32px;
+    }
+    .public-nav-links a {
+      font-family: var(--font-display);
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: color 0.15s ease;
+    }
+    .public-nav-links a:hover { color: var(--bg-forest-deep); }
+    .public-nav-actions {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+    .hamburger-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-white);
+      color: var(--bg-forest-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    @media (min-width: 900px) {
+      .public-nav-links, .public-nav-actions { display: flex; }
+      .hamburger-btn { display: none; }
+    }
+
+    /* Mobile Landing Drawer */
+    .mobile-drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(23, 61, 50, 0.45);
+      z-index: 200;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .mobile-drawer-backdrop.open { opacity: 1; visibility: visible; }
+    .mobile-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(320px, 86vw);
+      background: var(--bg-ivory);
+      z-index: 201;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      transform: translateX(100%);
+      transition: transform 0.25s ease;
+      box-shadow: var(--shadow-lg);
+    }
+    .mobile-drawer.open { transform: translateX(0); }
+    .mobile-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 20px 0;
+    }
+    .mobile-drawer-links a {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--bg-forest-deep);
+      padding: 12px 10px;
+      border-radius: var(--radius-sm);
+    }
+    .mobile-drawer-links a:hover { background: var(--bg-ivory-alt); }
+    .mobile-drawer-actions {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    /* Hero */
+    .hero-section {
+      padding: 68px 0 84px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    @media (min-width: 900px) {
+      .hero-section { padding: 92px 0 108px; }
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 60px;
+      }
+    }
+    .hero-title {
+      font-size: clamp(36px, 5vw, 58px);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      color: var(--bg-forest-deep);
+      margin-bottom: 20px;
+    }
+    .hero-copy {
+      font-size: 17px;
+      line-height: 1.65;
+      color: var(--text-body);
+      max-width: 530px;
+      margin-bottom: 32px;
+    }
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .hero-visual-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .hero-graph-card {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 22px 24px 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .hero-graph-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .hero-graph-head span:last-child { color: var(--bg-forest); }
+.hero-graph-svg { display: block; width: 100%; height: auto; overflow: visible; }
+.traj-line { fill: none; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 460; stroke-dashoffset: 460; }
+.traj-forest { stroke: var(--bg-forest-deep); stroke-width: 2.5; animation: vyoraDrawLine 5.5s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.traj-champagne { stroke: var(--accent-champagne); stroke-width: 2.5; animation: vyoraDrawLine 5.5s cubic-bezier(0.37, 0, 0.63, 1) infinite; animation-delay: 0.45s; }
+.traj-flow { fill: none; stroke-dasharray: 8 18; stroke-linecap: round; opacity: 0.55; animation: vyoraFlowDash 2.6s linear infinite; }
+.traj-flow-forest { stroke: var(--bg-forest); stroke-width: 2; }
+.traj-flow-champagne { stroke: var(--accent-champagne-hover); stroke-width: 2; }
+.glow-dot { transform-box: fill-box; transform-origin: center; animation: vyoraPulseDot 2.8s ease-in-out infinite; }
+.glow-dot.delay-1 { animation-delay: 0.6s; }
+.glow-dot.delay-2 { animation-delay: 1.2s; }
+.glow-dot.delay-3 { animation-delay: 1.8s; }
+@keyframes vyoraDrawLine {
+  0% { stroke-dashoffset: 460; opacity: 0.25; }
+  15% { opacity: 1; }
+  68% { stroke-dashoffset: 0; opacity: 1; }
+  88% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+@keyframes vyoraFlowDash { from { stroke-dashoffset: 52; } to { stroke-dashoffset: 0; } }
+@keyframes vyoraPulseDot { 0%, 100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.38); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .traj-line { stroke-dashoffset: 0; animation: none; }
+  .traj-flow, .glow-dot { animation: none; }
+}
+    .pathway-panel {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px 24px;
+      box-shadow: var(--shadow-xs);
+    }
+    .pathway-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+    .pathway-mini-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .pathway-num {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--bg-forest-deep);
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      border-radius: 6px;
+      width: 34px;
+      height: 30px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pathway-mini-item h4 { font-size: 13.5px; font-weight: 700; }
+
+    /* Sections */
+    .section { padding: 80px 0; }
+    .section-white { background: var(--surface-white); border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle); }
+    .section-dark { background: var(--bg-forest-deep); color: var(--text-on-dark); }
+    .section-dark h2, .section-dark h3, .section-dark h4 { color: var(--text-on-dark); }
+    .section-title { font-size: clamp(28px, 3.6vw, 40px); font-weight: 700; margin-bottom: 16px; }
+    .section-subtitle { font-size: 16px; color: var(--text-body); max-width: 620px; }
+
+    /* About */
+    .about-grid { display: grid; grid-template-columns: 1fr; gap: 40px; align-items: start; }
+    @media (min-width: 900px) { .about-grid { grid-template-columns: 0.9fr 1.1fr; gap: 72px; } }
+    .about-points { display: grid; gap: 20px; margin-top: 10px; }
+    .about-point { padding-left: 18px; border-left: 2px solid var(--bg-forest); }
+    .about-point h4 { font-size: 16px; margin-bottom: 4px; }
+    .about-point p { font-size: 14.5px; color: var(--text-body); }
+
+    /* How It Works */
+    .steps-grid { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: 40px; }
+    @media (min-width: 640px) { .steps-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1024px) { .steps-grid { grid-template-columns: repeat(5, 1fr); } }
+    .step-card {
+      background: var(--bg-ivory);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-badge { font-family: var(--font-display); font-size: 11px; font-weight: 700; letter-spacing: 0.14em; color: var(--bg-forest); }
+    .step-card h3 { font-size: 16px; font-weight: 700; }
+    .step-card p { font-size: 13.5px; color: var(--text-body); line-height: 1.55; }
+
+    /* Features List */
+    .features-list { margin-top: 40px; border-top: 1px solid var(--border-subtle); }
+    .feature-row { display: grid; grid-template-columns: 1fr; gap: 14px; padding: 26px 0; border-bottom: 1px solid var(--border-subtle); align-items: center; }
+    @media (min-width: 768px) { .feature-row { grid-template-columns: 56px 260px 1fr; gap: 28px; } }
+    .feature-icon {
+      width: 46px; height: 46px; border-radius: 10px; background: var(--surface-white);
+      border: 1px solid var(--border-subtle); color: var(--bg-forest-deep);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .feature-row h3 { font-size: 18px; font-weight: 700; }
+    .feature-row p { font-size: 14.5px; color: var(--text-body); }
+
+    /* Why VYORA */
+    .why-grid { display: grid; grid-template-columns: 1fr; gap: 28px; margin-top: 44px; }
+    @media (min-width: 768px) { .why-grid { grid-template-columns: repeat(3, 1fr); } }
+    .why-item { padding: 28px; border: 1px solid var(--border-on-dark); border-radius: var(--radius-md); background: rgba(255, 255, 255, 0.03); }
+    .why-item h3 { font-size: 19px; margin-bottom: 10px; color: var(--accent-champagne); }
+    .why-item p { font-size: 14.5px; color: var(--text-on-dark-muted); line-height: 1.65; }
+
+    /* FAQ Accordion */
+    .faq-list { margin-top: 36px; max-width: 820px; border-top: 1px solid var(--border-subtle); }
+    .faq-item { border-bottom: 1px solid var(--border-subtle); }
+    .faq-question {
+      width: 100%; padding: 20px 0; display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; text-align: left; font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--bg-forest-deep);
+    }
+    .faq-icon {
+      width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--border-subtle);
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 18px; line-height: 1;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    .faq-item.open .faq-icon { transform: rotate(45deg); background-color: var(--bg-forest-deep); color: var(--surface-white); border-color: var(--bg-forest-deep); }
+    .faq-answer { display: none; padding-bottom: 20px; font-size: 14.5px; color: var(--text-body); line-height: 1.65; max-width: 720px; }
+    .faq-item.open .faq-answer { display: block; }
+
+    /* Support Form */
+    .support-grid { display: grid; grid-template-columns: 1fr; gap: 40px; }
+    @media (min-width: 900px) { .support-grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; } }
+    .form-card { background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 32px; box-shadow: var(--shadow-xs); }
+    .form-group { margin-bottom: 18px; }
+    .form-label { display: block; font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--bg-forest-deep); margin-bottom: 6px; }
+    .form-control { width: 100%; padding: 11px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border-strong); background: var(--surface-white); color: var(--text-primary); font-size: 14.5px; transition: border-color 0.15s ease; }
+    .form-control:focus { border-color: var(--bg-forest-deep); outline: none; }
+    .form-control.invalid { border-color: var(--status-danger); background: var(--status-danger-bg); }
+    .form-error { font-size: 12.5px; color: var(--status-danger); margin-top: 5px; display: none; }
+    .form-error.show { display: block; }
+    .form-notice { padding: 12px 14px; border-radius: var(--radius-sm); font-size: 13.5px; margin-bottom: 18px; border: 1px solid var(--border-subtle); background: var(--bg-ivory); color: var(--text-body); }
+    .form-notice.success { background: var(--status-success-bg); border-color: #B7D8CA; color: var(--status-success); }
+
+    /* Footer */
+    .public-footer { background: var(--bg-ivory); border-top: 1px solid var(--border-subtle); padding: 56px 0 32px; }
+    .footer-top { display: grid; grid-template-columns: 1fr; gap: 36px; padding-bottom: 40px; border-bottom: 1px solid var(--border-subtle); }
+    @media (min-width: 768px) { .footer-top { grid-template-columns: 1.4fr 1fr 1fr; } }
+    .footer-links { display: flex; flex-direction: column; gap: 10px; }
+    .footer-links h4 { font-size: 12px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .footer-links a, .footer-links button { text-align: left; font-size: 14px; color: var(--text-body); transition: color 0.15s; }
+    .footer-links a:hover, .footer-links button:hover { color: var(--bg-forest-deep); }
+    .footer-bottom { padding-top: 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; color: var(--text-muted); }
+
+    /* ==========================================================================
+       5. AUTHENTICATION VIEWS
+       ========================================================================== */
+    .auth-view { min-height: 100vh; background: var(--bg-ivory); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px 20px; }
+    .auth-card { width: 100%; max-width: 460px; background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-lg); padding: 36px 32px; box-shadow: var(--shadow-md); }
+    .auth-header { text-align: center; margin-bottom: 26px; }
+    .auth-header h1 { font-size: 26px; font-weight: 700; margin-top: 16px; }
+    .auth-header p { font-size: 14px; color: var(--text-muted); margin-top: 6px; }
+    .password-wrap { position: relative; }
+    .password-toggle { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 600; color: var(--bg-forest); padding: 4px 8px; }
+    .auth-row { display: flex; align-items: center; justify-content: space-between; font-size: 13.5px; margin-bottom: 20px; }
+    .auth-footer { text-align: center; margin-top: 22px; font-size: 14px; color: var(--text-muted); }
+    .auth-footer button { color: var(--bg-forest-deep); font-weight: 600; text-decoration: underline; }
+
+    /* ==========================================================================
+       6. STUDENT DASHBOARD (STRICT 100dvh FIXED-HEIGHT WORKSPACE)
+       ========================================================================== */
+    .dashboard-shell {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      height: 100vh;
+      height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      background: var(--bg-ivory);
+    }
+    .dash-sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: var(--sidebar-width);
+      background: var(--bg-forest-deep);
+      color: var(--text-on-dark);
+      display: flex;
+      flex-direction: column;
+      z-index: 300;
+      transform: translateX(-100%);
+      transition: transform 0.25s ease;
+      overflow: hidden;
+    }
+    .dash-sidebar.open { transform: translateX(0); }
+    @media (min-width: 1024px) {
+      .dash-sidebar {
+        position: relative;
+        flex: 0 0 var(--sidebar-width);
+        height: 100%;
+        max-height: 100dvh;
+        transform: translateX(0);
+      }
+    }
+    .dash-sidebar-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 36, 30, 0.55);
+      z-index: 299;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .dash-sidebar-backdrop.open { opacity: 1; visibility: visible; }
+    @media (min-width: 1024px) { .dash-sidebar-backdrop { display: none; } }
+
+    .sidebar-brand {
+      height: var(--dash-header-height);
+      padding: 0 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-on-dark);
+      flex-shrink: 0;
+    }
+    .sidebar-nav {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      overscroll-behavior: contain;
+      padding: 8px 10px 10px;
+    }
+    .sidebar-nav::-webkit-scrollbar { width: 5px; }
+    .sidebar-nav::-webkit-scrollbar-thumb { background: rgba(216, 196, 154, 0.25); border-radius: 99px; }
+    .nav-cat-label {
+      font-family: var(--font-display);
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--text-on-dark-muted);
+      padding: 9px 10px 4px;
+      opacity: 0.78;
+    }
+    .nav-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6.5px 10px;
+      border-radius: var(--radius-sm);
+      font-family: var(--font-display);
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-on-dark);
+      text-align: left;
+      transition: background-color 0.15s ease, color 0.15s ease;
+      margin-bottom: 1px;
+    }
+    .nav-item:hover { background: rgba(255, 255, 255, 0.08); }
+    .nav-item.active {
+      background: var(--bg-forest);
+      color: var(--accent-champagne);
+      font-weight: 600;
+    }
+    .nav-item-badge {
+      margin-left: auto;
+      background: var(--accent-champagne);
+      color: var(--bg-forest-deep);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 99px;
+    }
+    .sidebar-footer {
+      margin-top: auto;
+      padding: 14px 16px;
+      border-top: 1px solid var(--border-on-dark);
+      background: var(--bg-forest-deep);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .avatar-circle {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: var(--accent-champagne); color: var(--bg-forest-deep);
+      font-family: var(--font-display); font-weight: 700; font-size: 13px;
+      display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .sidebar-user-meta { flex: 1; min-width: 0; }
+    .sidebar-user-name { font-family: var(--font-display); font-size: 13px; font-weight: 700; color: var(--text-on-dark); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .sidebar-user-role { font-size: 11.5px; color: var(--text-on-dark-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+    /* Main Area (Header fixed, ONLY .dash-content scrolls) */
+    .dash-main-wrap {
+      flex: 1;
+      min-width: 0;
+      min-height: 0;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .dash-header {
+      flex-shrink: 0;
+      height: var(--dash-header-height);
+      background: rgba(247, 244, 236, 0.98);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 0 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      z-index: 100;
+    }
+    @media (min-width: 768px) { .dash-header { padding: 0 32px; } }
+    .dash-header-left { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; }
+    .dash-search-wrap {
+      position: relative;
+      flex: 1;
+      max-width: 520px;
+      min-width: 0;
+    }
+    .dash-search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+    .dash-search-input {
+      width: 100%;
+      height: 40px;
+      padding: 0 16px 0 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--surface-white);
+      color: var(--text-primary);
+      font-size: 13.5px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .dash-search-input::placeholder { color: var(--text-muted); }
+    .dash-search-input:focus {
+      outline: none;
+      border-color: var(--bg-forest-deep);
+      box-shadow: 0 0 0 3px rgba(23, 61, 50, 0.08);
+    }
+    .dash-search-results {
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      right: 0;
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      box-shadow: var(--shadow-md);
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 250;
+      padding: 6px;
+    }
+    .search-result-item {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      text-align: left;
+      font-size: 13.5px;
+      color: var(--text-primary);
+    }
+    .search-result-item:hover { background: var(--bg-ivory); }
+    .search-result-meta { font-size: 11.5px; color: var(--text-muted); white-space: nowrap; }
+    .search-empty { padding: 12px; font-size: 13px; color: var(--text-muted); text-align: center; }.dash-hamburger {
+      width: 38px; height: 38px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle); background: var(--surface-white);
+      color: var(--bg-forest-deep); display: inline-flex; align-items: center; justify-content: center;
+    }
+    @media (min-width: 1024px) { .dash-hamburger { display: none; } }
+    .dash-title { font-size: 19px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .dash-breadcrumb { font-size: 12px; color: var(--text-muted); }
+    .dash-header-right { display: flex; align-items: center; gap: 10px; }
+    .icon-btn {
+      position: relative; width: 38px; height: 38px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle); background: var(--surface-white);
+      color: var(--bg-forest-deep); display: inline-flex; align-items: center; justify-content: center;
+    }
+    .icon-btn:hover { border-color: var(--bg-forest-deep); }
+    .notif-dot {
+      position: absolute; top: 4px; right: 4px; min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 99px; background: var(--bg-forest-deep); color: var(--accent-champagne);
+      font-size: 10px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    }
+
+    .dash-content {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 24px 20px 56px;
+      width: 100%;
+      -webkit-overflow-scrolling: touch;
+    }
+    @media (min-width: 768px) { .dash-content { padding: 28px 32px 64px; } }
+    .dash-content-inner { max-width: 1200px; width: 100%; }
+
+    /* Reusable Dashboard Cards & Grids */
+    .card { background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 22px; box-shadow: var(--shadow-xs); }
+    .card-dark { background: var(--bg-forest-deep); color: var(--text-on-dark); border: 1px solid var(--bg-forest-deep); border-radius: var(--radius-md); padding: 24px; }
+    .card-dark h2, .card-dark h3, .card-dark h4 { color: var(--text-on-dark); }
+    .metrics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin: 22px 0; }
+    @media (min-width: 900px) { .metrics-grid { grid-template-columns: repeat(4, 1fr); gap: 18px; } }
+    .metric-label { font-size: 12.5px; color: var(--text-muted); font-weight: 500; }
+    .metric-value { font-family: var(--font-display); font-size: 26px; font-weight: 800; color: var(--bg-forest-deep); margin-top: 4px; }
+    .metric-sub { font-size: 12px; color: var(--bg-forest); margin-top: 4px; font-weight: 500; }
+
+    .dash-grid-2 { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 18px; }
+    @media (min-width: 900px) { .dash-grid-2 { grid-template-columns: 1.2fr 1fr; } }
+    .dash-grid-equal { display: grid; grid-template-columns: 1fr; gap: 18px; margin-bottom: 18px; }
+    @media (min-width: 768px) { .dash-grid-equal { grid-template-columns: repeat(2, 1fr); } }
+    .dash-grid-3 { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 700px) { .dash-grid-3 { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .dash-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+
+    .progress-track { width: 100%; height: 8px; background: var(--bg-ivory-alt); border-radius: 99px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--bg-forest); border-radius: 99px; transition: width 0.35s ease; }
+    .progress-fill.champagne { background: var(--accent-champagne); }
+
+    .pill { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--bg-ivory); color: var(--bg-forest-deep); border: 1px solid var(--border-subtle); }
+    .pill.forest { background: var(--bg-forest-deep); color: var(--accent-champagne); border-color: var(--bg-forest-deep); }
+    .pill.success { background: var(--status-success-bg); color: var(--status-success); border-color: #C2DFD2; }
+    .pill.warning { background: var(--status-warning-bg); color: var(--status-warning); border-color: #ECD9B0; }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; align-items: center; }
+    .filter-pill { padding: 7px 14px; border-radius: 99px; font-family: var(--font-display); font-size: 13px; font-weight: 600; border: 1px solid var(--border-subtle); background: var(--surface-white); color: var(--text-body); }
+    .filter-pill.active { background: var(--bg-forest-deep); color: var(--surface-white); border-color: var(--bg-forest-deep); }
+
+    /* Achievements Grid */
+    .achievements-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 640px) { .achievements-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1100px) { .achievements-grid { grid-template-columns: repeat(4, 1fr); } }
+    .ach-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; background: var(--surface-white); display: flex; flex-direction: column; gap: 8px; }
+    .ach-card.earned { border-color: var(--accent-champagne); background: #FAF7F0; }
+    .ach-icon { width: 34px; height: 34px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; background: var(--bg-ivory-alt); color: var(--text-body); font-size: 15px; flex-shrink: 0; }
+    .ach-card.earned .ach-icon { background: var(--bg-forest-deep); color: var(--accent-champagne); }
+
+    /* ==========================================================================
+       7. MODAL & TOAST
+       ========================================================================== */
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(23, 61, 50, 0.5); z-index: 500; display: flex; align-items: center; justify-content: center; padding: 20px; }
+    .modal-box { width: 100%; max-width: 560px; max-height: 88vh; overflow-y: auto; background: var(--surface-white); border-radius: var(--radius-lg); padding: 28px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-subtle); }
+    .modal-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--border-subtle); }
+    #toast-box {
+      position: fixed; bottom: 24px; right: 24px; z-index: 600; background: var(--bg-forest-deep); color: var(--text-on-dark);
+      padding: 12px 18px; border-radius: var(--radius-sm); font-size: 13.5px; box-shadow: var(--shadow-lg);
+      border-left: 3px solid var(--accent-champagne); opacity: 0; transform: translateY(10px); pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    #toast-box.show { opacity: 1; transform: translateY(0); }
+
+/* --- Member 3: Skill Assessment (Styled to VYORA Design System) --- */
+    .assessment-box {
+      background: var(--surface-white);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .assessment-box h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--bg-forest-deep);
+    }
+    .question-description {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+    .option-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 9px;
+    }
+    .option-list label {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-sm);
+      background: var(--bg-ivory);
+      font-size: 13.5px;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+    .option-list label:hover {
+      border-color: var(--bg-forest);
+      background: var(--surface-white);
+    }
+    .option-list input {
+      accent-color: var(--bg-forest-deep);
+      flex-shrink: 0;
+    }
+    .poll-row { margin-top: 14px; }
+    .poll-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+    .selected-skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .selected-skills span {
+      padding: 5px 11px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--bg-ivory);
+      color: var(--bg-forest-deep);
+      border: 1px solid var(--border-subtle);
+    }
+
+    /* --- Member 5: Career Library --- */
+    .cl-page { width: 100%; font-family: var(--font-body); color: var(--text-primary); }
+    .cl-heading { margin-bottom: 24px; }
+    .cl-eyebrow { display: inline-block; font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--bg-forest); margin-bottom: 8px; }
+    .cl-heading h1 { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; }
+    .cl-heading p { font-size: 14.5px; line-height: 1.65; color: var(--text-muted); max-width: 750px; }
+    .cl-controls { background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; margin-bottom: 26px; box-shadow: var(--shadow-sm); }
+    .cl-search-box { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 15px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-ivory); color: var(--bg-forest); }
+    .cl-search-box svg { flex-shrink: 0; }
+    .cl-search-box input { width: 100%; height: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 14px; color: var(--text-primary); }
+    .cl-search-box input::placeholder { color: var(--text-muted); }
+    .cl-page .cl-search-box input:focus, .cl-page .cl-search-box input:focus-visible { outline: none; box-shadow: none; border-color: transparent; }
+    .cl-filter-title { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: var(--text-primary); }
+    .cl-filter-wrapper { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .cl-filter-list { display: flex; flex: 1; min-width: 0; gap: 10px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+    .cl-filter-list::-webkit-scrollbar { display: none; }
+    .cl-filter-btn { flex: 0 0 150px; height: 40px; padding: 0 10px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-white); color: var(--text-primary); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s ease; }
+    .cl-filter-btn:hover { background: var(--bg-ivory); border-color: var(--bg-forest); }
+    .cl-filter-btn.active { background: var(--bg-forest-deep); border-color: var(--bg-forest-deep); color: var(--text-on-dark); }
+    .cl-arrow { width: 36px; height: 40px; flex-shrink: 0; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-white); color: var(--bg-forest-deep); cursor: pointer; transition: 0.2s; }
+    .cl-arrow:hover { background: var(--bg-forest-deep); color: #FFFFFF; }
+    .cl-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .cl-results-heading h2 { font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+    #cl-result-count { font-size: 13px; color: var(--text-muted); }
+    .cl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .cl-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-sm); transition: transform 0.25s, box-shadow 0.25s; }
+    .cl-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .cl-card-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .cl-category { display: inline-block; padding: 5px 10px; background: var(--bg-ivory-alt); color: var(--bg-forest-deep); border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .cl-match { font-size: 12px; font-weight: 700; color: var(--bg-forest); }
+    .cl-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--text-primary); line-height: 1.35; }
+    .cl-card p { flex: 1; font-size: 13.5px; line-height: 1.6; color: var(--text-body); }
+    .cl-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cl-skill { padding: 4px 9px; background: var(--bg-ivory); border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 12px; color: var(--text-body); }
+    .cl-actions { display: flex; gap: 8px; padding-top: 12px; margin-top: auto; border-top: 1px solid var(--border-subtle); }
+    .cl-details-btn { flex: 1; padding: 9px 12px; border: none; border-radius: 8px; background: var(--bg-forest-deep); color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .cl-details-btn:hover { background: var(--bg-forest); }
+    .cl-save-btn { padding: 9px 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-white); color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .cl-save-btn:hover, .cl-save-btn.saved { background: var(--bg-ivory-alt); border-color: var(--bg-forest); }
+    .cl-empty { grid-column: 1 / -1; padding: 35px 20px; text-align: center; background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: 14px; color: var(--text-muted); }
+    @media (max-width: 1100px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 650px) { .cl-grid { grid-template-columns: 1fr; } .cl-heading h1 { font-size: 25px; } .cl-filter-btn { flex-basis: 140px; } }
+
+    /* --- Compact Auth Card (Removes slight scroll on Create Account) --- */
+    #view-signup.auth-view {
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    #view-signup .auth-card {
+      padding: 28px 32px;
+    }
+    #view-signup .auth-header {
+      margin-bottom: 18px;
+    }
+    #view-signup .form-group {
+      margin-bottom: 12px;
+    }
+    #view-signup .form-control {
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+    #view-signup .auth-footer {
+      margin-top: 14px;
+    }
+
+    @media print {
+      body.dashboard-active { overflow: visible !important; height: auto !important; }
+      .dashboard-shell { position: static !important; height: auto !important; overflow: visible !important; }
+      .dash-sidebar, .dash-header, .no-print { display: none !important; }
+      .dash-content { overflow: visible !important; padding: 0 !important; }
+      body { background: #fff !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- OFFICIAL VYORA FACETED V MONOGRAM -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="vyora-monogram" viewBox="0 0 100 96">
+        <g stroke="#173D32" stroke-width="2.4" stroke-linejoin="round" fill="#D8C49A">
+          <polygon points="24,10 38,34 10,34" />
+          <polygon points="76,10 90,34 62,34" />
+          <polygon points="10,34 38,34 24,58" />
+          <polygon points="38,34 50,58 24,58" />
+          <polygon points="62,34 90,34 76,58" />
+          <polygon points="62,34 76,58 50,58" />
+          <polygon points="24,58 50,58 37,80" />
+          <polygon points="50,58 76,58 63,80" />
+          <polygon points="50,58 63,80 37,80" />
+          <polygon points="37,80 63,80 50,94" />
+        </g>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- LOADING REVEAL SCREEN -->
+  <div id="splash-screen" role="status" aria-label="Loading VYORA">
+    <div class="splash-inner">
+      <svg width="78" height="75" aria-hidden="true"><use href="#vyora-monogram"></use></svg>
+      <div class="splash-wordmark">VYORA</div>
+      <div class="splash-tagline">Discover your potential. Define your future.</div>
+      <div class="splash-bar"><div class="splash-bar-fill" id="splash-bar-fill"></div></div>
+      <div class="splash-caption">Preparing your journey...</div>
+    </div>
+  </div>
+
+  <!-- VIEW 1: PUBLIC LANDING PAGE -->
+  <div id="view-landing">
+    <header class="public-header">
+      <div class="container public-nav-inner">
+        <a href="#landing" class="brand-link" aria-label="VYORA Home">
+          <span class="logo-box"><svg width="24" height="23" aria-hidden="true"><use href="#vyora-monogram"></use></svg></span>
+          <span class="brand-wordmark">VYORA</span>
+        </a>
+
+        <nav class="public-nav-links" aria-label="Primary navigation">
+          <a href="#section-hero">Home</a>
+          <a href="#section-about">About</a>
+          <a href="#section-features">Features</a>
+          <a href="#section-faqs">FAQs</a>
+          <a href="#section-support">Support</a>
+        </nav>
+
+        <div class="public-nav-actions">
+          <button class="btn btn-ghost btn-sm" onclick="VYORA_ROUTER.go('signin')">Sign In</button>
+          <button class="btn btn-primary btn-sm" onclick="VYORA_ROUTER.go('signup')">Get Started</button>
+        </div>
+
+        <button class="hamburger-btn" id="landing-hamburger" aria-label="Open navigation menu" aria-expanded="false" aria-controls="landing-mobile-drawer">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Mobile Landing Drawer -->
+    <div class="mobile-drawer-backdrop" id="landing-drawer-backdrop"></div>
+    <aside class="mobile-drawer" id="landing-mobile-drawer" aria-label="Mobile navigation">
+      <div class="mobile-drawer-head">
+        <span class="brand-link">
+          <span class="logo-box"><svg width="22" height="21"><use href="#vyora-monogram"></use></svg></span>
+          <span class="brand-wordmark">VYORA</span>
+        </span>
+        <button class="hamburger-btn" id="landing-drawer-close" aria-label="Close navigation menu">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <div class="mobile-drawer-links">
+        <a href="#section-hero" data-close-drawer>Home</a>
+        <a href="#section-about" data-close-drawer>About</a>
+        <a href="#section-how" data-close-drawer>How It Works</a>
+        <a href="#section-faqs" data-close-drawer>FAQs</a>
+        <a href="#section-support" data-close-drawer>Support</a>
+      </div>
+      <div class="mobile-drawer-actions">
+        <button class="btn btn-secondary btn-block" onclick="closeLandingDrawer(); VYORA_ROUTER.go('signin')">Sign In</button>
+        <button class="btn btn-primary btn-block" onclick="closeLandingDrawer(); VYORA_ROUTER.go('signup')">Get Started</button>
+      </div>
+    </aside>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero-section" id="section-hero">
+        <div class="container hero-grid">
+          <div class="reveal">
+            <span class="eyebrow">Student Career Navigation</span>
+            <h1 class="hero-title">Beyond Learning. <span class="editorial-accent">Towards Becoming.</span></h1>
+            <p class="hero-copy">
+              Turn curiosity into direction. VYORA helps students discover suitable careers through their interests, skills, and personalized guidance—all in one calm workspace.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn btn-primary" onclick="VYORA_ROUTER.go('signup')">Start Your Journey</button>
+              <button class="btn btn-secondary" onclick="enterDemoMode()">Explore Demo</button>
+            </div>
+          </div>
+
+          <div class="hero-visual-stack reveal">
+            <div class="hero-graph-card" aria-label="Upward career growth visualization">
+              <div class="hero-graph-head">
+                <span>Career Clarity Index</span>
+                <span>Upward Growth</span>
+              </div>
+              <svg viewBox="0 0 360 165" width="100%" height="auto" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Upward trending career growth line chart">
+                <defs>
+                  <linearGradient id="vyoraHeroGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#D8C49A" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#D8C49A" stop-opacity="0.02"/>
+                  </linearGradient>
+                </defs>
+                <line x1="16" y1="36" x2="344" y2="36" stroke="#E5E2D8" stroke-dasharray="4 4"/>
+                <line x1="16" y1="80" x2="344" y2="80" stroke="#E5E2D8" stroke-dasharray="4 4"/>
+                <line x1="16" y1="124" x2="344" y2="124" stroke="#E5E2D8" stroke-dasharray="4 4"/>
+                <path d="M22 128 L98 106 L174 84 L250 52 L332 24 L332 138 L22 138 Z" fill="url(#vyoraHeroGrad)"/>
+                <path d="M22 128 L98 106 L174 84 L250 52 L332 24" stroke="#173D32" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="22" cy="128" r="4" fill="#D8C49A" stroke="#173D32" stroke-width="2"/>
+                <circle cx="98" cy="106" r="4" fill="#D8C49A" stroke="#173D32" stroke-width="2"/>
+                <circle cx="174" cy="84" r="4" fill="#D8C49A" stroke="#173D32" stroke-width="2"/>
+                <circle cx="250" cy="52" r="4" fill="#D8C49A" stroke="#173D32" stroke-width="2"/>
+                <circle cx="332" cy="24" r="5" fill="#173D32" stroke="#D8C49A" stroke-width="2.5"/>
+                <text x="16" y="156" font-family="Inter, sans-serif" font-size="10.5" fill="#6A726A">Discover</text>
+                <text x="156" y="156" font-family="Inter, sans-serif" font-size="10.5" fill="#6A726A">Explore</text>
+                <text x="308" y="156" font-family="Inter, sans-serif" font-size="10.5" fill="#173D32" font-weight="600">Grow</text>
+              </svg>
+            </div>
+
+            <div class="pathway-panel" aria-label="VYORA 4 Core Stages">
+              <div class="pathway-mini-grid">
+                <div class="pathway-mini-item"><div class="pathway-num">01</div><h4>Discover</h4></div>
+                <div class="pathway-mini-item"><div class="pathway-num">02</div><h4>Assess</h4></div>
+                <div class="pathway-mini-item"><div class="pathway-num">03</div><h4>Explore</h4></div>
+                <div class="pathway-mini-item"><div class="pathway-num">04</div><h4>Progress</h4></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- About VYORA -->
+      <section class="section section-white" id="section-about">
+        <div class="container about-grid reveal">
+          <div>
+            <span class="eyebrow">About VYORA</span>
+            <h2 class="section-title">Clarity begins with <span class="editorial-accent">understanding yourself.</span></h2>
+            <p class="section-subtitle">
+              Most students are asked to pick a career direction before they have a structured way to connect what they study with what they genuinely enjoy doing.
+            </p>
+          </div>
+          <div class="about-points">
+            <div class="about-point">
+              <h4>Grades don't tell the whole story</h4>
+              <p>Academic performance measures exam preparation, not necessarily which environments, problems, or teams will energize your long-term work.</p>
+            </div>
+            <div class="about-point">
+              <h4>Interests + skills reveal direction</h4>
+              <p>By pairing your technical abilities with problem-solving preferences, VYORA highlights career clusters worth investigating deeply.</p>
+            </div>
+            <div class="about-point">
+              <h4>Structured discovery over guesswork</h4>
+              <p>Instead of scattered tabs and generic advice, everything—assessment, library, roadmaps, and progress—lives in one calm workspace.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works -->
+      <section class="section" id="section-how">
+        <div class="container reveal">
+          <span class="eyebrow">How It Works</span>
+          <h2 class="section-title">A five-stage journey <span class="editorial-accent">built for students.</span></h2>
+          <p class="section-subtitle">Move calmly from initial reflection to an actionable career-development plan.</p>
+          <div class="steps-grid">
+            <div class="step-card"><span class="step-badge">STAGE 01</span><h3>Build Your Profile</h3><p>Add your degree, coursework, existing skills, and areas of curiosity.</p></div>
+            <div class="step-card"><span class="step-badge">STAGE 02</span><h3>Discover Your Strengths</h3><p>Take the interactive assessment to map your interest and skill profile.</p></div>
+            <div class="step-card"><span class="step-badge">STAGE 03</span><h3>Explore Career Matches</h3><p>Review explainable, rule-based career suggestions tailored to your inputs.</p></div>
+            <div class="step-card"><span class="step-badge">STAGE 04</span><h3>Create Your Roadmap</h3><p>Break your chosen direction into short-term and long-term milestones.</p></div>
+            <div class="step-card"><span class="step-badge">STAGE 05</span><h3>Track Your Progress</h3><p>Check off skills, save resources, and export a printable career report.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Platform Features -->
+      <section class="section section-white" id="section-features">
+        <div class="container reveal">
+          <span class="eyebrow">Platform Features</span>
+          <h2 class="section-title">Everything needed to navigate with confidence.</h2>
+          <div class="features-list">
+            <div class="feature-row">
+              <div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1.5-4 14.5-4 16 0" stroke-linecap="round"/></svg></div>
+              <h3>Student Profile</h3>
+              <p>Capture your educational background, current skills, interests, and preferred career direction in one editable record.</p>
+            </div>
+            <div class="feature-row">
+              <div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4"/><rect x="3" y="4" width="18" height="16" rx="2"/></svg></div>
+              <h3>Interest &amp; Skill Assessment</h3>
+              <p>Structured multiple-choice check-ins evaluate your preferences across technology, design, data, business, and research.</p>
+            </div>
+            <div class="feature-row">
+              <div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3z" stroke-linejoin="round"/></svg></div>
+              <h3>Career Recommendations</h3>
+              <p>Transparent, rule-based matching explains why a role fits your profile—without black-box predictions or unrealistic promises.</p>
+            </div>
+            <div class="feature-row">
+              <div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 19h16M4 15l5-5 4 4 7-7" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+              <h3>Career Information &amp; Roadmaps</h3>
+              <p>Explore required skills, qualifications, and related roles, then build an interactive checklist of milestones with target dates.</p>
+            </div>
+            <div class="feature-row">
+              <div class="feature-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg></div>
+              <h3>Career Dashboard &amp; Progress</h3>
+              <p>Monitor profile completion, skill gaps, saved guides, achievements, and completed milestones inside an organized student workspace.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Why VYORA -->
+      <section class="section section-dark" id="section-why">
+        <div class="container reveal">
+          <span class="eyebrow light">Why VYORA</span>
+          <h2 class="section-title">Designed for <span class="editorial-accent" style="color: var(--accent-champagne);">clarity</span>, not hype.</h2>
+          <p class="section-subtitle" style="color: var(--text-on-dark-muted);">No guaranteed job claims or fabricated metrics—just a calm, practical structure for making better student decisions.</p>
+          <div class="why-grid">
+            <div class="why-item"><h3>Personalized career exploration</h3><p>Focus on roles aligned with your actual interests and strengths rather than blindly following campus trends.</p></div>
+            <div class="why-item"><h3>Structured career planning</h3><p>Convert broad ambitions into concrete short-term tasks, skill gaps to close, and realistic target dates.</p></div>
+            <div class="why-item"><h3>Continuous progress tracking</h3><p>See your growth over time as you complete milestones, practice skills, and refine your career goal.</p></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQs -->
+      <section class="section" id="section-faqs">
+        <div class="container reveal">
+          <span class="eyebrow">FAQs</span>
+          <h2 class="section-title">Frequently asked questions.</h2>
+          <div class="faq-list" id="landing-faq-list"></div>
+        </div>
+      </section>
+
+      <!-- Support -->
+      <section class="section section-white" id="section-support">
+        <div class="container support-grid reveal">
+          <div>
+            <span class="eyebrow">Support</span>
+            <h2 class="section-title">We're here to help.</h2>
+            <p class="section-subtitle">
+              Have a question about the VYORA student platform or module integration? Send a message using this form.
+            </p>
+            <div class="form-notice" style="margin-top: 24px;">
+              <strong>Note:</strong> This is a frontend-only simulation. Form submissions are validated locally and are not sent to an external email server.
+            </div>
+          </div>
+          <form class="form-card" id="landing-contact-form" novalidate>
+            <div id="contact-form-feedback" class="hidden"></div>
+            <div class="form-group">
+              <label class="form-label" for="contact-name">Full Name</label>
+              <input class="form-control" id="contact-name" type="text" placeholder="Your full name" required />
+              <div class="form-error" id="err-contact-name">Please enter your full name.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-email">Email Address</label>
+              <input class="form-control" id="contact-email" type="email" placeholder="you@example.com" required />
+              <div class="form-error" id="err-contact-email">Please enter a valid email address.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-subject">Subject</label>
+              <input class="form-control" id="contact-subject" type="text" placeholder="How can we help?" required />
+              <div class="form-error" id="err-contact-subject">Please enter a subject.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="contact-message">Message</label>
+              <textarea class="form-control" id="contact-message" rows="4" placeholder="Write your message..." required></textarea>
+              <div class="form-error" id="err-contact-message">Please enter at least 10 characters.</div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block">Send Message (Simulated)</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- Final CTA -->
+      <section class="section section-dark" style="text-align: center;">
+        <div class="container reveal">
+          <span class="eyebrow light">Begin Today</span>
+          <h2 class="section-title" style="max-width: 640px; margin: 0 auto 24px;">Your potential deserves <span class="editorial-accent" style="color: var(--accent-champagne);">a plan.</span></h2> <button class="btn btn-champagne" onclick="VYORA_ROUTER.go('signup')">Create Your VYORA Account</button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="public-footer">
+      <div class="container">
+        <div class="footer-top">
+          <div>
+            <a href="#landing" class="brand-link">
+              <span class="logo-box"><svg width="24" height="23"><use href="#vyora-monogram"></use></svg></span>
+              <span class="brand-wordmark">VYORA</span>
+            </a>
+            <p style="margin-top: 12px; font-size: 14px; color: var(--text-muted); max-width: 320px;">
+              Discover your potential. Define your future. An editorial student career-navigation workspace.
+            </p>
+          </div>
+          <div class="footer-links">
+            <h4>Navigation</h4>
+            <a href="#section-about">About</a>
+            <a href="#section-how">How It Works</a>
+            <a href="#section-faqs">FAQs</a>
+            <a href="#section-support">Support</a>
+          </div>
+          <div class="footer-links">
+            <h4>Legal &amp; Access</h4>
+            <a href="#section-support">Contact</a>
+            <button type="button" onclick="openInfoModal('Privacy Policy', 'VYORA currently runs as a frontend-only college project demonstration. No personal data or credentials are transmitted to or stored on any external server.')">Privacy Policy</button>
+            <button type="button" onclick="openInfoModal('Terms & Conditions', 'This prototype is intended for educational demonstration and student career-exploration simulation. Recommendations are rule-based and should not be treated as professional career guarantees.')">Terms &amp; Conditions</button>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; 2026 VYORA. Frontend Demonstration Build.</span>
+          <span>Forest Green &times; Champagne Design System</span>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- VIEW 2: SIGN IN -->
+  <div id="view-signin" class="auth-view hidden">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="#landing" class="brand-link" style="justify-content: center;">
+          <span class="logo-box lg"><svg width="28" height="27"><use href="#vyora-monogram"></use></svg></span>
+        </a>
+        <h1>Welcome back</h1>
+        <p>Sign in to continue to your VYORA workspace.</p>
+      </div>
+      
+      <form id="signin-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="signin-email">Email Address</label>
+          <input class="form-control" id="signin-email" type="email" value="arya.kadu@vyora.edu" required />
+          <div class="form-error" id="err-signin-email">Please enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signin-password">Password</label>
+          <div class="password-wrap">
+            <input class="form-control" id="signin-password" type="password" value="demo1234" required />
+            <button type="button" class="password-toggle" data-toggle-pass="signin-password">Show</button>
+          </div>
+          <div class="form-error" id="err-signin-password">Please enter your password.</div>
+        </div>
+        <div class="auth-row">
+          <label style="display:flex;align-items:center;gap:6px;cursor:pointer;">
+            <input type="checkbox" id="signin-remember" checked /> Remember me
+          </label>
+          <button type="button" style="color:var(--bg-forest);font-weight:600;" onclick="openInfoModal('Reset Password (Demo)', 'Because this frontend demo has no backend connected, you can sign in directly with any valid email and password to explore the student dashboard.')">Forgot password?</button>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Sign In to Dashboard</button>
+      </form>
+      <div class="auth-footer">
+        New to VYORA? <button type="button" onclick="VYORA_ROUTER.go('signup')">Create Account</button>
+        <div style="margin-top: 14px;">
+          <button type="button" onclick="VYORA_ROUTER.go('landing')" style="background: transparent; border: 1px solid var(--border-strong); color: var(--bg-forest-deep); padding: 7px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;">&larr; Back to Website</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIEW 3: CREATE ACCOUNT -->
+  <div id="view-signup" class="auth-view hidden">
+    <div class="auth-card">
+      <div class="auth-header">
+        <a href="#landing" class="brand-link" style="justify-content: center;">
+          <span class="logo-box lg"><svg width="28" height="27"><use href="#vyora-monogram"></use></svg></span>
+        </a>
+        <h1>Create your account</h1>
+        <p>Start mapping your interests, skills, and career roadmap.</p>
+      </div>
+     
+      <form id="signup-form" novalidate>
+        <div class="form-group">
+          <label class="form-label" for="signup-name">Full Name</label>
+          <input class="form-control" id="signup-name" type="text" placeholder="e.g., Arya Kadu" required />
+          <div class="form-error" id="err-signup-name">Please enter your full name.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-email">Email Address</label>
+          <input class="form-control" id="signup-email" type="email" placeholder="you@college.edu" required />
+          <div class="form-error" id="err-signup-email">Please enter a valid email address.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-password">Password</label>
+          <div class="password-wrap">
+            <input class="form-control" id="signup-password" type="password" placeholder="Minimum 6 characters" required />
+            <button type="button" class="password-toggle" data-toggle-pass="signup-password">Show</button>
+          </div>
+          <div class="form-error" id="err-signup-password">Password must be at least 6 characters.</div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="signup-confirm">Confirm Password</label>
+          <div class="password-wrap">
+            <input class="form-control" id="signup-confirm" type="password" placeholder="Re-enter password" required />
+            <button type="button" class="password-toggle" data-toggle-pass="signup-confirm">Show</button>
+          </div>
+          <div class="form-error" id="err-signup-confirm">Passwords do not match.</div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Create Account &amp; Enter Dashboard</button>
+      </form>
+      <div class="auth-footer">
+        Already have an account? <button type="button" onclick="VYORA_ROUTER.go('signin')">Sign In</button>
+        <div style="margin-top: 14px;">
+          <button type="button" onclick="VYORA_ROUTER.go('landing')" style="background: transparent; border: 1px solid var(--border-strong); color: var(--bg-forest-deep); padding: 7px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;">&larr; Back to Website</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FIRST-TIME STUDENT EDUCATION SETUP (STEP 1) -->
+  <div id="view-onboarding" class="auth-view hidden">
+    <div class="auth-card" style="max-width: 720px;">
+      <div class="auth-header">
+        <span class="eyebrow">Step 1 &middot; Profile Setup</span>
+        <h1>Contact Details &amp; Academic Background</h1>
+        <p>Complete your contact and education details to personalize your VYORA workspace.</p>
+      </div>
+      <form id="onboarding-profile-form">
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--bg-forest-deep); margin-bottom: 12px;">Contact Details</h4>
+        <div class="dash-grid-equal" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="ob-mobile">Mobile Number</label>
+            <input class="form-control" type="tel" id="ob-mobile" placeholder="e.g., 9876543210" pattern="[0-9]{10}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-city">City</label>
+            <input class="form-control" type="text" id="ob-city" placeholder="e.g., Pune" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-state">State</label>
+            <input class="form-control" type="text" id="ob-state" placeholder="e.g., Maharashtra" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ob-address">Address</label>
+          <textarea class="form-control" id="ob-address" rows="2" placeholder="Enter your residential address" required></textarea>
+        </div>
+
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--bg-forest-deep); margin: 20px 0 12px;">Academic Background</h4>
+        <div class="dash-grid-equal" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="ob-qual">Highest Qualification</label>
+            <input class="form-control" id="ob-qual" placeholder="e.g., 12th / Diploma / B.E." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-course">Course / Branch</label>
+            <input class="form-control" id="ob-course" placeholder="e.g., Computer Engineering" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-inst">School / College</label>
+            <input class="form-control" id="ob-inst" placeholder="e.g., Sinhgad Institute of Technology" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-university">University / Board</label>
+            <input class="form-control" id="ob-university" placeholder="e.g., SPPU" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-year">Current Year of Study</label>
+            <select class="form-control" id="ob-year" required>
+              <option value="First Year">First Year</option>
+              <option value="Second Year">Second Year</option>
+              <option value="Third Year">Third Year</option>
+              <option value="Final Year">Final Year</option>
+              <option value="Graduated">Graduated</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-passyear">Year of Passing</label>
+            <input class="form-control" type="number" id="ob-passyear" min="2000" max="2035" placeholder="e.g., 2029" required />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:12px;">Save &amp; Enter Dashboard</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- VIEW 4: STUDENT DASHBOARD (STRICT 100dvh FIXED-HEIGHT WORKSPACE) -->
+  <div id="view-dashboard" class="dashboard-shell hidden">
+    <div class="dash-sidebar-backdrop" id="dash-sidebar-backdrop"></div>
+
+    <aside class="dash-sidebar" id="dash-sidebar" aria-label="Dashboard navigation">
+      <div class="sidebar-brand">
+        <a href="#dashboard" class="brand-link" onclick="setActiveModule('overview'); return false;">
+          <svg width="26" height="25" aria-hidden="true"><use href="#vyora-monogram"></use></svg>
+          <span class="brand-wordmark light">VYORA</span>
+        </a>
+        <button class="dash-hamburger" id="dash-sidebar-close" style="background:transparent;border-color:var(--border-on-dark);color:var(--text-on-dark);" aria-label="Close sidebar">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav"></nav>
+      <div class="sidebar-footer">
+        <div class="avatar-circle" id="sidebar-avatar">AK</div>
+        <div class="sidebar-user-meta">
+          <div class="sidebar-user-name" id="sidebar-user-name">Arya Kadu</div>
+          <div class="sidebar-user-role">Student Workspace</div>
+        </div>
+        <button title="Log out" aria-label="Log out" style="color:var(--text-on-dark-muted);padding:6px;" onclick="handleLogout()">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main-wrap">
+      <header class="dash-header">
+        <div class="dash-header-left">
+          <button class="dash-hamburger" id="dash-hamburger" aria-label="Open sidebar" aria-expanded="false" aria-controls="dash-sidebar">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round"/></svg>
+          </button>
+
+          <div class="dash-search-wrap" id="dash-search-wrap">
+            <svg class="dash-search-icon" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M21 21l-4.3-4.3" stroke-linecap="round"/>
+            </svg>
+            <input
+              type="search"
+              id="dash-global-search"
+              class="dash-search-input"
+              placeholder="Search careers, modules, tasks..."
+              aria-label="Search dashboard"
+              autocomplete="off"
+            />
+            <div class="dash-search-results hidden" id="dash-search-results" role="listbox"></div>
+          </div>
+        </div>
+        <div class="dash-header-right">
+          <button class="icon-btn" title="Search Career Library" aria-label="Search Career Library" onclick="setActiveModule('library')">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
+          </button>
+          <button class="icon-btn" title="Notifications" aria-label="Notifications" onclick="setActiveModule('notifications')">
+            <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span class="notif-dot" id="header-notif-badge">2</span>
+          </button>
+          <button class="avatar-circle" id="header-avatar" style="cursor:pointer;border:1px solid var(--bg-forest-deep);" title="My Profile" onclick="setActiveModule('profile')">AK</button>
+        </div>
+      </header>
+
+      <main class="dash-content" id="dash-content-scroll">
+        <div class="dash-content-inner" id="dash-content"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Shared Modal -->
+  <div id="shared-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="modal-title">Title</h3>
+        <button class="btn btn-secondary btn-sm" onclick="closeModal()">Close</button>
+      </div>
+      <div id="modal-body" style="font-size:14.5px;color:var(--text-body);line-height:1.65;"></div>
+    </div>
+  </div>
+
+  <!-- Shared Toast -->
+  <div id="toast-box" role="status" aria-live="polite"></div>
+
+  <script>
+    /* 1. STATE */
+    const VYORA_STATE = {
+      activeView: 'landing',
+      activeModule: 'overview',
+      libraryFilter: 'All',
+      librarySearch: '',
+      user: {
+        name: '',
+        email: '',
+        degree: '',
+        institution: '',
+        year: '',
+        interests: '',
+        skills: '',
+        goal: ''
+      },
+      assessmentCompleted: true,
+      assessmentScore: { tech: 84, design: 88, data: 72, business: 64, research: 68 },
+      careers: [
+        { id: 'ux-eng', title: 'Product & UX Engineer', category: 'Design', match: 88, desc: 'Bridge design craft and frontend engineering to ship intuitive, accessible digital products.', skills: ['HTML/CSS', 'JavaScript', 'Figma', 'Accessibility'], qual: 'B.E. / B.Tech / B.Des or strong portfolio' },
+        { id: 'fe-dev', title: 'Frontend Software Engineer', category: 'Technology', match: 85, desc: 'Build fast, responsive web applications and scalable design systems for modern platforms.', skills: ['JavaScript', 'TypeScript', 'React', 'Testing'], qual: 'B.E. / B.Tech / BCA / CS Degree' },
+        { id: 'data-analyst', title: 'Data & Product Analyst', category: 'Data & AI', match: 76, desc: 'Translate user behavior and business metrics into clear insights that guide product decisions.', skills: ['SQL', 'Python', 'Statistics', 'Visualization'], qual: 'Any quantitative bachelor degree' },
+        { id: 'pm-assoc', title: 'Associate Product Manager', category: 'Business', match: 72, desc: 'Define product requirements, coordinate cross-functional teams, and prioritize user value.', skills: ['User Research', 'Roadmapping', 'Analytics', 'Communication'], qual: 'Engineering, Design, or Business degree' },
+        { id: 'ux-res', title: 'UX Researcher', category: 'Research', match: 74, desc: 'Run usability studies and interviews to uncover unmet student and customer needs.', skills: ['Interviews', 'Synthesis', 'Wireframing', 'Usability Testing'], qual: 'HCI, Psychology, Design, or CS' },
+        { id: 'ai-app', title: 'Applied AI Engineer', category: 'Data & AI', match: 70, desc: 'Integrate practical machine-learning workflows into reliable student and enterprise tools.', skills: ['Python', 'APIs', 'Prompt Design', 'Evaluation'], qual: 'B.E. / B.Tech in CS, AI, or Data Science' }
+      ],
+      savedCareerIds: ['ux-eng', 'fe-dev'],
+      recentResources: [
+        { title: 'Accessible Design Systems Guide', area: 'Skill Studio', time: 'Today', module: 'studio' },
+        { title: 'Product & UX Engineer Profile', area: 'Career Library', time: 'Yesterday', module: 'library' },
+        { title: 'SQL Cohort Analysis Workbook', area: 'Topic Mastery', time: '2 days ago', module: 'mastery' }
+      ],
+      milestones: [
+        { id: 1, title: 'Complete VYORA Interest & Skill Assessment', term: 'Short-Term', date: 'Completed', done: true },
+        { id: 2, title: 'Build a responsive portfolio case study', term: 'Short-Term', date: 'Jan 2027', done: true },
+        { id: 3, title: 'Master accessible component patterns', term: 'Short-Term', date: 'Feb 2027', done: false },
+        { id: 4, title: 'Complete 2 usability testing sessions', term: 'Long-Term', date: 'Mar 2027', done: false },
+        { id: 5, title: 'Publish capstone project documentation', term: 'Long-Term', date: 'Apr 2027', done: false }
+      ],
+      studioTasks: [
+        { id: 's1', title: 'Audit a web app for WCAG AA contrast', area: 'Accessibility', status: 'Done' },
+        { id: 's2', title: 'Design a responsive dashboard grid', area: 'UI Systems', status: 'In Progress' },
+        { id: 's3', title: 'Write SQL cohort analysis queries', area: 'Analytics', status: 'To Do' },
+        { id: 's4', title: 'Draft a 1-page product requirements doc', area: 'Product', status: 'To Do' }
+      ],
+      communityPosts: [
+        { id: 'p1', author: 'Rohan S.', role: 'Final Year IT', category: 'Portfolios', text: 'Tip for anyone targeting UX Engineer roles: document your design trade-offs, not just final screenshots.', likes: 14, liked: false },
+        { id: 'p2', author: 'Meera N.', role: 'Third Year CS', category: 'Assessments', text: 'Taking the skill assessment helped me realize I enjoy product analytics way more than pure backend tuning.', likes: 9, liked: true }
+      ],
+      notifications: [
+        { id: 'n1', title: 'Assessment results updated', desc: 'Your rule-based career match summary is ready to view in Academic Intelligence.', time: 'Today', read: false },
+        { id: 'n2', title: 'Milestone reminder', desc: 'Next short-term milestone: Master accessible component patterns.', time: 'Yesterday', read: false },
+        { id: 'n3', title: 'Welcome to VYORA', desc: 'Explore the Career Library to bookmark roles you want to compare.', time: '3 days ago', read: true }
+      ],
+      settings: { emailDigest: true, milestoneReminders: true, showDemoNotice: true }
+    };
+
+    /* SEPARATE EXAMPLE-BASED DEMO WORKSPACE (never saved to real user accounts) */
+    const DEMO_TEMPLATE = {
+      isDemo: true,
+      user: {
+        id: 'demo_workspace',
+        name: 'Sample Student',
+        email: 'demo@vyora.example',
+        degree: 'B.E. Computer Engineering',
+        institution: 'Sample Institute of Technology',
+        year: 'Third Year',
+        interests: 'UI Engineering, Product Strategy, Data Visualization',
+        skills: 'HTML/CSS, JavaScript, Figma, Python',
+        goal: 'Product & UX Engineer'
+      },
+      assessmentCompleted: true,
+      assessmentScore: { tech: 84, design: 88, data: 72, business: 64, research: 68 },
+      savedCareerIds: ['ux-eng', 'fe-dev'],
+      milestones: [
+        { id: 1, title: 'Complete VYORA Interest & Skill Assessment', term: 'Short-Term', date: 'Completed', done: true },
+        { id: 2, title: 'Build a responsive portfolio case study', term: 'Short-Term', date: 'Jan 2027', done: true },
+        { id: 3, title: 'Master accessible component patterns', term: 'Short-Term', date: 'Feb 2027', done: false },
+        { id: 4, title: 'Complete 2 usability testing sessions', term: 'Long-Term', date: 'Mar 2027', done: false }
+      ],
+      studioTasks: [
+        { id: 's1', title: 'Audit a web app for WCAG AA contrast', area: 'Accessibility', status: 'Done' },
+        { id: 's2', title: 'Design a responsive dashboard grid', area: 'UI Systems', status: 'In Progress' },
+        { id: 's3', title: 'Write SQL cohort analysis queries', area: 'Analytics', status: 'To Do' }
+      ]
+    };
+
+    function enterDemoMode() {
+      VYORA_STORE.setSession(null); // Never overwrite a real logged-in student
+      VYORA_STATE.isDemoMode = true;
+      VYORA_STATE.user = { ...DEMO_TEMPLATE.user };
+      VYORA_STATE.assessmentCompleted = DEMO_TEMPLATE.assessmentCompleted;
+      VYORA_STATE.assessmentScore = { ...DEMO_TEMPLATE.assessmentScore };
+      VYORA_STATE.savedCareerIds = [...DEMO_TEMPLATE.savedCareerIds];
+      VYORA_STATE.milestones = DEMO_TEMPLATE.milestones.map(m => ({ ...m }));
+      VYORA_STATE.studioTasks = DEMO_TEMPLATE.studioTasks.map(t => ({ ...t }));
+      showToast('Viewing example-based Demo Workspace.');
+      VYORA_ROUTER.go('dashboard');
+    }
+
+    const FAQS_DATA = [
+      { q: 'What is VYORA?', a: 'VYORA is a student career-navigation platform designed to help you reflect on your interests, understand your strengths, explore career paths, and build an organized roadmap.' },
+      { q: 'Who can use VYORA?', a: 'College students, recent graduates, and anyone exploring career options alongside their degree can use VYORA.' },
+      { q: 'How does the assessment work?', a: 'You answer a structured set of multiple-choice questions covering technology, design, data, business, and research preferences. Your responses immediately update your in-session match indicators.' },
+      { q: 'How are careers recommended?', a: 'In this frontend build, careers are ranked using a transparent, rule-based JavaScript scoring model based on your assessment answers.' },
+      { q: 'Can I explore multiple career paths?', a: 'Yes. You can browse the entire Career Library, filter by category, compare required skills, and bookmark as many careers as you like.' },
+      { q: 'Does VYORA use real AI?', a: 'No. This single-file demonstration uses honest, rule-based frontend logic and sample data. No external AI API or machine-learning model is connected.' },
+      { q: 'Are learning resources included?', a: 'Yes. Shared Resources and Skill Studio include structured practice tasks and curated learning prompts you can track locally.' },
+      { q: 'Can I update my profile?', a: 'Yes. Visit My Profile in the dashboard to edit your name, degree, institution, skills, and career goal—changes update your workspace immediately.' }
+    ];
+
+    const NAV_STRUCTURE = [
+      { label: 'MAIN WORKSPACE', items: [
+        { id: 'overview', name: 'Overview' },
+        { id: 'library', name: 'Career Library' },
+        { id: 'intelligence', name: 'Academic Intelligence' },
+        { id: 'planner', name: 'Study Planner' },
+        { id: 'practice', name: 'Practice Arena' }
+      ]},
+      { label: 'ACADEMIC GROWTH', items: [
+        { id: 'assessment', name: 'Skill Assessment' },
+        { id: 'mastery', name: 'Topic Mastery' },
+        { id: 'progress', name: 'My Progress' },
+        { id: 'reports', name: 'Report Cards' },
+        { id: 'studio', name: 'Skill Studio' }
+      ]},
+      { label: 'COMMUNITY', items: [
+        { id: 'saved', name: 'Shared Resources' }
+      ]},
+      { label: 'PERSONAL', items: [
+        { id: 'profile', name: 'My Profile' },
+        { id: 'notifications', name: 'Notifications' },
+        { id: 'settings', name: 'Settings' },
+        { id: 'help', name: 'Help & Support' }
+      ]}
+    ];
+
+    /* 2. ROUTER */
+    /* FRONTEND-ONLY localStorage ACCOUNT STORE */
+    const VYORA_STORE = {
+      ACCOUNTS_KEY: 'vyora_accounts_v1',
+      SESSION_KEY: 'vyora_active_user_id',
+
+      getAccounts() {
+        try { return JSON.parse(localStorage.getItem(this.ACCOUNTS_KEY)) || {}; }
+        catch { return {}; }
+      },
+      saveAccounts(map) {
+        localStorage.setItem(this.ACCOUNTS_KEY, JSON.stringify(map));
+      },
+      findByEmail(email) {
+        const clean = email.trim().toLowerCase();
+        return Object.values(this.getAccounts()).find(a => a.email === clean) || null;
+      },
+      createAccount({ name, email, password }) {
+        const cleanEmail = email.trim().toLowerCase();
+        if (this.findByEmail(cleanEmail)) {
+          throw new Error('An account with this email already exists. Please sign in.');
+        }
+        const id = 'stu_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 6);
+        const accounts = this.getAccounts();
+        accounts[id] = {
+          id,
+          name: name.trim(),
+          email: cleanEmail,
+          password, // Frontend prototype only — do not use plain storage in production
+          onboardingStep: 'profile', // 'profile' | 'assessment' | 'complete'
+          profile: {},
+          assessment: null,
+          progress: {
+            savedCareerIds: [],
+            milestones: [],
+            studioTasks: []
+          }
+        };
+        this.saveAccounts(accounts);
+        this.setSession(id);
+        return accounts[id];
+      },
+      updateAccount(id, updater) {
+        const accounts = this.getAccounts();
+        if (!accounts[id]) return null;
+        updater(accounts[id]);
+        this.saveAccounts(accounts);
+        return accounts[id];
+      },
+      setSession(id) {
+        id ? localStorage.setItem(this.SESSION_KEY, id) : localStorage.removeItem(this.SESSION_KEY);
+      },
+      getActiveAccount() {
+        const id = localStorage.getItem(this.SESSION_KEY);
+        return id ? (this.getAccounts()[id] || null) : null;
+      }
+    };
+
+    function hydrateStudentState(acc) {
+      if (!acc) return;
+      VYORA_STATE.isDemoMode = false;
+      const p = acc.profile || {};
+      VYORA_STATE.user = {
+        id: acc.id,
+        name: acc.name || '',
+        email: acc.email || '',
+        onboardingStep: acc.onboardingStep,
+        degree: p.degree || '',
+        institution: p.institution || '',
+        year: p.year || '',
+        qualification: p.qualification || '',
+        interests: p.interests || '',
+        techSkills: p.techSkills || '',
+        softSkills: p.softSkills || '',
+        learningPreference: p.learningPreference || '',
+        goal: p.goal || '',
+        skills: [p.techSkills, p.softSkills].filter(Boolean).join(', ')
+      };
+      if (acc.assessment) {
+        VYORA_STATE.assessmentCompleted = true;
+        VYORA_STATE.assessmentScore = acc.assessment.scores;
+        acc.assessment.recommendations.forEach(rec => {
+          const hit = VYORA_STATE.careers.find(c => c.id === rec.id);
+          if (hit) hit.match = rec.match;
+        });
+      } else {
+        VYORA_STATE.assessmentCompleted = false;
+        VYORA_STATE.assessmentScore = { tech: 0, design: 0, data: 0, business: 0, research: 0 };
+      }
+      VYORA_STATE.savedCareerIds = acc.progress?.savedCareerIds || [];
+      VYORA_STATE.milestones = acc.progress?.milestones || [];
+      VYORA_STATE.studioTasks = acc.progress?.studioTasks || [];
+    }
+
+    function persistCurrentProgress() {
+      if (VYORA_STATE.isDemoMode) return; // Demo changes stay temporary
+      const id = VYORA_STATE.user?.id;
+      if (!id || id === 'demo_workspace') return;
+      VYORA_STORE.updateAccount(id, acc => {
+        acc.progress = {
+          savedCareerIds: VYORA_STATE.savedCareerIds,
+          milestones: VYORA_STATE.milestones,
+          studioTasks: VYORA_STATE.studioTasks
+        };
+      });
+    }
+
+    function routeByOnboarding(step) {
+      if (step === 'profile') return VYORA_ROUTER.go('onboarding');
+      return VYORA_ROUTER.go('dashboard');
+    }
+
+    const VYORA_ROUTER = {
+      views: ['landing', 'signin', 'signup', 'onboarding', 'dashboard'],   go(viewName) {
+        if (!this.views.includes(viewName)) viewName = 'landing';
+        VYORA_STATE.activeView = viewName;
+        this.views.forEach(v => {
+          document.getElementById(`view-${v}`).classList.toggle('hidden', v !== viewName);
+        });
+        document.body.classList.toggle('dashboard-active', viewName === 'dashboard');
+        if (window.location.hash !== `#${viewName}`) {
+          window.location.hash = `#${viewName}`;
+        }
+        window.scrollTo({ top: 0, behavior: 'instant' });
+        if (viewName === 'dashboard') {
+          syncUserChrome();
+          renderSidebar();
+          setActiveModule(VYORA_STATE.activeModule);
+        }
+      },
+      syncFromHash() {
+        const hash = window.location.hash.replace('#', '');
+        if (this.views.includes(hash)) {
+          this.go(hash);
+        } else if (hash.startsWith('section-')) {
+          // Ensure landing view is visible without scrolling back to top
+          if (VYORA_STATE.activeView !== 'landing') {
+            this.views.forEach(v => {
+              document.getElementById(`view-${v}`).classList.toggle('hidden', v !== 'landing');
+            });
+            document.body.classList.remove('dashboard-active');
+            VYORA_STATE.activeView = 'landing';
+          }
+          const target = document.getElementById(hash);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        } else {
+          this.go('landing');
+        }
+      }
+    };
+    window.addEventListener('hashchange', () => VYORA_ROUTER.syncFromHash());
+
+    /* 3. LANDING & AUTH */
+    function renderFaqs(targetId) {
+      const container = document.getElementById(targetId);
+      if (!container) return;
+      container.innerHTML = FAQS_DATA.map((item, idx) => `
+        <div class="faq-item ${idx === 0 ? 'open' : ''}">
+          <button type="button" class="faq-question" aria-expanded="${idx === 0 ? 'true' : 'false'}">
+            <span>${item.q}</span>
+            <span class="faq-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="faq-answer">${item.a}</div>
+        </div>
+      `).join('');
+      container.querySelectorAll('.faq-question').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = btn.parentElement;
+          const isOpen = item.classList.toggle('open');
+          btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+      });
+    }
+
+    function openLandingDrawer() {
+      document.getElementById('landing-mobile-drawer').classList.add('open');
+      document.getElementById('landing-drawer-backdrop').classList.add('open');
+      document.getElementById('landing-hamburger').setAttribute('aria-expanded', 'true');
+      document.body.classList.add('lock-scroll');
+    }
+    function closeLandingDrawer() {
+      document.getElementById('landing-mobile-drawer').classList.remove('open');
+      document.getElementById('landing-drawer-backdrop').classList.remove('open');
+      document.getElementById('landing-hamburger').setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('lock-scroll');
+    }
+
+    function handleLogout() {
+      closeDashSidebar();
+      VYORA_STORE.setSession(null);
+      showToast('Signed out.');
+      VYORA_ROUTER.go('landing');
+    }
+
+    /* 4. DASHBOARD SHELL */
+    function getInitials(name) {
+      return name.trim().split(/\s+/).map(p => p[0]).slice(0, 2).join('').toUpperCase() || 'VY';
+    }
+    function getProfileCompletion() {
+      const u = VYORA_STATE.user;
+      const fields = [u.name, u.email, u.degree, u.institution, u.interests, u.skills, u.goal];
+      return Math.round((fields.filter(f => f && f.trim().length > 1).length / fields.length) * 100);
+    }
+    function getUnreadCount() {
+      return VYORA_STATE.notifications.filter(n => !n.read).length;
+    }
+    function getDynamicAchievements() {
+      const doneMilestones = VYORA_STATE.milestones.filter(m => m.done).length;
+      const savedCount = VYORA_STATE.savedCareerIds.length;
+      const studioDone = VYORA_STATE.studioTasks.filter(t => t.status === 'Done').length;
+      const profPct = getProfileCompletion();
+      return [
+        { icon: '◈', title: 'Profile Ready', desc: 'Complete your student profile foundation.', progress: profPct, earned: profPct >= 100 },
+        { icon: '✓', title: 'Self-Discovery', desc: 'Finish your interest & skill check-in.', progress: VYORA_STATE.assessmentCompleted ? 100 : 0, earned: VYORA_STATE.assessmentCompleted },
+        { icon: '▲', title: 'Path Explorer', desc: 'Bookmark 2+ career paths to compare.', progress: Math.min(100, Math.round((savedCount / 2) * 100)), earned: savedCount >= 2 },
+        { icon: '✦', title: 'Milestone Maker', desc: `Complete 4 Study Planner milestones (${doneMilestones}/4).`, progress: Math.min(100, Math.round((doneMilestones / 4) * 100)), earned: doneMilestones >= 4 },
+        { icon: '◎', title: 'Studio Builder', desc: `Finish 3 Skill Studio tasks (${studioDone}/3).`, progress: Math.min(100, Math.round((studioDone / 3) * 100)), earned: studioDone >= 3 }
+      ];
+    }
+
+    function syncUserChrome() {
+      const initials = getInitials(VYORA_STATE.user.name);
+      document.getElementById('sidebar-avatar').textContent = initials;
+      document.getElementById('header-avatar').textContent = initials;
+      document.getElementById('sidebar-user-name').textContent = VYORA_STATE.user.name;
+      const badge = document.getElementById('header-notif-badge');
+      const unread = getUnreadCount();
+      badge.textContent = unread;
+      badge.classList.toggle('hidden', unread === 0);
+    }
+
+    function renderSidebar() {
+      const nav = document.getElementById('sidebar-nav');
+      const unread = getUnreadCount();
+      nav.innerHTML = NAV_STRUCTURE.map(cat => `
+        <div class="nav-cat-label">${cat.label}</div>
+        ${cat.items.map(item => `
+          <button type="button" class="nav-item ${VYORA_STATE.activeModule === item.id ? 'active' : ''}" onclick="setActiveModule('${item.id}')">
+            <span>${item.name}</span>
+            ${item.id === 'notifications' && unread > 0 ? `<span class="nav-item-badge">${unread}</span>` : ''}
+          </button>
+        `).join('')}
+      `).join('');
+    }
+
+    function openDashSidebar() {
+      document.getElementById('dash-sidebar').classList.add('open');
+      document.getElementById('dash-sidebar-backdrop').classList.add('open');
+      document.getElementById('dash-hamburger').setAttribute('aria-expanded', 'true');
+      document.body.classList.add('lock-scroll');
+    }
+    function closeDashSidebar() {
+      document.getElementById('dash-sidebar').classList.remove('open');
+      document.getElementById('dash-sidebar-backdrop').classList.remove('open');
+      document.getElementById('dash-hamburger').setAttribute('aria-expanded', 'false');
+      document.body.classList.remove('lock-scroll');
+    }
+
+    function setActiveModule(moduleId) {
+      VYORA_STATE.activeModule = moduleId;
+      let label = 'Overview', catLabel = 'Main Workspace';
+      NAV_STRUCTURE.forEach(c => {
+        const hit = c.items.find(i => i.id === moduleId);
+        if (hit) { label = hit.name; catLabel = c.label.charAt(0) + c.label.slice(1).toLowerCase(); }
+      });
+       renderSidebar();
+      closeDashSidebar();
+      const target = document.getElementById('dash-content');
+      const renderer = VYORA_MODULES[moduleId] || VYORA_MODULES.overview;
+      target.innerHTML = renderer();
+      if (moduleId === 'help') renderFaqs('dash-faq-list');
+      const scrollPane = document.getElementById('dash-content-scroll');
+      if (scrollPane) scrollPane.scrollTop = 0;
+    }
+
+    /* 5. MODULE RENDERERS */
+    const VYORA_MODULES = {
+      overview() {
+        const hr = new Date().getHours();
+        const greet = (hr >= 5 && hr < 12)
+          ? 'Good morning'
+          : (hr >= 12 && hr < 17)
+            ? 'Good afternoon'
+            : 'Good evening';
+        const studentName = (VYORA_STATE.user.name || '').trim() || 'Student';
+        const sortedCareers = [...VYORA_STATE.careers].sort((a, b) => b.match - a.match); const top = sortedCareers[0];
+        const doneCount = VYORA_STATE.milestones.filter(m => m.done).length;
+        const avgSkill = Math.round((VYORA_STATE.assessmentScore.tech + VYORA_STATE.assessmentScore.design + VYORA_STATE.assessmentScore.data + VYORA_STATE.assessmentScore.business) / 4);
+        const achievements = getDynamicAchievements();
+        const earnedCount = achievements.filter(a => a.earned).length;
+        const upcoming = VYORA_STATE.milestones.filter(m => !m.done).slice(0, 3);
+        const s = VYORA_STATE.assessmentScore;
+
+        return `
+          ${VYORA_STATE.isDemoMode ? `
+            <div class="form-notice" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
+              <span><strong>Demo Mode (Example Data):</strong> This is a sample workspace showing how VYORA works.</span>
+              <button type="button" class="btn btn-primary btn-sm" onclick="VYORA_ROUTER.go('signup')">Create Your Own Account</button>
+            </div>
+          ` : ''}
+          <div style="margin-bottom: 14px;">
+            <h2 style="font-size: 26px; font-weight: 800;">${greet}, <span class="editorial-accent">${studentName}</span></h2>
+          </div>
+          <div class="metrics-grid">
+            <div class="card">
+              <div class="metric-label">Profile Completion</div>
+              <div class="metric-value">${getProfileCompletion()}%</div>
+              <div class="metric-sub">Editable in My Profile</div>
+            </div>
+            <div class="card">
+              <div class="metric-label">Assessment Result</div>
+              <div class="metric-value">${avgSkill}%</div>
+              <div class="metric-sub">Average across 4 domains</div>
+            </div>
+            <div class="card">
+              <div class="metric-label">Milestones Done</div>
+              <div class="metric-value">${doneCount} / ${VYORA_STATE.milestones.length}</div>
+              <div class="metric-sub">In Study Planner</div>
+            </div>
+            <div class="card">
+              <div class="metric-label">Achievements Earned</div>
+              <div class="metric-value">${earnedCount} / ${achievements.length}</div>
+              <div class="metric-sub">Separate from My Progress</div>
+            </div>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="card-dark">
+              <span class="eyebrow light">Leading Career Match</span>
+              <h3 style="font-size: 23px; margin-bottom: 8px;">${top.title}</h3>
+              <p style="color: var(--text-on-dark-muted); font-size: 14px; margin-bottom: 16px;">${top.desc}</p>
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:13px;">
+                <span style="color:var(--accent-champagne);font-weight:600;">Rule-based match score</span>
+                <span style="color:var(--accent-champagne);font-weight:700;">${top.match}%</span>
+              </div>
+              <div class="progress-track" style="background:rgba(255,255,255,0.12);margin-bottom:18px;">
+                <div class="progress-fill champagne" style="width:${top.match}%;"></div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-champagne btn-sm" onclick="openCareerModal('${top.id}')">Explore Career</button>
+                <button class="btn btn-outline-light btn-sm" onclick="setActiveModule('intelligence')">View Analysis</button>
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h3 style="font-size:17px;">Skill Snapshot Chart</h3>
+                <button class="btn btn-ghost btn-sm" onclick="setActiveModule('progress')">My Progress</button>
+              </div>
+              <svg viewBox="0 0 320 135" width="100%" height="135" aria-label="Skill snapshot bar chart">
+                ${[['Tech', s.tech, 18], ['Design', s.design, 94], ['Data', s.data, 170], ['Biz', s.business, 246]].map(([lbl, val, x]) => {
+                  const h = Math.round(val * 0.9);
+                  return `<rect x="${x}" y="${106 - h}" width="46" height="${h}" rx="4" fill="${lbl === 'Design' ? '#D8C49A' : '#173D32'}"/><text x="${x + 23}" y="124" text-anchor="middle" font-size="11" fill="#46534B">${lbl}</text><text x="${x + 23}" y="${100 - h}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#173D32">${val}%</text>`;
+                }).join('')}
+              </svg>
+            </div>
+          </div>
+
+          <div class="dash-grid-3" style="margin-bottom:18px;">
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h3 style="font-size:16px;">Recommended Paths</h3>
+                <button class="btn btn-ghost btn-sm" onclick="setActiveModule('library')">All</button>
+              </div>
+              <div style="display:grid;gap:10px;">
+                ${sortedCareers.slice(1, 4).map(c => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--border-subtle);">
+                    <div>
+                      <div style="font-family:var(--font-display);font-weight:700;font-size:13.5px;color:var(--bg-forest-deep);">${c.title}</div>
+                      <div style="font-size:12px;color:var(--text-muted);">${c.category} &middot; ${c.match}% match</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="openCareerModal('${c.id}')">View</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h3 style="font-size:16px;">Recently Accessed</h3>
+                <button class="btn btn-ghost btn-sm" onclick="setActiveModule('saved')">Saved</button>
+              </div>
+              <div style="display:grid;gap:10px;">
+                ${VYORA_STATE.recentResources.map(r => `
+                  <button type="button" style="text-align:left;padding-bottom:10px;border-bottom:1px solid var(--border-subtle);" onclick="setActiveModule('${r.module}')">
+                    <div style="font-weight:600;font-size:13.5px;color:var(--bg-forest-deep);">${r.title}</div>
+                    <div style="font-size:12px;color:var(--text-muted);">${r.area} &middot; ${r.time}</div>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+                <h3 style="font-size:16px;">Upcoming Tasks</h3>
+                <button class="btn btn-ghost btn-sm" onclick="setActiveModule('planner')">Planner</button>
+              </div>
+              <div style="display:grid;gap:10px;">
+                ${upcoming.length === 0 ? `<p style="font-size:13.5px;color:var(--text-muted);">All milestones completed.</p>` : upcoming.map(m => `
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:10px;border-bottom:1px solid var(--border-subtle);font-size:13.5px;">
+                    <span style="color:var(--text-primary);font-weight:500;">${m.title}</span>
+                    <span class="pill warning" style="flex-shrink:0;">${m.date}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <section class="card" aria-label="Achievements">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:14px;">
+              <div>
+                <h3 style="font-size:18px;">Achievements</h3>
+                <p style="font-size:13px;color:var(--text-muted);">Earned badges and progress toward upcoming milestones (separate from My Progress).</p>
+              </div>
+              <span class="pill forest">${earnedCount} of ${achievements.length} Earned</span>
+            </div>
+            <div class="achievements-grid">
+              ${achievements.slice(0, 4).map(a => `
+                <div class="ach-card ${a.earned ? 'earned' : ''}">
+                  <div style="display:flex;align-items:center;gap:10px;">
+                    <span class="ach-icon" aria-hidden="true">${a.icon}</span>
+                    <strong style="font-size:14px;color:var(--bg-forest-deep);">${a.title}</strong>
+                  </div>
+                  <p style="font-size:12.5px;color:var(--text-body);flex:1;">${a.desc}</p>
+                  <div class="progress-track"><div class="progress-fill ${a.earned ? '' : 'champagne'}" style="width:${a.progress}%;"></div></div>
+                  <div style="font-size:11.5px;color:var(--text-muted);font-weight:600;">${a.earned ? 'Earned' : `${a.progress}% complete`}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+        `;
+      },
+
+      library() {
+        return `
+          <section class="cl-page">
+            <div class="cl-heading">
+              <span class="cl-eyebrow">VYORA WORKSPACE</span>
+              <h1>Academic <span class="editorial-accent">Library</span></h1>
+              <p>Explore career paths, discover required skills, and find opportunities aligned with your interests.</p>
+            </div>
+            <div class="cl-controls">
+              <div class="cl-search-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                  <path d="M16 16l5 5" stroke-linecap="round"></path>
+                </svg>
+                <input type="search" id="cl-search" placeholder="Search careers or skills..." aria-label="Search careers or skills">
+              </div>
+              <h3 class="cl-filter-title">Explore Categories</h3>
+              <div class="cl-filter-wrapper">
+                <button type="button" class="cl-arrow" data-cl-scroll="left" aria-label="Scroll categories left">&#10094;</button>
+                <div class="cl-filter-list" id="cl-filter-list"></div>
+                <button type="button" class="cl-arrow" data-cl-scroll="right" aria-label="Scroll categories right">&#10095;</button>
+              </div>
+            </div>
+            <div class="cl-results-heading">
+              <h2>Explore Careers</h2>
+              <span id="cl-result-count"></span>
+            </div>
+            <div class="cl-grid" id="cl-grid"></div>
+          </section>
+        `;
+      },
+
+      intelligence() {
+        const s = VYORA_STATE.assessmentScore;
+        return `
+          <div class="form-notice"><strong>Explainable Rule-Based Summary:</strong> Scores below are derived from your in-session assessment answers, not an external AI model.</div>
+          <div class="dash-grid-2">
+            <div class="card">
+              <h3 style="font-size:18px;margin-bottom:16px;">Interest &amp; Skill Analysis</h3>
+              ${Object.entries({ 'Design & UX': s.design, 'Technology & Engineering': s.tech, 'Data & Analytics': s.data, 'Research & Synthesis': s.research, 'Business & Strategy': s.business }).map(([k, v]) => `
+                <div style="margin-bottom:14px;">
+                  <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;">
+                    <span>${k}</span><strong>${v}%</strong>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${v}%;"></div></div>
+                </div>
+              `).join('')}
+              <button class="btn btn-secondary btn-sm" style="margin-top:8px;" onclick="setActiveModule('assessment')">Retake in Practice Arena</button>
+            </div>
+            <div style="display:grid;gap:16px;">
+              <div class="card">
+                <h3 style="font-size:16px;margin-bottom:8px;">Core Strengths</h3>
+                <p style="font-size:14px;">Strong affinity for visual craft combined with structured problem-solving makes hybrid roles like <strong>Product &amp; UX Engineer</strong> and <strong>Frontend Software Engineer</strong> stand out.</p>
+              </div>
+              <div class="card">
+                <h3 style="font-size:16px;margin-bottom:8px;">Areas to Develop</h3>
+                <p style="font-size:14px;">Building deeper fluency in quantitative metrics (SQL/analytics) and product roadmapping will unlock broader leadership paths.</p>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      planner() {
+        const done = VYORA_STATE.milestones.filter(m => m.done).length;
+        return `
+          <div class="card" style="margin-bottom:18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div class="metric-label">Active Career Goal</div>
+              <h3 style="font-size:20px;">${VYORA_STATE.user.goal}</h3>
+            </div>
+            <span class="pill forest">${done} of ${VYORA_STATE.milestones.length} completed</span>
+          </div>
+          <div class="dash-grid-2">
+            <div class="card">
+              <h3 style="font-size:17px;margin-bottom:14px;">Milestones Checklist</h3>
+              <div style="display:grid;gap:10px;">
+                ${VYORA_STATE.milestones.map(m => `
+                  <label style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px;border:1px solid var(--border-subtle);border-radius:6px;cursor:pointer;">
+                    <span style="display:flex;align-items:center;gap:10px;">
+                      <input type="checkbox" ${m.done ? 'checked' : ''} onchange="toggleMilestone(${m.id})" />
+                      <span style="${m.done ? 'text-decoration:line-through;color:var(--text-muted);' : 'font-weight:500;color:var(--text-primary);'}">${m.title}</span>
+                    </span>
+                    <span class="pill">${m.term} &middot; ${m.date}</span>
+                  </label>
+                `).join('')}
+              </div>
+            </div>
+            <form class="card" onsubmit="addMilestone(event)">
+              <h3 style="font-size:17px;margin-bottom:14px;">Add Milestone</h3>
+              <div class="form-group"><label class="form-label" for="new-milestone-title">Task Title</label><input class="form-control" id="new-milestone-title" placeholder="e.g., Practice technical interviews" required /></div>
+              <div class="form-group"><label class="form-label" for="new-milestone-term">Horizon</label><select class="form-control" id="new-milestone-term"><option>Short-Term</option><option>Long-Term</option></select></div>
+              <div class="form-group"><label class="form-label" for="new-milestone-date">Target Date</label><input class="form-control" id="new-milestone-date" placeholder="e.g., May 2027" required /></div>
+              <button type="submit" class="btn btn-primary btn-block">Add to Roadmap</button>
+            </form>
+          </div>
+        `;
+      },
+
+      practice() {
+        const domain = VYORA_STATE.practiceDomain || 'Frontend';
+        const bank = {
+          Frontend: [
+            { q: 'Which CSS property is best for a sticky header without breaking scroll?', opts: ['overflow-x: clip on parent', 'overflow-x: hidden on body', 'position: absolute'], ans: 0 },
+            { q: 'Which HTML element improves screen-reader landmark navigation?', opts: ['&lt;div&gt;', '&lt;main&gt;', '&lt;span&gt;'], ans: 1 },
+            { q: 'What does `flex: 1` do inside a flex container?', opts: ['Fixes width to 100px', 'Allows the item to grow and shrink evenly', 'Hides overflow'], ans: 1 },
+            { q: 'Which unit scales relative to the root font size?', opts: ['em', 'rem', 'px'], ans: 1 },
+            { q: 'Which attribute prevents a button from submitting a form?', opts: ['type="button"', 'type="reset"', 'novalidate'], ans: 0 },
+            { q: 'Which CSS layout excels at two-dimensional rows and columns?', opts: ['Flexbox', 'CSS Grid', 'Float'], ans: 1 }
+          ],
+          Data: [
+            { q: 'Which SQL clause filters grouped aggregate results?', opts: ['WHERE', 'HAVING', 'ORDER BY'], ans: 1 },
+            { q: 'Which metric is most robust against extreme outliers?', opts: ['Mean', 'Median', 'Range'], ans: 1 },
+            { q: 'What does a LEFT JOIN return?', opts: ['Only matching rows', 'All rows from the left table + matches', 'Only unmatched rows'], ans: 1 },
+            { q: 'Which chart best compares trends over time?', opts: ['Pie chart', 'Line chart', 'Histogram'], ans: 1 },
+            { q: 'What is a primary key in a relational table?', opts: ['A duplicate label', 'A unique identifier for each row', 'A foreign link only'], ans: 1 },
+            { q: 'Which SQL function counts non-NULL rows?', opts: ['SUM()', 'COUNT()', 'AVG()'], ans: 1 }
+          ],
+          Product: [
+            { q: 'What is the main goal of an MVP?', opts: ['Build every feature first', 'Validate core user value quickly', 'Maximize code complexity'], ans: 1 },
+            { q: 'Which framework prioritizes Reach, Impact, Confidence, and Effort?', opts: ['RICE', 'SWOT', 'CRUD'], ans: 0 },
+            { q: 'When conducting a usability test, you should mainly:', opts: ['Explain every button first', 'Observe users completing real tasks', 'Ask if they like the colors'], ans: 1 },
+            { q: 'What does a user persona primarily capture?', opts: ['Server IP addresses', 'Goals, pain points, and behaviors of target users', 'Database schema'], ans: 1 },
+            { q: 'Which metric tracks users who keep returning after signup?', opts: ['Retention', 'Page height', 'Bounce font'], ans: 0 },
+            { q: 'What is a roadmap best used for?', opts: ['Communicating priorities and direction', 'Listing every CSS class', 'Storing user passwords'], ans: 0 }
+          ]
+        };
+
+        const pool = [...(bank[domain] || bank.Frontend)];
+        // Fisher-Yates shuffle so every quiz load picks a fresh 3-question set
+        for (let i = pool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [pool[i], pool[j]] = [pool[j], pool[i]];
+        }
+        VYORA_STATE.currentPracticeQs = pool.slice(0, 3);
+        const qs = VYORA_STATE.currentPracticeQs;
+
+        const prompts = [
+          { id: 'ip1', type: 'Behavioral', q: 'Tell me about a project where you had to fix a bug under a tight deadline.', tip: 'Use the STAR method: briefly state the Situation, the Task, the specific Action you took to debug/isolate it, and the measurable Result.' },
+          { id: 'ip2', type: 'Technical', q: 'How do you make a website responsive across mobile, tablet, and desktop?', tip: 'Mention fluid CSS Grid/Flexbox, relative units (%, rem, clamp), mobile-first media queries, and testing at 375px / 768px / 1280px.' },
+          { id: 'ip3', type: 'Portfolio', q: 'Walk me through one design or engineering trade-off you made in your best project.', tip: 'Explain the two options you considered, why you chose one based on user experience or constraints, and what you would improve next.' }
+        ];
+
+        return `
+          <div style="margin-bottom:20px;">
+            <span class="eyebrow">Hands-On Prep</span>
+            <h2 style="font-size:24px;font-weight:800;margin-bottom:6px;">Practice <span class="editorial-accent">Arena</span></h2>
+            <p style="font-size:14px;color:var(--text-muted);">Sharpen your skills with shuffled domain quizzes and interview prep prompts tailored to your journey.</p>
+          </div>
+
+          <div class="dash-grid-2">
+            <div class="card">
+              <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+                <h3 style="font-size:18px;">Quick Skill Drill</h3>
+                <div class="filter-bar" style="margin-bottom:0;">
+                  ${['Frontend', 'Data', 'Product'].map(d => `
+                    <button type="button" class="filter-pill ${domain === d ? 'active' : ''}" onclick="VYORA_STATE.practiceDomain='${d}'; setActiveModule('practice');">${d}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <form id="practice-quiz-form" onsubmit="scorePracticeQuiz(event, '${domain}')">
+                ${qs.map((item, idx) => `
+                  <div id="pq-card-${idx}" style="padding:14px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--bg-ivory);margin-bottom:12px;">
+                    <div style="font-weight:600;font-size:14px;color:var(--bg-forest-deep);margin-bottom:10px;">${idx + 1}. ${item.q}</div>
+                    <div style="display:grid;gap:6px;">
+                      ${item.opts.map((opt, oIdx) => `
+                        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;cursor:pointer;">
+                          <input type="radio" name="pq_${idx}" value="${oIdx}" style="accent-color:var(--bg-forest-deep);" />
+                          <span>${opt}</span>
+                        </label>
+                      `).join('')}
+                    </div>
+                    <div id="pq-feedback-${idx}" class="hidden" style="margin-top:8px;font-size:12.5px;font-weight:600;"></div>
+                  </div>
+                `).join('')}
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="submit" class="btn btn-primary btn-sm">Check Score</button>
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="setActiveModule('practice')">New Quiz / Shuffle</button>
+                </div>
+              </form>
+              <div id="practice-quiz-result" style="margin-top:14px;"></div>
+            </div>
+
+            <div class="card">
+              <h3 style="font-size:18px;margin-bottom:6px;">Interview Prep Prompts</h3>
+              <p style="font-size:13px;color:var(--text-muted);margin-bottom:14px;">Practice answering out loud, then reveal the framework tip.</p>
+              <div style="display:grid;gap:12px;">
+                ${prompts.map(p => `
+                  <div style="padding:14px;border:1px solid var(--border-subtle);border-radius:var(--radius-sm);background:var(--surface-white);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                      <span class="pill">${p.type}</span>
+                    </div>
+                    <div style="font-weight:600;font-size:14px;color:var(--bg-forest-deep);margin-bottom:10px;">${p.q}</div>
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="togglePracticeTip('${p.id}')">Reveal Answer Tip</button>
+                    <p id="tip-${p.id}" class="hidden" style="margin-top:10px;padding-top:10px;border-top:1px dashed var(--border-subtle);font-size:13px;color:var(--text-body);">${p.tip}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      assessment() {
+        const interestOptions = [
+          'Artificial Intelligence', 'Data and Analytics', 'Websites and Applications',
+          'Cybersecurity', 'Cloud Technology', 'Design and Creativity',
+          'Software Development', 'Problem Solving'
+        ];
+        const technicalOptions = [
+          'Python', 'C', 'Java', 'C++', 'HTML & CSS', 'JavaScript',
+          'SQL', 'Machine Learning', 'Data Analysis', 'Networking',
+          'Cloud Computing', 'Designing'
+        ];
+        const nonTechnicalOptions = [
+          'Communication', 'Teamwork', 'Creativity', 'Leadership',
+          'Critical Thinking', 'Time Management', 'Adaptability', 'Problem Solving'
+        ];
+        const careerOptions = [
+          'AI Engineer', 'Machine Learning Engineer', 'Data Scientist', 'Data Analyst',
+          'Web Developer', 'Full Stack Developer', 'Software Developer',
+          'Cybersecurity Analyst', 'Cloud Engineer', 'UI/UX Designer'
+        ];
+        const workOptions = [
+          'Building websites and applications', 'Working with data and numbers',
+          'Developing AI systems', 'Protecting systems and networks',
+          'Designing creative experiences', 'Working with cloud technology'
+        ];
+        const learningOptions = [
+          'Practical projects', 'Videos and tutorials',
+          'Reading and theory', 'Practice and problem solving'
+        ];
+
+        const cb = (items, name) => items.map(i => `<label><input type="checkbox" name="${name}" value="${i}"><span>${i}</span></label>`).join('');
+        const rb = (items, name) => items.map(i => `<label><input type="radio" name="${name}" value="${i}"><span>${i}</span></label>`).join('');
+
+        return `
+          <div style="margin-bottom:20px;">
+            <span class="eyebrow">Skill Assessment</span>
+            <h2 style="font-size:24px;font-weight:800;margin-bottom:6px;">Skill &amp; <span class="editorial-accent">Interest Assessment</span></h2>
+            <p style="font-size:14px;color:var(--text-muted);">Answer the questions below to explore your interests, technical abilities, and non-technical skills.</p>
+          </div>
+
+          <form id="assessmentForm" onsubmit="submitAssessment(event)">
+            <div class="assessment-box">
+              <h3>1. Career Interest</h3>
+              <p class="question-description">Select the areas that interest you. You can select more than one.</p>
+              <div class="option-list">${cb(interestOptions, 'interests')}</div>
+            </div>
+
+            <div class="assessment-box">
+              <h3>2. Technical Skills</h3>
+              <p class="question-description">Select the technical skills you have learned or are interested in developing.</p>
+              <div class="option-list">${cb(technicalOptions, 'technical')}</div>
+            </div>
+
+            <div class="assessment-box">
+              <h3>3. Non-Technical Skills</h3>
+              <p class="question-description">Select the personal and professional skills that describe you.</p>
+              <div class="option-list">${cb(nonTechnicalOptions, 'nontechnical')}</div>
+            </div>
+
+            <div class="assessment-box">
+              <h3>4. Preferred Career</h3>
+              <p class="question-description">Which career would you like to explore?</p>
+              <div class="option-list">${rb(careerOptions, 'career')}</div>
+            </div>
+
+            <div class="assessment-box">
+              <h3>5. Preferred Work Style</h3>
+              <p class="question-description">What type of work would you enjoy?</p>
+              <div class="option-list">${rb(workOptions, 'work')}</div>
+            </div>
+
+            <div class="assessment-box">
+              <h3>6. Learning Preference</h3>
+              <p class="question-description">How do you prefer to learn new skills?</p>
+              <div class="option-list">${rb(learningOptions, 'learning')}</div>
+            </div>
+
+            <p id="assessmentFormMessage" class="form-error" style="margin:12px 0;"></p>
+            <button type="submit" class="btn btn-primary">Submit Assessment</button>
+          </form>
+
+          <div id="assessmentResults" style="margin-top:24px;"></div>
+        `;
+      },
+
+      mastery() {
+        const gaps = [
+          ['HTML/CSS & Responsive Layout', 90, 85],
+          ['JavaScript & State Architecture', 76, 85],
+          ['WCAG Accessibility Patterns', 64, 80],
+          ['SQL & Product Metrics', 48, 70]
+        ];
+        return `
+          <div class="card">
+            <h3 style="font-size:18px;margin-bottom:6px;">Topic Mastery &amp; Skill Gaps</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:20px;">Compare your current demo proficiency against typical target levels for ${VYORA_STATE.user.goal}.</p>
+            <div style="display:grid;gap:18px;">
+              ${gaps.map(([skill, cur, req]) => `
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:13.5px;margin-bottom:6px;">
+                    <strong>${skill}</strong>
+                    <span class="pill ${cur >= req ? 'success' : 'warning'}">${cur}% current / ${req}% target</span>
+                  </div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${cur}%;"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      progress() {
+        const done = VYORA_STATE.milestones.filter(m => m.done).length;
+        const pct = Math.round((done / VYORA_STATE.milestones.length) * 100);
+        return `
+          <div class="dash-grid-equal">
+            <div class="card">
+              <h3 style="font-size:17px;margin-bottom:12px;">Milestone Completion</h3>
+              <div class="metric-value" style="font-size:38px;">${pct}%</div>
+              <p style="font-size:13.5px;color:var(--text-muted);margin:6px 0 16px;">${done} of ${VYORA_STATE.milestones.length} roadmap milestones completed.</p>
+              <div class="progress-track" style="height:10px;"><div class="progress-fill" style="width:${pct}%;"></div></div>
+            </div>
+            <div class="card">
+              <h3 style="font-size:17px;margin-bottom:12px;">Strength Snapshot</h3>
+              <svg viewBox="0 0 320 120" width="100%" height="120" aria-label="Skill bar chart">
+                ${[['Tech', VYORA_STATE.assessmentScore.tech, 20], ['Design', VYORA_STATE.assessmentScore.design, 90], ['Data', VYORA_STATE.assessmentScore.data, 160], ['Biz', VYORA_STATE.assessmentScore.business, 230]].map(([lbl, val, x]) => {
+                  const h = Math.round(val * 0.8);
+                  return `<rect x="${x}" y="${95 - h}" width="44" height="${h}" rx="4" fill="#173D32"/><text x="${x + 22}" y="114" text-anchor="middle" font-size="11" fill="#46534B">${lbl}</text><text x="${x + 22}" y="${89 - h}" text-anchor="middle" font-size="10" font-weight="600" fill="#173D32">${val}%</text>`;
+                }).join('')}
+              </svg>
+            </div>
+          </div>
+        `;
+      },
+
+      reports() {
+        const top = [...VYORA_STATE.careers].sort((a, b) => b.match - a.match).slice(0, 3);
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px;">
+              <div>
+                <span class="eyebrow">Printable Summary</span>
+                <h3 style="font-size:22px;">VYORA Report Card</h3>
+              </div>
+              <button class="btn btn-primary btn-sm no-print" onclick="window.print()">Print Report</button>
+            </div>
+            <p style="font-size:14px;margin-bottom:16px;"><strong>Student:</strong> ${VYORA_STATE.user.name} &middot; ${VYORA_STATE.user.degree} &middot; ${VYORA_STATE.user.institution}</p>
+            <h4 style="margin-bottom:8px;">Top Rule-Based Career Matches</h4>
+            <ul style="padding-left:18px;font-size:14px;margin-bottom:16px;">
+              ${top.map(c => `<li style="margin-bottom:4px;"><strong>${c.title}</strong> — ${c.match}% match (${c.category})</li>`).join('')}
+            </ul>
+            <p style="font-size:13px;color:var(--text-muted);">Note: Generated locally from in-session demo data. Not stored externally.</p>
+          </div>
+        `;
+      },
+
+      studio() {
+        return `
+          <div class="card">
+            <h3 style="font-size:18px;margin-bottom:6px;">Skill Studio</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:18px;">Click a task status to cycle between To Do, In Progress, and Done.</p>
+            <div style="display:grid;gap:12px;">
+              ${VYORA_STATE.studioTasks.map(t => `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px;border:1px solid var(--border-subtle);border-radius:8px;flex-wrap:wrap;">
+                  <div>
+                    <div style="font-weight:600;color:var(--bg-forest-deep);">${t.title}</div>
+                    <div style="font-size:12.5px;color:var(--text-muted);">${t.area}</div>
+                  </div>
+                  <button class="pill ${t.status === 'Done' ? 'success' : t.status === 'In Progress' ? 'warning' : ''}" onclick="cycleStudioTask('${t.id}')">${t.status}</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      community() {
+        return `
+          <div class="form-notice"><strong>Local Simulation:</strong> Posts below are stored in-session only and are not shared with live users.</div>
+          <form class="card" style="margin-bottom:18px;" onsubmit="addCommunityPost(event)">
+            <div class="form-group">
+              <label class="form-label" for="comm-text">Share a career reflection</label>
+              <textarea class="form-control" id="comm-text" rows="2" placeholder="Ask a question or share a study tip..." required></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Post to Demo Feed</button>
+          </form>
+          <div style="display:grid;gap:14px;">
+            ${VYORA_STATE.communityPosts.map(p => `
+              <div class="card">
+                <div style="display:flex;justify-content:space-between;margin-bottom:8px;">
+                  <div><strong>${p.author}</strong> <span style="font-size:12.5px;color:var(--text-muted);">&middot; ${p.role}</span></div>
+                  <span class="pill">${p.category}</span>
+                </div>
+                <p style="font-size:14.5px;margin-bottom:10px;">${p.text}</p>
+                <button class="btn btn-secondary btn-sm" onclick="toggleLikePost('${p.id}')">${p.liked ? 'Liked' : 'Like'} (${p.likes})</button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      },
+
+      saved() {
+        const saved = VYORA_STATE.careers.filter(c => VYORA_STATE.savedCareerIds.includes(c.id));
+        return `
+          <h3 style="font-size:18px;margin-bottom:14px;">Shared &amp; Saved Career Paths (${saved.length})</h3>
+          ${saved.length === 0 ? `<div class="card"><p style="color:var(--text-muted);">No careers saved yet. Visit the Career Library to bookmark paths.</p></div>` : `
+            <div class="dash-grid-3">
+              ${saved.map(c => `
+                <div class="card">
+                  <span class="pill" style="margin-bottom:8px;">${c.category}</span>
+                  <h4 style="font-size:16px;margin-bottom:6px;">${c.title}</h4>
+                  <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:12px;">${c.match}% rule-based match</p>
+                  <div style="display:flex;gap:8px;">
+                    <button class="btn btn-primary btn-sm" onclick="openCareerModal('${c.id}')">Details</button>
+                    <button class="btn btn-secondary btn-sm" onclick="toggleSaveCareer('${c.id}')">Remove</button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          `}
+        `;
+      },
+
+      profile() {
+        const u = VYORA_STATE.user;
+        return `
+          <form class="card" style="max-width:700px;" onsubmit="saveProfile(event)">
+            <h3 style="font-size:18px;margin-bottom:16px;">My Profile</h3>
+            <div class="dash-grid-equal" style="margin-bottom:0;">
+              <div class="form-group"><label class="form-label">Full Name</label><input class="form-control" id="prof-name" value="${u.name}" required /></div>
+              <div class="form-group"><label class="form-label">Email</label><input class="form-control" id="prof-email" value="${u.email}" required /></div>
+              <div class="form-group"><label class="form-label">Degree / Course</label><input class="form-control" id="prof-degree" value="${u.degree}" /></div>
+              <div class="form-group"><label class="form-label">Institution</label><input class="form-control" id="prof-inst" value="${u.institution}" /></div>
+            </div>
+            <div class="form-group"><label class="form-label">Interests</label><input class="form-control" id="prof-interests" value="${u.interests}" /></div>
+            <div class="form-group"><label class="form-label">Skills</label><input class="form-control" id="prof-skills" value="${u.skills}" /></div>
+            <div class="form-group"><label class="form-label">Target Career Goal</label><input class="form-control" id="prof-goal" value="${u.goal}" /></div>
+            <button type="submit" class="btn btn-primary">Save Profile Changes</button>
+          </form>
+        `;
+      },
+
+      notifications() {
+        return `
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+              <h3 style="font-size:18px;">Notifications</h3>
+              <button class="btn btn-secondary btn-sm" onclick="markAllRead()">Mark all as read</button>
+            </div>
+            <div style="display:grid;gap:10px;">
+              ${VYORA_STATE.notifications.map(n => `
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px;border-radius:6px;border:1px solid var(--border-subtle);background:${n.read ? 'var(--surface-white)' : 'var(--bg-ivory)'};">
+                  <div>
+                    <div style="font-weight:${n.read ? '500' : '700'};color:var(--bg-forest-deep);">${n.title}</div>
+                    <div style="font-size:13px;color:var(--text-muted);">${n.desc} &middot; ${n.time}</div>
+                  </div>
+                  ${!n.read ? `<button class="btn btn-secondary btn-sm" onclick="markRead('${n.id}')">Mark as read</button>` : `<span class="pill">Read</span>`}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      },
+
+      settings() {
+        return `
+          <div class="card" style="max-width:640px;">
+            <h3 style="font-size:18px;margin-bottom:14px;">Workspace Settings</h3>
+            <p style="font-size:13.5px;color:var(--text-muted);margin-bottom:18px;">Preferences apply to this browser session only.</p>
+            ${[
+              ['emailDigest', 'Simulated weekly digest notice'],
+              ['milestoneReminders', 'Show milestone reminders in Notifications'],
+              ['showDemoNotice', 'Display frontend demo mode badges']
+            ].map(([key, label]) => `
+              <label style="display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--border-subtle);cursor:pointer;">
+                <span style="font-size:14.5px;font-weight:500;">${label}</span>
+                <input type="checkbox" ${VYORA_STATE.settings[key] ? 'checked' : ''} onchange="VYORA_STATE.settings['${key}']=this.checked; showToast('Preference updated.');" />
+              </label>
+            `).join('')}
+          </div>
+          
+       </div>
+        `;
+      },
+
+      help() {
+        return `
+          <div class="card">
+            <h3 style="font-size:18px;margin-bottom:6px;">Help &amp; Frequently Asked Questions</h3>
+            <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px;">Answers for navigating the VYORA student workspace.</p>
+            <div class="faq-list" id="dash-faq-list" style="max-width:100%;"></div>
+          </div>
+
+          <div class="card" style="margin-top: 24px;">
+            <span class="eyebrow">Support</span>
+            <h3 style="font-size: 19px; margin-bottom: 6px;">Didn't find your question?</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+              Submit a question below and it will be logged for our support team to review.
+            </p>
+            <form id="faq-ask-form" onsubmit="submitHelpQuestion(event)">
+              <div class="form-group">
+                <label class="form-label" for="help-question-topic">Topic</label>
+                <select class="form-control" id="help-question-topic">
+                  <option value="Account &amp; Profile">Account &amp; Profile</option>
+                  <option value="Skill Assessment">Skill Assessment</option>
+                  <option value="Career Library">Career Library</option>
+                  <option value="Practice Arena">Practice Arena</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="help-question-text">Your Question</label>
+                <textarea class="form-control" id="help-question-text" rows="3" placeholder="Type your question here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Ask a Question</button>
+            </form>
+            <div id="help-question-status" style="margin-top: 12px;"></div>
+            <div id="help-submitted-list" style="margin-top: 18px;"></div>
+          </div>
+        `;
+      }
+    };
+    /* 6. INTERACTIONS & MODALS */
+    function openInfoModal(title, bodyHtml) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-body').innerHTML = bodyHtml;
+      document.getElementById('shared-modal').classList.remove('hidden');
+      document.body.classList.add('lock-scroll');
+    }
+    function closeModal() {
+      document.getElementById('shared-modal').classList.add('hidden');
+      document.body.classList.remove('lock-scroll');
+    }
+    function openCareerModal(id) {
+      const c = VYORA_STATE.careers.find(x => x.id === id);
+      if (!c) return;
+      const saved = VYORA_STATE.savedCareerIds.includes(c.id);
+      openInfoModal(c.title, `
+        <p style="margin-bottom:12px;"><strong>Category:</strong> ${c.category} &middot; <strong>Rule-based Match:</strong> ${c.match}%</p>
+        <p style="margin-bottom:14px;">${c.desc}</p>
+        <p style="margin-bottom:8px;"><strong>Key Skills:</strong> ${c.skills.join(', ')}</p>
+        <p style="margin-bottom:18px;"><strong>Typical Qualification:</strong> ${c.qual}</p>
+        <button class="btn btn-primary btn-sm" onclick="toggleSaveCareer('${c.id}'); closeModal();">${saved ? 'Remove from Saved' : 'Save Career'}</button>
+      `);
+    }
+    function toggleSaveCareer(id) {
+      const idx = VYORA_STATE.savedCareerIds.indexOf(id);
+      if (idx > -1) { VYORA_STATE.savedCareerIds.splice(idx, 1); showToast('Removed from Shared Resources.'); }
+      else { VYORA_STATE.savedCareerIds.push(id); showToast('Saved to Shared Resources.'); }
+      persistCurrentProgress();
+      if (['library', 'saved', 'overview'].includes(VYORA_STATE.activeModule)) setActiveModule(VYORA_STATE.activeModule); }
+    function toggleMilestone(id) {
+      const m = VYORA_STATE.milestones.find(x => x.id === id);
+      if (m) m.done = !m.done;
+      persistCurrentProgress();
+      setActiveModule('planner');
+    }
+    function addMilestone(e) {
+      e.preventDefault();
+      VYORA_STATE.milestones.push({
+        id: Date.now(),
+        title: document.getElementById('new-milestone-title').value.trim(),
+        term: document.getElementById('new-milestone-term').value,
+        date: document.getElementById('new-milestone-date').value.trim(),
+        done: false
+      });
+      persistCurrentProgress();
+      showToast('Milestone added.');
+      setActiveModule('planner');
+    }
+    function submitAssessment(e) {
+      e.preventDefault();
+      const form = e.target;
+      const msg = document.getElementById('assessmentFormMessage');
+      const checked = name => Array.from(form.querySelectorAll(`input[name="${name}"]:checked`)).map(i => i.value);
+      const radio = name => (form.querySelector(`input[name="${name}"]:checked`) || {}).value || '';
+
+      const interests = checked('interests');
+      const technical = checked('technical');
+      const nontechnical = checked('nontechnical');
+      const preferred = radio('career');
+      const work = radio('work');
+      const learning = radio('learning');
+
+      if (!interests.length || !technical.length || !nontechnical.length || !preferred || !work || !learning) {
+        msg.textContent = 'Please answer all questions and select at least one option in each skill section.';
+        msg.classList.add('show');
+        return;
+      }
+      msg.classList.remove('show');
+
+      const m3Careers = [
+        { name: 'AI Engineer', desc: 'Develop intelligent applications and AI-powered solutions.' },
+        { name: 'Machine Learning Engineer', desc: 'Build and improve machine learning models.' },
+        { name: 'Data Scientist', desc: 'Analyze complex data and create useful predictions.' },
+        { name: 'Data Analyst', desc: 'Study data and communicate meaningful insights.' },
+        { name: 'Web Developer', desc: 'Create and maintain websites and web applications.' },
+        { name: 'Full Stack Developer', desc: 'Work on both frontend and backend development.' },
+        { name: 'Software Developer', desc: 'Design, develop and maintain software applications.' },
+        { name: 'Cybersecurity Analyst', desc: 'Help protect computer systems, networks and information.' },
+        { name: 'Cloud Engineer', desc: 'Work with cloud platforms and computing infrastructure.' },
+        { name: 'UI/UX Designer', desc: 'Design user-friendly and attractive digital experiences.' }
+      ];
+      const match = m3Careers.find(c => c.name === preferred) || m3Careers[0];
+
+      const total = interests.length + technical.length + nontechnical.length;
+      const pollRow = (label, count) => {
+        const pct = total > 0 ? Math.round((count / total) * 100) : 0;
+        return `
+          <div class="poll-row">
+            <div class="poll-label"><span>${label}</span><strong>${pct}%</strong></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%;"></div></div>
+          </div>
+        `;
+      };
+
+      const allSelected = [...interests, ...technical, ...nontechnical];
+      const results = document.getElementById('assessmentResults');
+      results.innerHTML = `
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:18px;margin-bottom:6px;">Assessment Poll Results</h3>
+          <p style="font-size:13px;color:var(--text-muted);">Your selected interests and skills are shown below as a visual poll.</p>
+          ${pollRow('Career Interests', interests.length)}
+          ${pollRow('Technical Skills', technical.length)}
+          ${pollRow('Non-Technical Skills', nontechnical.length)}
+          <p style="font-size:11.5px;color:var(--text-muted);margin-top:12px;">Percentages represent the distribution of your own selected options.</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <h3 style="font-size:18px;margin-bottom:6px;">Your Selected Skills &amp; Interests</h3>
+          <div class="selected-skills">${allSelected.map(s => `<span>${s}</span>`).join('')}</div>
+        </div>
+
+        <div class="card-dark">
+          <span class="eyebrow light">Your Career Match</span>
+          <h3 style="font-size:23px;margin-bottom:8px;">${match.name}</h3>
+          <p style="font-size:14px;color:var(--text-on-dark-muted);margin-bottom:16px;">${match.desc}</p>
+          <button type="button" class="btn btn-champagne btn-sm" onclick="setActiveModule('library')">Explore Career Library &rarr;</button>
+        </div>
+      `;
+
+      VYORA_STATE.assessmentCompleted = true;
+      VYORA_STATE.user.goal = match.name;
+      persistCurrentProgress();
+      showToast('Assessment submitted!');
+      results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+    function cycleStudioTask(id) {
+      const order = ['To Do', 'In Progress', 'Done'];
+      const t = VYORA_STATE.studioTasks.find(x => x.id === id);
+      if (t) t.status = order[(order.indexOf(t.status) + 1) % order.length];
+      persistCurrentProgress();
+      setActiveModule('studio');
+    }
+    function addCommunityPost(e) {
+      e.preventDefault();
+      const txt = document.getElementById('comm-text').value.trim();
+      if (!txt) return;
+      VYORA_STATE.communityPosts.unshift({ id: 'p' + Date.now(), author: VYORA_STATE.user.name, role: VYORA_STATE.user.degree, category: 'General', text: txt, likes: 0, liked: false });
+      showToast('Posted to local demo feed.');
+      setActiveModule('community');
+    }
+    function toggleLikePost(id) {
+      const p = VYORA_STATE.communityPosts.find(x => x.id === id);
+      if (!p) return;
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      setActiveModule('community');
+    }
+    function saveProfile(e) {
+      e.preventDefault();
+      VYORA_STATE.user.name = document.getElementById('prof-name').value.trim() || 'Student';
+      VYORA_STATE.user.email = document.getElementById('prof-email').value.trim();
+      VYORA_STATE.user.degree = document.getElementById('prof-degree').value.trim();
+      VYORA_STATE.user.institution = document.getElementById('prof-inst').value.trim();
+      VYORA_STATE.user.interests = document.getElementById('prof-interests').value.trim();
+      VYORA_STATE.user.skills = document.getElementById('prof-skills').value.trim();
+      VYORA_STATE.user.goal = document.getElementById('prof-goal').value.trim();
+      syncUserChrome();
+      showToast('Profile saved in-session.');
+    }
+    function markRead(id) {
+      const n = VYORA_STATE.notifications.find(x => x.id === id);
+      if (n) n.read = true;
+      syncUserChrome(); renderSidebar(); setActiveModule('notifications');
+    }
+    function markAllRead() {
+      VYORA_STATE.notifications.forEach(n => n.read = true);
+      syncUserChrome(); renderSidebar(); setActiveModule('notifications');
+      showToast('All notifications marked read.');
+    }
+
+    function togglePracticeTip(id) {
+      const el = document.getElementById(`tip-${id}`);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function scorePracticeQuiz(e, domain) {
+      e.preventDefault();
+      const qs = VYORA_STATE.currentPracticeQs || [];
+      let score = 0, answered = 0;
+
+      qs.forEach((item, idx) => {
+        const picked = e.target.querySelector(`input[name="pq_${idx}"]:checked`);
+        if (picked) answered++;
+      });
+
+      const out = document.getElementById('practice-quiz-result');
+      if (answered < qs.length) {
+        out.innerHTML = `<div class="form-notice danger">Please answer all ${qs.length} questions before checking your score.</div>`;
+        return;
+      }
+
+      qs.forEach((item, idx) => {
+        const picked = Number(e.target.querySelector(`input[name="pq_${idx}"]:checked`).value);
+        const card = document.getElementById(`pq-card-${idx}`);
+        const fb = document.getElementById(`pq-feedback-${idx}`);
+        const isCorrect = picked === item.ans;
+
+        if (isCorrect) {
+          score++;
+          card.style.borderColor = '#B7D8CA';
+          card.style.background = 'var(--status-success-bg)';
+          fb.style.color = 'var(--status-success)';
+          fb.innerHTML = 'Correct!';
+        } else {
+          card.style.borderColor = '#F0C4C4';
+          card.style.background = 'var(--status-danger-bg)';
+          fb.style.color = 'var(--status-danger)';
+          fb.innerHTML = `Incorrect — Correct answer: <strong>${item.opts[item.ans]}</strong>`;
+        }
+        fb.classList.remove('hidden');
+      });
+
+      out.innerHTML = `<div class="form-notice success"><strong>${domain} Drill Score: ${score} / ${qs.length}</strong> — ${score === qs.length ? 'Perfect score! Hit "New Quiz / Shuffle" for fresh questions.' : 'Check the highlighted cards above to review what you missed.'}</div>`;
+      showToast(`Scored ${score}/${qs.length} in ${domain} drill!`);
+    }
+
+    /* --- Member 5: Career Library Logic (Self-Contained, No fetch) --- */
+    const CL_CATEGORIES = ['All', 'Technology', 'Design', 'Data & AI', 'Business', 'Research'];
+    const clEscape = v => String(v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+
+    function clRenderCategories() {
+      const list = document.getElementById('cl-filter-list');
+      if (!list) return;
+      list.innerHTML = CL_CATEGORIES.map(cat => `
+        <button type="button" class="cl-filter-btn ${VYORA_STATE.libraryFilter === cat ? 'active' : ''}" data-cl-category="${clEscape(cat)}" aria-pressed="${VYORA_STATE.libraryFilter === cat}">${clEscape(cat)}</button>
+      `).join('');
+    }
+
+    function clRenderCareers() {
+      const grid = document.getElementById('cl-grid');
+      const count = document.getElementById('cl-result-count');
+      if (!grid || !count) return;
+      const search = (VYORA_STATE.librarySearch || '').trim().toLowerCase();
+      const category = VYORA_STATE.libraryFilter || 'All';
+      const careers = VYORA_STATE.careers.filter(c =>
+        (category === 'All' || c.category === category) &&
+        [c.title, c.category, c.desc, ...c.skills].join(' ').toLowerCase().includes(search)
+      );
+      count.textContent = `${careers.length} Careers`;
+      if (!careers.length) {
+        grid.innerHTML = `<div class="cl-empty"><h3>No careers found</h3><p>Try another search or select a different category.</p></div>`;
+        return;
+      }
+      grid.innerHTML = careers.map(c => {
+        const saved = VYORA_STATE.savedCareerIds.includes(c.id);
+        return `
+          <article class="cl-card">
+            <div class="cl-card-top">
+              <span class="cl-category">${clEscape(c.category)}</span>
+              <span class="cl-match">${c.match}% Match</span>
+            </div>
+            <h3>${clEscape(c.title)}</h3>
+            <p>${clEscape(c.desc)}</p>
+            <div class="cl-skills">${c.skills.map(s => `<span class="cl-skill">${clEscape(s)}</span>`).join('')}</div>
+            <div class="cl-actions">
+              <button type="button" class="cl-details-btn" data-cl-details="${clEscape(c.id)}">View Details</button>
+              <button type="button" class="cl-save-btn ${saved ? 'saved' : ''}" data-cl-save="${clEscape(c.id)}" aria-pressed="${saved}">${saved ? 'Saved' : 'Save'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function clInitialize() {
+      if (!document.querySelector('.cl-page')) return;
+      const search = document.getElementById('cl-search');
+      if (search) search.value = VYORA_STATE.librarySearch || '';
+      clRenderCategories();
+      clRenderCareers();
+    }
+
+    document.addEventListener('input', e => {
+      if (e.target.id === 'cl-search') {
+        VYORA_STATE.librarySearch = e.target.value;
+        clRenderCareers();
+      }
+    });
+    document.addEventListener('click', e => {
+      const catBtn = e.target.closest('[data-cl-category]');
+      if (catBtn) {
+        VYORA_STATE.libraryFilter = catBtn.dataset.clCategory;
+        clRenderCategories();
+        clRenderCareers();
+        return;
+      }
+      const scrollBtn = e.target.closest('[data-cl-scroll]');
+      if (scrollBtn) {
+        document.getElementById('cl-filter-list')?.scrollBy({ left: scrollBtn.dataset.clScroll === 'left' ? -250 : 250, behavior: 'smooth' });
+        return;
+      }
+      const detBtn = e.target.closest('[data-cl-details]');
+      if (detBtn) { openCareerModal(detBtn.dataset.clDetails); return; }
+      const saveBtn = e.target.closest('[data-cl-save]');
+      if (saveBtn) { toggleSaveCareer(saveBtn.dataset.clSave); }
+    });
+
+    const clDashEl = document.getElementById('dash-content');
+    if (clDashEl) {
+      new MutationObserver(() => { if (clDashEl.querySelector('.cl-page')) clInitialize(); })
+        .observe(clDashEl, { childList: true });
+    }
+
+    function submitHelpQuestion(e) {
+      e.preventDefault();
+      const topicEl = document.getElementById('help-question-topic');
+      const textEl = document.getElementById('help-question-text');
+      const statusEl = document.getElementById('help-question-status');
+      const question = (textEl?.value || '').trim();
+      if (!question) return;
+
+      const userKey = VYORA_STATE.isDemoMode ? 'demo_workspace' : (VYORA_STATE.user?.id || 'guest');
+      const storageKey = `vyora_help_questions_${userKey}`;
+      const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+      existing.unshift({
+        id: 'q_' + Date.now(),
+        topic: topicEl?.value || 'Other',
+        text: question,
+        status: 'Pending Review',
+        createdAt: new Date().toLocaleDateString()
+      });
+
+      if (!VYORA_STATE.isDemoMode) {
+        localStorage.setItem(storageKey, JSON.stringify(existing));
+      }
+
+      textEl.value = '';
+      if (statusEl) {
+        statusEl.innerHTML = `<div class="form-notice success"><strong>Question submitted!</strong> Our team will review it shortly.</div>`;
+      }
+      renderSubmittedHelpQuestions(existing);
+      showToast('Question sent to support!');
+    }
+
+    function renderSubmittedHelpQuestions(items) {
+      const listEl = document.getElementById('help-submitted-list');
+      if (!listEl) return;
+      if (!items || !items.length) {
+        listEl.innerHTML = '';
+        return;
+      }
+      listEl.innerHTML = `
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--bg-forest-deep); margin-bottom: 10px;">Your Submitted Questions</h4>
+        <div style="display: grid; gap: 10px;">
+          ${items.map(item => `
+            <div style="padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-ivory);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span class="pill">${item.topic}</span>
+                <span style="font-size: 11.5px; color: var(--text-muted);">${item.status} &middot; ${item.createdAt}</span>
+              </div>
+              <p style="font-size: 13.5px; color: var(--text-primary);">${item.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    let toastTimer;
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      box.textContent = msg;
+      box.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => box.classList.remove('show'), 2800);
+    }
+
+    /* 7. INITIALIZATION */
+    document.addEventListener('DOMContentLoaded', () => {
+      requestAnimationFrame(() => {
+        document.getElementById('splash-bar-fill').style.width = '100%';
+      });
+      setTimeout(() => {
+        document.getElementById('splash-screen').classList.add('fade-out');
+      }, 850);
+
+      renderFaqs('landing-faq-list');
+
+      // Scroll-reveal observer
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, obs) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.12 });
+        document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+      }
+
+      document.getElementById('landing-hamburger').addEventListener('click', openLandingDrawer);
+      document.getElementById('landing-drawer-close').addEventListener('click', closeLandingDrawer);
+      document.getElementById('landing-drawer-backdrop').addEventListener('click', closeLandingDrawer);
+      document.querySelectorAll('[data-close-drawer]').forEach(el => {
+        el.addEventListener('click', () => {
+          closeLandingDrawer();
+          const id = el.getAttribute('href')?.replace('#', '');
+          if (id) {
+            setTimeout(() => {
+              document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 60);
+          }
+        });
+      });
+      document.getElementById('dash-hamburger').addEventListener('click', openDashSidebar);
+      document.getElementById('dash-sidebar-close').addEventListener('click', closeDashSidebar);
+      document.getElementById('dash-sidebar-backdrop').addEventListener('click', closeDashSidebar);
+
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeLandingDrawer(); closeDashSidebar(); closeModal(); }
+      });
+
+      document.querySelectorAll('[data-toggle-pass]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const inp = document.getElementById(btn.getAttribute('data-toggle-pass'));
+          const show = inp.type === 'password';
+          inp.type = show ? 'text' : 'password';
+          btn.textContent = show ? 'Hide' : 'Show';
+        });
+      });
+
+      document.getElementById('landing-contact-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const name = document.getElementById('contact-name');
+        const email = document.getElementById('contact-email');
+        const subj = document.getElementById('contact-subject');
+        const msg = document.getElementById('contact-message');
+        let ok = true;
+        const setErr = (el, id, cond) => {
+          el.classList.toggle('invalid', !cond);
+          document.getElementById(id).classList.toggle('show', !cond);
+          if (!cond) ok = false;
+        };
+        setErr(name, 'err-contact-name', name.value.trim().length > 1);
+        setErr(email, 'err-contact-email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value.trim()));
+        setErr(subj, 'err-contact-subject', subj.value.trim().length > 1);
+        setErr(msg, 'err-contact-message', msg.value.trim().length >= 10);
+        if (ok) {
+          const fb = document.getElementById('contact-form-feedback');
+          fb.className = 'form-notice success';
+          fb.textContent = 'Simulated submission received! No external message was sent.';
+          e.target.reset();
+        }
+      });
+
+      document.getElementById('signin-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const em = document.getElementById('signin-email').value.trim();
+        const pw = document.getElementById('signin-password').value;
+        const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em);
+        document.getElementById('err-signin-email').classList.toggle('show', !okEmail);
+        document.getElementById('err-signin-password').classList.toggle('show', pw.length < 1);
+        if (!okEmail || pw.length < 1) return;
+
+        const acc = VYORA_STORE.findByEmail(em);
+        if (!acc || acc.password !== pw) {
+          showToast('Invalid email or password.');
+          return;
+        }
+        VYORA_STORE.setSession(acc.id);
+        hydrateStudentState(acc);
+        showToast(`Welcome back, ${acc.name}!`);
+        routeByOnboarding(acc.onboardingStep);
+      });
+
+      document.getElementById('signup-form').addEventListener('submit', e => {
+        e.preventDefault();
+        const nm = document.getElementById('signup-name').value.trim();
+        const em = document.getElementById('signup-email').value.trim();
+        const pw = document.getElementById('signup-password').value;
+        const cf = document.getElementById('signup-confirm').value;
+        const okN = nm.length >= 2, okE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em), okP = pw.length >= 6, okC = pw === cf && cf.length > 0;
+        document.getElementById('err-signup-name').classList.toggle('show', !okN);
+        document.getElementById('err-signup-email').classList.toggle('show', !okE);
+        document.getElementById('err-signup-password').classList.toggle('show', !okP);
+        document.getElementById('err-signup-confirm').classList.toggle('show', !okC);
+        if (!(okN && okE && okP && okC)) return;
+
+        try {
+          const acc = VYORA_STORE.createAccount({ name: nm, email: em, password: pw });
+          hydrateStudentState(acc);
+          showToast('Account created! Complete your profile setup.');
+          VYORA_ROUTER.go('onboarding');
+        } catch (err) {
+          showToast(err.message);
+        }
+      });
+
+      document.getElementById('onboarding-profile-form')?.addEventListener('submit', e => {
+        e.preventDefault();
+        const course = document.getElementById('ob-course').value.trim();
+        const acc = VYORA_STORE.updateAccount(VYORA_STATE.user.id, a => {
+          a.profile = {
+            mobile: document.getElementById('ob-mobile').value.trim(),
+            city: document.getElementById('ob-city').value.trim(),
+            state: document.getElementById('ob-state').value.trim(),
+            address: document.getElementById('ob-address').value.trim(),
+            qualification: document.getElementById('ob-qual').value.trim(),
+            degree: course,
+            branch: course,
+            institution: document.getElementById('ob-inst').value.trim(),
+            university: document.getElementById('ob-university').value.trim(),
+            year: document.getElementById('ob-year').value,
+            passingYear: document.getElementById('ob-passyear').value.trim(),
+            expectedGraduation: document.getElementById('ob-passyear').value.trim()
+          };
+          a.onboardingStep = 'complete';
+        });
+        if (acc) hydrateStudentState(acc);
+        showToast('Contact & academic profile saved!');
+        VYORA_ROUTER.go('dashboard');
+      });
+
+      // Restore active session on page reload
+      const existingAcc = VYORA_STORE.getActiveAccount();
+      if (existingAcc) {
+        hydrateStudentState(existingAcc);
+      }
+
+      // Global dashboard search bar (narrows down modules, careers, milestones, resources)
+      const globalSearch = document.getElementById('dash-global-search');
+      const searchResults = document.getElementById('dash-search-results');
+
+      function renderGlobalSearch(query) {
+        const q = query.trim().toLowerCase();
+        if (!q) {
+          searchResults.classList.add('hidden');
+          searchResults.innerHTML = '';
+          return;
+        }
+        const matches = [];
+
+        // 1. Sidebar modules
+        NAV_STRUCTURE.forEach(cat => {
+          cat.items.forEach(item => {
+            if (item.name.toLowerCase().includes(q)) {
+              matches.push({ title: item.name, type: 'Section', action: () => setActiveModule(item.id) });
+            }
+          });
+        });
+
+        // 2. Careers
+        VYORA_STATE.careers.forEach(c => {
+          if (c.title.toLowerCase().includes(q) || c.category.toLowerCase().includes(q) || c.skills.some(s => s.toLowerCase().includes(q))) {
+            matches.push({ title: c.title, type: `Career · ${c.match}%`, action: () => { setActiveModule('library'); openCareerModal(c.id); } });
+          }
+        });
+
+        // 3. Milestones / Tasks
+        VYORA_STATE.milestones.forEach(m => {
+          if (m.title.toLowerCase().includes(q)) {
+            matches.push({ title: m.title, type: 'Task', action: () => setActiveModule('planner') });
+          }
+        });
+
+        // 4. Recent resources
+        VYORA_STATE.recentResources.forEach(r => {
+          if (r.title.toLowerCase().includes(q) || r.area.toLowerCase().includes(q)) {
+            matches.push({ title: r.title, type: r.area, action: () => setActiveModule(r.module) });
+          }
+        });
+
+        searchResults.innerHTML = matches.length === 0
+          ? `<div class="search-empty">No matches for "${query}"</div>`
+          : matches.slice(0, 8).map((m, idx) => `
+              <button type="button" class="search-result-item" data-search-idx="${idx}">
+                <span>${m.title}</span>
+                <span class="search-result-meta">${m.type}</span>
+              </button>
+            `).join('');
+
+        searchResults.classList.remove('hidden');
+        searchResults.querySelectorAll('[data-search-idx]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const item = matches[Number(btn.dataset.searchIdx)];
+            if (item) item.action();
+            globalSearch.value = '';
+            searchResults.classList.add('hidden');
+          });
+        });
+      }
+
+      if (globalSearch && searchResults) {
+        globalSearch.addEventListener('input', e => renderGlobalSearch(e.target.value));
+        globalSearch.addEventListener('focus', e => { if (e.target.value.trim()) renderGlobalSearch(e.target.value); });
+        document.addEventListener('click', e => {
+          if (!document.getElementById('dash-search-wrap')?.contains(e.target)) {
+            searchResults.classList.add('hidden');
+          }
+        });
+      }
+
+      VYORA_ROUTER.syncFromHash();
+    });
+  </script>
+</body>
+</html>
