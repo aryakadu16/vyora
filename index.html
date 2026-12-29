@@ -1037,6 +1037,49 @@
       border: 1px solid var(--border-subtle);
     }
 
+    /* --- Member 5: Career Library --- */
+    .cl-page { width: 100%; font-family: var(--font-body); color: var(--text-primary); }
+    .cl-heading { margin-bottom: 24px; }
+    .cl-eyebrow { display: inline-block; font-family: var(--font-display); font-size: 11px; font-weight: 800; letter-spacing: 2px; color: var(--bg-forest); margin-bottom: 8px; }
+    .cl-heading h1 { font-family: var(--font-display); font-size: 30px; font-weight: 800; color: var(--text-primary); margin-bottom: 8px; }
+    .cl-heading p { font-size: 14.5px; line-height: 1.65; color: var(--text-muted); max-width: 750px; }
+    .cl-controls { background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 20px; margin-bottom: 26px; box-shadow: var(--shadow-sm); }
+    .cl-search-box { display: flex; align-items: center; gap: 12px; height: 46px; padding: 0 15px; border: 1px solid var(--border-strong); border-radius: 10px; background: var(--bg-ivory); color: var(--bg-forest); }
+    .cl-search-box svg { flex-shrink: 0; }
+    .cl-search-box input { width: 100%; height: 100%; border: none; outline: none; background: transparent; font-family: inherit; font-size: 14px; color: var(--text-primary); }
+    .cl-search-box input::placeholder { color: var(--text-muted); }
+    .cl-page .cl-search-box input:focus, .cl-page .cl-search-box input:focus-visible { outline: none; box-shadow: none; border-color: transparent; }
+    .cl-filter-title { font-size: 15px; font-weight: 700; margin: 18px 0 10px; color: var(--text-primary); }
+    .cl-filter-wrapper { display: flex; align-items: center; gap: 8px; width: 100%; }
+    .cl-filter-list { display: flex; flex: 1; min-width: 0; gap: 10px; overflow-x: auto; scroll-behavior: smooth; scrollbar-width: none; }
+    .cl-filter-list::-webkit-scrollbar { display: none; }
+    .cl-filter-btn { flex: 0 0 150px; height: 40px; padding: 0 10px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-white); color: var(--text-primary); font-family: var(--font-body); font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap; transition: 0.2s ease; }
+    .cl-filter-btn:hover { background: var(--bg-ivory); border-color: var(--bg-forest); }
+    .cl-filter-btn.active { background: var(--bg-forest-deep); border-color: var(--bg-forest-deep); color: var(--text-on-dark); }
+    .cl-arrow { width: 36px; height: 40px; flex-shrink: 0; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-white); color: var(--bg-forest-deep); cursor: pointer; transition: 0.2s; }
+    .cl-arrow:hover { background: var(--bg-forest-deep); color: #FFFFFF; }
+    .cl-results-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; }
+    .cl-results-heading h2 { font-family: var(--font-display); font-size: 20px; font-weight: 800; }
+    #cl-result-count { font-size: 13px; color: var(--text-muted); }
+    .cl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .cl-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: 14px; box-shadow: var(--shadow-sm); transition: transform 0.25s, box-shadow 0.25s; }
+    .cl-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .cl-card-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .cl-category { display: inline-block; padding: 5px 10px; background: var(--bg-ivory-alt); color: var(--bg-forest-deep); border-radius: 20px; font-size: 12px; font-weight: 600; }
+    .cl-match { font-size: 12px; font-weight: 700; color: var(--bg-forest); }
+    .cl-card h3 { font-family: var(--font-display); font-size: 18px; font-weight: 800; color: var(--text-primary); line-height: 1.35; }
+    .cl-card p { flex: 1; font-size: 13.5px; line-height: 1.6; color: var(--text-body); }
+    .cl-skills { display: flex; flex-wrap: wrap; gap: 6px; }
+    .cl-skill { padding: 4px 9px; background: var(--bg-ivory); border: 1px solid var(--border-subtle); border-radius: 6px; font-size: 12px; color: var(--text-body); }
+    .cl-actions { display: flex; gap: 8px; padding-top: 12px; margin-top: auto; border-top: 1px solid var(--border-subtle); }
+    .cl-details-btn { flex: 1; padding: 9px 12px; border: none; border-radius: 8px; background: var(--bg-forest-deep); color: #FFFFFF; font-size: 13px; font-weight: 600; cursor: pointer; transition: background 0.2s; }
+    .cl-details-btn:hover { background: var(--bg-forest); }
+    .cl-save-btn { padding: 9px 14px; border: 1px solid var(--border-strong); border-radius: 8px; background: var(--surface-white); color: var(--text-primary); font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s; }
+    .cl-save-btn:hover, .cl-save-btn.saved { background: var(--bg-ivory-alt); border-color: var(--bg-forest); }
+    .cl-empty { grid-column: 1 / -1; padding: 35px 20px; text-align: center; background: var(--surface-white); border: 1px solid var(--border-subtle); border-radius: 14px; color: var(--text-muted); }
+    @media (max-width: 1100px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    @media (max-width: 650px) { .cl-grid { grid-template-columns: 1fr; } .cl-heading h1 { font-size: 25px; } .cl-filter-btn { flex-basis: 140px; } }
+
     @media print {
       body.dashboard-active { overflow: visible !important; height: auto !important; }
       .dashboard-shell { position: static !important; height: auto !important; overflow: visible !important; }
@@ -1383,9 +1426,7 @@
         <h1>Welcome back</h1>
         <p>Sign in to continue to your VYORA workspace.</p>
       </div>
-      <div class="form-notice">
-        <strong>Frontend Demo Mode:</strong> No backend or persistent credential storage is connected.
-      </div>
+      
       <form id="signin-form" novalidate>
         <div class="form-group">
           <label class="form-label" for="signin-email">Email Address</label>
@@ -1410,6 +1451,9 @@
       </form>
       <div class="auth-footer">
         New to VYORA? <button type="button" onclick="VYORA_ROUTER.go('signup')">Create Account</button>
+        <div style="margin-top: 14px;">
+          <button type="button" onclick="VYORA_ROUTER.go('landing')" style="background: transparent; border: 1px solid var(--border-strong); color: var(--bg-forest-deep); padding: 7px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;">&larr; Back to Website</button>
+        </div>
       </div>
     </div>
   </div>
@@ -1456,81 +1500,55 @@
       </form>
       <div class="auth-footer">
         Already have an account? <button type="button" onclick="VYORA_ROUTER.go('signin')">Sign In</button>
+        <div style="margin-top: 14px;">
+          <button type="button" onclick="VYORA_ROUTER.go('landing')" style="background: transparent; border: 1px solid var(--border-strong); color: var(--bg-forest-deep); padding: 7px 14px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer;">&larr; Back to Website</button>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- FIRST-TIME STUDENT CONFIGURATION (ONBOARDING STEP 1) -->
+  <!-- FIRST-TIME STUDENT EDUCATION SETUP -->
   <div id="view-onboarding" class="auth-view hidden">
     <div class="auth-card" style="max-width: 640px;">
       <div class="auth-header">
-        <span class="eyebrow">Step 1 of 2 &middot; First-Time Setup</span>
-        <h1>Configure your student profile</h1>
-        <p>Saved locally against your individual student account.</p>
+        <span class="eyebrow">Education Setup</span>
+        <h1>Configure your academic profile</h1>
+        <p>Add your education details to personalize your VYORA workspace.</p>
       </div>
       <form id="onboarding-profile-form">
         <div class="dash-grid-equal" style="margin-bottom:0;">
-          <div class="form-group"><label class="form-label" for="ob-degree">Degree / Program</label><input class="form-control" id="ob-degree" placeholder="e.g., B.E. Computer Engineering" required /></div>
-          <div class="form-group"><label class="form-label" for="ob-inst">Institution</label><input class="form-control" id="ob-inst" placeholder="Your college or university" required /></div>
-          <div class="form-group"><label class="form-label" for="ob-year">Year of Study</label><input class="form-control" id="ob-year" placeholder="e.g., Second Year" required /></div>
-          <div class="form-group"><label class="form-label" for="ob-qual">Highest Qualification</label><input class="form-control" id="ob-qual" placeholder="e.g., 12th / Diploma" required /></div>
-        </div>
-        <div class="form-group"><label class="form-label" for="ob-interests">Career Interests</label><input class="form-control" id="ob-interests" placeholder="e.g., UI Engineering, Data Analytics, Product" required /></div>
-        <div class="form-group"><label class="form-label" for="ob-tech">Technical Skills</label><input class="form-control" id="ob-tech" placeholder="e.g., HTML, CSS, JavaScript, Python" /></div>
-        <div class="form-group"><label class="form-label" for="ob-soft">Non-Technical Skills</label><input class="form-control" id="ob-soft" placeholder="e.g., Communication, Leadership, Design" /></div>
-        <div class="dash-grid-equal" style="margin-bottom:0;">
           <div class="form-group">
-            <label class="form-label" for="ob-learn">Learning Preference</label>
-            <select class="form-control" id="ob-learn">
-              <option value="Hands-on projects">Hands-on projects</option>
-              <option value="Video & guided tutorials">Video &amp; guided tutorials</option>
-              <option value="Reading & documentation">Reading &amp; documentation</option>
-              <option value="Peer study & mentorship">Peer study &amp; mentorship</option>
+            <label class="form-label" for="ob-qual">Highest Qualification</label>
+            <input class="form-control" id="ob-qual" placeholder="e.g., 12th / Diploma" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-degree">Current Degree</label>
+            <input class="form-control" id="ob-degree" placeholder="e.g., B.E. / B.Tech / B.Sc." required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-branch">Branch / Specialization</label>
+            <input class="form-control" id="ob-branch" placeholder="e.g., Computer Engineering" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-inst">Institution / College</label>
+            <input class="form-control" id="ob-inst" placeholder="Your college or university" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-year">Current Year of Study</label>
+            <select class="form-control" id="ob-year" required>
+              <option value="First Year">First Year</option>
+              <option value="Second Year">Second Year</option>
+              <option value="Third Year">Third Year</option>
+              <option value="Final Year">Final Year</option>
+              <option value="Graduated">Graduated</option>
             </select>
           </div>
-          <div class="form-group"><label class="form-label" for="ob-goal">Target Career Goal</label><input class="form-control" id="ob-goal" placeholder="e.g., Product & UX Engineer" required /></div>
+          <div class="form-group">
+            <label class="form-label" for="ob-grad">Expected Graduation</label>
+            <input class="form-control" id="ob-grad" placeholder="e.g., June 2029" required />
+          </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-block">Save Profile &amp; Continue to Assessment</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- FIRST-TIME SKILL & INTEREST ASSESSMENT (ONBOARDING STEP 2) -->
-  <div id="view-onboarding-assessment" class="auth-view hidden">
-    <div class="auth-card" style="max-width: 600px;">
-      <div class="auth-header">
-        <span class="eyebrow">Step 2 of 2 &middot; Assessment</span>
-        <h1>Skill &amp; Interest Assessment</h1>
-        <p>Complete this check-in to generate your personalized career recommendations.</p>
-      </div>
-      <form id="onboarding-assessment-form">
-        <div class="form-group">
-          <label class="form-label" for="ob-q1">1. Which task energizes you most on a team project?</label>
-          <select class="form-control" id="ob-q1">
-            <option value="design">Designing clear layouts, interactions, and user flows</option>
-            <option value="tech">Architecting reliable code and solving engineering bugs</option>
-            <option value="data">Analyzing datasets to find measurable patterns</option>
-            <option value="business">Organizing timelines, scope, and team priorities</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="ob-q2">2. Which skill would you most like to sharpen next?</label>
-          <select class="form-control" id="ob-q2">
-            <option value="design">Accessible design systems &amp; Figma</option>
-            <option value="tech">Modern frontend &amp; API engineering</option>
-            <option value="data">Python, SQL &amp; visualization</option>
-            <option value="research">User interviews &amp; usability testing</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="ob-q3">3. Preferred working style?</label>
-          <select class="form-control" id="ob-q3">
-            <option value="hybrid">A mix of creative design and technical building</option>
-            <option value="deep">Deep individual problem-solving with code or data</option>
-            <option value="collab">Frequent collaboration with users and stakeholders</option>
-          </select>
-        </div>
-        <button type="submit" class="btn btn-primary btn-block">Generate Recommendations &amp; Open Dashboard</button>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">Save &amp; Enter Dashboard</button>
       </form>
     </div>
   </div>
@@ -1586,7 +1604,7 @@
           </div>
         </div>
         <div class="dash-header-right">
-          <button class="icon-btn" title="Search Academic Library" aria-label="Search Academic Library" onclick="setActiveModule('library')">
+          <button class="icon-btn" title="Search Career Library" aria-label="Search Career Library" onclick="setActiveModule('library')">
             <svg width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3" stroke-linecap="round"/></svg>
           </button>
           <button class="icon-btn" title="Notifications" aria-label="Notifications" onclick="setActiveModule('notifications')">
@@ -1647,7 +1665,7 @@
       savedCareerIds: ['ux-eng', 'fe-dev'],
       recentResources: [
         { title: 'Accessible Design Systems Guide', area: 'Skill Studio', time: 'Today', module: 'studio' },
-        { title: 'Product & UX Engineer Profile', area: 'Academic Library', time: 'Yesterday', module: 'library' },
+        { title: 'Product & UX Engineer Profile', area: 'Career Library', time: 'Yesterday', module: 'library' },
         { title: 'SQL Cohort Analysis Workbook', area: 'Topic Mastery', time: '2 days ago', module: 'mastery' }
       ],
       milestones: [
@@ -1670,7 +1688,7 @@
       notifications: [
         { id: 'n1', title: 'Assessment results updated', desc: 'Your rule-based career match summary is ready to view in Academic Intelligence.', time: 'Today', read: false },
         { id: 'n2', title: 'Milestone reminder', desc: 'Next short-term milestone: Master accessible component patterns.', time: 'Yesterday', read: false },
-        { id: 'n3', title: 'Welcome to VYORA', desc: 'Explore the Academic Library to bookmark roles you want to compare.', time: '3 days ago', read: true }
+        { id: 'n3', title: 'Welcome to VYORA', desc: 'Explore the Career Library to bookmark roles you want to compare.', time: '3 days ago', read: true }
       ],
       settings: { emailDigest: true, milestoneReminders: true, showDemoNotice: true }
     };
@@ -1723,7 +1741,7 @@
       { q: 'Who can use VYORA?', a: 'College students, recent graduates, and anyone exploring career options alongside their degree can use VYORA.' },
       { q: 'How does the assessment work?', a: 'You answer a structured set of multiple-choice questions covering technology, design, data, business, and research preferences. Your responses immediately update your in-session match indicators.' },
       { q: 'How are careers recommended?', a: 'In this frontend build, careers are ranked using a transparent, rule-based JavaScript scoring model based on your assessment answers.' },
-      { q: 'Can I explore multiple career paths?', a: 'Yes. You can browse the entire Academic Library, filter by category, compare required skills, and bookmark as many careers as you like.' },
+      { q: 'Can I explore multiple career paths?', a: 'Yes. You can browse the entire Career Library, filter by category, compare required skills, and bookmark as many careers as you like.' },
       { q: 'Does VYORA use real AI?', a: 'No. This single-file demonstration uses honest, rule-based frontend logic and sample data. No external AI API or machine-learning model is connected.' },
       { q: 'Are learning resources included?', a: 'Yes. Shared Resources and Skill Studio include structured practice tasks and curated learning prompts you can track locally.' },
       { q: 'Can I update my profile?', a: 'Yes. Visit My Profile in the dashboard to edit your name, degree, institution, skills, and career goal—changes update your workspace immediately.' }
@@ -1732,7 +1750,7 @@
     const NAV_STRUCTURE = [
       { label: 'MAIN WORKSPACE', items: [
         { id: 'overview', name: 'Overview' },
-        { id: 'library', name: 'Academic Library' },
+        { id: 'library', name: 'Career Library' },
         { id: 'intelligence', name: 'Academic Intelligence' },
         { id: 'planner', name: 'Study Planner' },
         { id: 'practice', name: 'Practice Arena' }
@@ -1864,13 +1882,11 @@
 
     function routeByOnboarding(step) {
       if (step === 'profile') return VYORA_ROUTER.go('onboarding');
-      if (step === 'assessment') return VYORA_ROUTER.go('onboarding-assessment');
       return VYORA_ROUTER.go('dashboard');
     }
 
     const VYORA_ROUTER = {
-      views: ['landing', 'signin', 'signup', 'onboarding', 'onboarding-assessment', 'dashboard'],
-      go(viewName) {
+      views: ['landing', 'signin', 'signup', 'onboarding', 'dashboard'],   go(viewName) {
         if (!this.views.includes(viewName)) viewName = 'landing';
         VYORA_STATE.activeView = viewName;
         this.views.forEach(v => {
@@ -2194,47 +2210,34 @@
       },
 
       library() {
-        const categories = ['All', 'Technology', 'Design', 'Data & AI', 'Business', 'Research'];
-        const q = VYORA_STATE.librarySearch.toLowerCase();
-        const filtered = VYORA_STATE.careers.filter(c =>
-          (VYORA_STATE.libraryFilter === 'All' || c.category === VYORA_STATE.libraryFilter) &&
-          (c.title.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.skills.some(s => s.toLowerCase().includes(q)))
-        );
         return `
-          <div class="card" style="margin-bottom:20px;">
-            <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;">
-              <input class="form-control" style="max-width:340px;" type="search" placeholder="Search careers or skills..." value="${VYORA_STATE.librarySearch}" oninput="VYORA_STATE.librarySearch=this.value; setActiveModule('library');" />
-              <div class="filter-bar" style="margin-bottom:0;">
-                ${categories.map(cat => `
-                  <button type="button" class="filter-pill ${VYORA_STATE.libraryFilter === cat ? 'active' : ''}" onclick="VYORA_STATE.libraryFilter='${cat}'; setActiveModule('library');">${cat}</button>
-                `).join('')}
+          <section class="cl-page">
+            <div class="cl-heading">
+              <span class="cl-eyebrow">VYORA WORKSPACE</span>
+              <h1>Academic <span class="editorial-accent">Library</span></h1>
+              <p>Explore career paths, discover required skills, and find opportunities aligned with your interests.</p>
+            </div>
+            <div class="cl-controls">
+              <div class="cl-search-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="10.5" cy="10.5" r="6.5"></circle>
+                  <path d="M16 16l5 5" stroke-linecap="round"></path>
+                </svg>
+                <input type="search" id="cl-search" placeholder="Search careers or skills..." aria-label="Search careers or skills">
+              </div>
+              <h3 class="cl-filter-title">Explore Categories</h3>
+              <div class="cl-filter-wrapper">
+                <button type="button" class="cl-arrow" data-cl-scroll="left" aria-label="Scroll categories left">&#10094;</button>
+                <div class="cl-filter-list" id="cl-filter-list"></div>
+                <button type="button" class="cl-arrow" data-cl-scroll="right" aria-label="Scroll categories right">&#10095;</button>
               </div>
             </div>
-          </div>
-          ${filtered.length === 0 ? `<div class="card"><p style="color:var(--text-muted);">No careers match your current filter. Try clearing your search.</p></div>` : `
-            <div class="dash-grid-3">
-              ${filtered.map(c => {
-                const saved = VYORA_STATE.savedCareerIds.includes(c.id);
-                return `
-                  <div class="card" style="display:flex;flex-direction:column;gap:12px;">
-                    <div style="display:flex;justify-content:space-between;align-items:center;">
-                      <span class="pill">${c.category}</span>
-                      <span style="font-size:12.5px;font-weight:700;color:var(--bg-forest);">${c.match}% match</span>
-                    </div>
-                    <h3 style="font-size:17px;">${c.title}</h3>
-                    <p style="font-size:13.5px;color:var(--text-body);flex:1;">${c.desc}</p>
-                    <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                      ${c.skills.slice(0, 3).map(s => `<span style="font-size:11.5px;background:var(--bg-ivory);padding:3px 8px;border-radius:4px;">${s}</span>`).join('')}
-                    </div>
-                    <div style="display:flex;gap:8px;padding-top:8px;border-top:1px solid var(--border-subtle);">
-                      <button class="btn btn-primary btn-sm" style="flex:1;" onclick="openCareerModal('${c.id}')">View Details</button>
-                      <button class="btn btn-secondary btn-sm" onclick="toggleSaveCareer('${c.id}')">${saved ? 'Saved' : 'Save'}</button>
-                    </div>
-                  </div>
-                `;
-              }).join('')}
+            <div class="cl-results-heading">
+              <h2>Explore Careers</h2>
+              <span id="cl-result-count"></span>
             </div>
-          `}
+            <div class="cl-grid" id="cl-grid"></div>
+          </section>
         `;
       },
 
@@ -2615,7 +2618,7 @@
         const saved = VYORA_STATE.careers.filter(c => VYORA_STATE.savedCareerIds.includes(c.id));
         return `
           <h3 style="font-size:18px;margin-bottom:14px;">Shared &amp; Saved Career Paths (${saved.length})</h3>
-          ${saved.length === 0 ? `<div class="card"><p style="color:var(--text-muted);">No careers saved yet. Visit the Academic Library to bookmark paths.</p></div>` : `
+          ${saved.length === 0 ? `<div class="card"><p style="color:var(--text-muted);">No careers saved yet. Visit the Career Library to bookmark paths.</p></div>` : `
             <div class="dash-grid-3">
               ${saved.map(c => `
                 <div class="card">
@@ -2819,7 +2822,7 @@
           <span class="eyebrow light">Your Career Match</span>
           <h3 style="font-size:23px;margin-bottom:8px;">${match.name}</h3>
           <p style="font-size:14px;color:var(--text-on-dark-muted);margin-bottom:16px;">${match.desc}</p>
-          <button type="button" class="btn btn-champagne btn-sm" onclick="setActiveModule('library')">Explore Academic Library &rarr;</button>
+          <button type="button" class="btn btn-champagne btn-sm" onclick="setActiveModule('library')">Explore Career Library &rarr;</button>
         </div>
       `;
 
@@ -2918,6 +2921,92 @@
 
       out.innerHTML = `<div class="form-notice success"><strong>${domain} Drill Score: ${score} / ${qs.length}</strong> — ${score === qs.length ? 'Perfect score! Hit "New Quiz / Shuffle" for fresh questions.' : 'Check the highlighted cards above to review what you missed.'}</div>`;
       showToast(`Scored ${score}/${qs.length} in ${domain} drill!`);
+    }
+
+    /* --- Member 5: Career Library Logic (Self-Contained, No fetch) --- */
+    const CL_CATEGORIES = ['All', 'Technology', 'Design', 'Data & AI', 'Business', 'Research'];
+    const clEscape = v => String(v).replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[ch]);
+
+    function clRenderCategories() {
+      const list = document.getElementById('cl-filter-list');
+      if (!list) return;
+      list.innerHTML = CL_CATEGORIES.map(cat => `
+        <button type="button" class="cl-filter-btn ${VYORA_STATE.libraryFilter === cat ? 'active' : ''}" data-cl-category="${clEscape(cat)}" aria-pressed="${VYORA_STATE.libraryFilter === cat}">${clEscape(cat)}</button>
+      `).join('');
+    }
+
+    function clRenderCareers() {
+      const grid = document.getElementById('cl-grid');
+      const count = document.getElementById('cl-result-count');
+      if (!grid || !count) return;
+      const search = (VYORA_STATE.librarySearch || '').trim().toLowerCase();
+      const category = VYORA_STATE.libraryFilter || 'All';
+      const careers = VYORA_STATE.careers.filter(c =>
+        (category === 'All' || c.category === category) &&
+        [c.title, c.category, c.desc, ...c.skills].join(' ').toLowerCase().includes(search)
+      );
+      count.textContent = `${careers.length} Careers`;
+      if (!careers.length) {
+        grid.innerHTML = `<div class="cl-empty"><h3>No careers found</h3><p>Try another search or select a different category.</p></div>`;
+        return;
+      }
+      grid.innerHTML = careers.map(c => {
+        const saved = VYORA_STATE.savedCareerIds.includes(c.id);
+        return `
+          <article class="cl-card">
+            <div class="cl-card-top">
+              <span class="cl-category">${clEscape(c.category)}</span>
+              <span class="cl-match">${c.match}% Match</span>
+            </div>
+            <h3>${clEscape(c.title)}</h3>
+            <p>${clEscape(c.desc)}</p>
+            <div class="cl-skills">${c.skills.map(s => `<span class="cl-skill">${clEscape(s)}</span>`).join('')}</div>
+            <div class="cl-actions">
+              <button type="button" class="cl-details-btn" data-cl-details="${clEscape(c.id)}">View Details</button>
+              <button type="button" class="cl-save-btn ${saved ? 'saved' : ''}" data-cl-save="${clEscape(c.id)}" aria-pressed="${saved}">${saved ? 'Saved' : 'Save'}</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function clInitialize() {
+      if (!document.querySelector('.cl-page')) return;
+      const search = document.getElementById('cl-search');
+      if (search) search.value = VYORA_STATE.librarySearch || '';
+      clRenderCategories();
+      clRenderCareers();
+    }
+
+    document.addEventListener('input', e => {
+      if (e.target.id === 'cl-search') {
+        VYORA_STATE.librarySearch = e.target.value;
+        clRenderCareers();
+      }
+    });
+    document.addEventListener('click', e => {
+      const catBtn = e.target.closest('[data-cl-category]');
+      if (catBtn) {
+        VYORA_STATE.libraryFilter = catBtn.dataset.clCategory;
+        clRenderCategories();
+        clRenderCareers();
+        return;
+      }
+      const scrollBtn = e.target.closest('[data-cl-scroll]');
+      if (scrollBtn) {
+        document.getElementById('cl-filter-list')?.scrollBy({ left: scrollBtn.dataset.clScroll === 'left' ? -250 : 250, behavior: 'smooth' });
+        return;
+      }
+      const detBtn = e.target.closest('[data-cl-details]');
+      if (detBtn) { openCareerModal(detBtn.dataset.clDetails); return; }
+      const saveBtn = e.target.closest('[data-cl-save]');
+      if (saveBtn) { toggleSaveCareer(saveBtn.dataset.clSave); }
+    });
+
+    const clDashEl = document.getElementById('dash-content');
+    if (clDashEl) {
+      new MutationObserver(() => { if (clDashEl.querySelector('.cl-page')) clInitialize(); })
+        .observe(clDashEl, { childList: true });
     }
 
     let toastTimer;
@@ -3055,49 +3144,21 @@
 
       document.getElementById('onboarding-profile-form')?.addEventListener('submit', e => {
         e.preventDefault();
+        const degree = document.getElementById('ob-degree').value.trim();
+        const branch = document.getElementById('ob-branch').value.trim();
         const acc = VYORA_STORE.updateAccount(VYORA_STATE.user.id, a => {
           a.profile = {
-            degree: document.getElementById('ob-degree').value.trim(),
-            institution: document.getElementById('ob-inst').value.trim(),
-            year: document.getElementById('ob-year').value.trim(),
             qualification: document.getElementById('ob-qual').value.trim(),
-            interests: document.getElementById('ob-interests').value.trim(),
-            techSkills: document.getElementById('ob-tech').value.trim(),
-            softSkills: document.getElementById('ob-soft').value.trim(),
-            learningPreference: document.getElementById('ob-learn').value,
-            goal: document.getElementById('ob-goal').value.trim()
+            degree: branch ? `${degree} (${branch})` : degree,
+            branch,
+            institution: document.getElementById('ob-inst').value.trim(),
+            year: document.getElementById('ob-year').value,
+            expectedGraduation: document.getElementById('ob-grad').value.trim()
           };
-          a.onboardingStep = 'assessment';
-        });
-        if (acc) hydrateStudentState(acc);
-        VYORA_ROUTER.go('onboarding-assessment');
-      });
-
-      document.getElementById('onboarding-assessment-form')?.addEventListener('submit', e => {
-        e.preventDefault();
-        const q1 = document.getElementById('ob-q1').value;
-        const q2 = document.getElementById('ob-q2').value;
-        const scores = {
-          design: (q1 === 'design' || q2 === 'design') ? 92 : 70,
-          tech: (q1 === 'tech' || q2 === 'tech') ? 91 : 74,
-          data: (q1 === 'data' || q2 === 'data') ? 88 : 66,
-          business: q1 === 'business' ? 86 : 64,
-          research: q2 === 'research' ? 85 : 68
-        };
-        const recommendations = [
-          { id: 'ux-eng', title: 'Product & UX Engineer', category: 'Design', match: Math.round((scores.design + scores.tech) / 2) },
-          { id: 'fe-dev', title: 'Frontend Software Engineer', category: 'Technology', match: scores.tech },
-          { id: 'data-analyst', title: 'Data & Product Analyst', category: 'Data & AI', match: scores.data },
-          { id: 'pm-assoc', title: 'Associate Product Manager', category: 'Business', match: scores.business },
-          { id: 'ux-res', title: 'UX Researcher', category: 'Research', match: scores.research }
-        ].sort((a, b) => b.match - a.match);
-
-        const acc = VYORA_STORE.updateAccount(VYORA_STATE.user.id, a => {
-          a.assessment = { scores, recommendations };
           a.onboardingStep = 'complete';
         });
         if (acc) hydrateStudentState(acc);
-        showToast('Recommendations ready!');
+        showToast('Academic profile saved!');
         VYORA_ROUTER.go('dashboard');
       });
 
