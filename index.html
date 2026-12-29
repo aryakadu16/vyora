@@ -1529,31 +1529,52 @@
     </div>
   </div>
 
-  <!-- FIRST-TIME STUDENT EDUCATION SETUP -->
+  <!-- FIRST-TIME STUDENT EDUCATION SETUP (STEP 1) -->
   <div id="view-onboarding" class="auth-view hidden">
-    <div class="auth-card" style="max-width: 640px;">
+    <div class="auth-card" style="max-width: 720px;">
       <div class="auth-header">
-        <span class="eyebrow">Education Setup</span>
-        <h1>Configure your academic profile</h1>
-        <p>Add your education details to personalize your VYORA workspace.</p>
+        <span class="eyebrow">Step 1 &middot; Profile Setup</span>
+        <h1>Contact Details &amp; Academic Background</h1>
+        <p>Complete your contact and education details to personalize your VYORA workspace.</p>
       </div>
       <form id="onboarding-profile-form">
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--bg-forest-deep); margin-bottom: 12px;">Contact Details</h4>
+        <div class="dash-grid-equal" style="margin-bottom:0;">
+          <div class="form-group">
+            <label class="form-label" for="ob-mobile">Mobile Number</label>
+            <input class="form-control" type="tel" id="ob-mobile" placeholder="e.g., 9876543210" pattern="[0-9]{10}" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-city">City</label>
+            <input class="form-control" type="text" id="ob-city" placeholder="e.g., Pune" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="ob-state">State</label>
+            <input class="form-control" type="text" id="ob-state" placeholder="e.g., Maharashtra" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="ob-address">Address</label>
+          <textarea class="form-control" id="ob-address" rows="2" placeholder="Enter your residential address" required></textarea>
+        </div>
+
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--bg-forest-deep); margin: 20px 0 12px;">Academic Background</h4>
         <div class="dash-grid-equal" style="margin-bottom:0;">
           <div class="form-group">
             <label class="form-label" for="ob-qual">Highest Qualification</label>
-            <input class="form-control" id="ob-qual" placeholder="e.g., 12th / Diploma" required />
+            <input class="form-control" id="ob-qual" placeholder="e.g., 12th / Diploma / B.E." required />
           </div>
           <div class="form-group">
-            <label class="form-label" for="ob-degree">Current Degree</label>
-            <input class="form-control" id="ob-degree" placeholder="e.g., B.E. / B.Tech / B.Sc." required />
+            <label class="form-label" for="ob-course">Course / Branch</label>
+            <input class="form-control" id="ob-course" placeholder="e.g., Computer Engineering" required />
           </div>
           <div class="form-group">
-            <label class="form-label" for="ob-branch">Branch / Specialization</label>
-            <input class="form-control" id="ob-branch" placeholder="e.g., Computer Engineering" required />
+            <label class="form-label" for="ob-inst">School / College</label>
+            <input class="form-control" id="ob-inst" placeholder="e.g., Sinhgad Institute of Technology" required />
           </div>
           <div class="form-group">
-            <label class="form-label" for="ob-inst">Institution / College</label>
-            <input class="form-control" id="ob-inst" placeholder="Your college or university" required />
+            <label class="form-label" for="ob-university">University / Board</label>
+            <input class="form-control" id="ob-university" placeholder="e.g., SPPU" required />
           </div>
           <div class="form-group">
             <label class="form-label" for="ob-year">Current Year of Study</label>
@@ -1566,11 +1587,11 @@
             </select>
           </div>
           <div class="form-group">
-            <label class="form-label" for="ob-grad">Expected Graduation</label>
-            <input class="form-control" id="ob-grad" placeholder="e.g., June 2029" required />
+            <label class="form-label" for="ob-passyear">Year of Passing</label>
+            <input class="form-control" type="number" id="ob-passyear" min="2000" max="2035" placeholder="e.g., 2029" required />
           </div>
         </div>
-        <button type="submit" class="btn btn-primary btn-block" style="margin-top:8px;">Save &amp; Enter Dashboard</button>
+        <button type="submit" class="btn btn-primary btn-block" style="margin-top:12px;">Save &amp; Enter Dashboard</button>
       </form>
     </div>
   </div>
@@ -3248,21 +3269,26 @@
 
       document.getElementById('onboarding-profile-form')?.addEventListener('submit', e => {
         e.preventDefault();
-        const degree = document.getElementById('ob-degree').value.trim();
-        const branch = document.getElementById('ob-branch').value.trim();
+        const course = document.getElementById('ob-course').value.trim();
         const acc = VYORA_STORE.updateAccount(VYORA_STATE.user.id, a => {
           a.profile = {
+            mobile: document.getElementById('ob-mobile').value.trim(),
+            city: document.getElementById('ob-city').value.trim(),
+            state: document.getElementById('ob-state').value.trim(),
+            address: document.getElementById('ob-address').value.trim(),
             qualification: document.getElementById('ob-qual').value.trim(),
-            degree: branch ? `${degree} (${branch})` : degree,
-            branch,
+            degree: course,
+            branch: course,
             institution: document.getElementById('ob-inst').value.trim(),
+            university: document.getElementById('ob-university').value.trim(),
             year: document.getElementById('ob-year').value,
-            expectedGraduation: document.getElementById('ob-grad').value.trim()
+            passingYear: document.getElementById('ob-passyear').value.trim(),
+            expectedGraduation: document.getElementById('ob-passyear').value.trim()
           };
           a.onboardingStep = 'complete';
         });
         if (acc) hydrateStudentState(acc);
-        showToast('Academic profile saved!');
+        showToast('Contact & academic profile saved!');
         VYORA_ROUTER.go('dashboard');
       });
 
