@@ -1,0 +1,415 @@
+/* =====================================
+   VYORA - CAREER LIBRARY
+===================================== */
+
+.cl-page {
+    width: 100%;
+    font-family: var(--font-body, Arial, sans-serif);
+    color: var(--text-primary, #173D32);
+}
+
+/* ===== Heading ===== */
+
+.cl-heading {
+    margin-bottom: 24px;
+}
+
+.cl-eyebrow {
+    display: inline-block;
+    font-family: var(--font-display, Arial, sans-serif);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--bg-forest, #285747);
+    margin-bottom: 8px;
+}
+
+.cl-heading h1 {
+    font-family: var(--font-display, Arial, sans-serif);
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--text-primary, #173D32);
+    margin-bottom: 8px;
+}
+
+.cl-heading p {
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--text-muted, #6A726A);
+    max-width: 750px;
+}
+
+/* ===== Search and Filter Container ===== */
+
+.cl-controls {
+    background: var(--surface-white, #FFFFFF);
+    border: 1px solid var(--border-subtle, #E5E2D8);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 26px;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ===== Search Bar ===== */
+
+.cl-search-box {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 48px;
+    padding: 0 15px;
+    border: 1px solid var(--border-strong, #CFCBC0);
+    border-radius: 10px;
+    background: var(--bg-ivory, #F7F4EC);
+    color: var(--bg-forest, #285747);
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.cl-search-box svg {
+    flex-shrink: 0;
+}
+
+.cl-search-box input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    background: transparent;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--text-primary, #173D32);
+}
+
+.cl-search-box input::placeholder {
+    color: var(--text-muted, #6A726A);
+}
+
+/* Remove green outline from search input */
+.cl-page .cl-search-box input:focus,
+.cl-page .cl-search-box input:focus-visible {
+    outline: none;
+    box-shadow: none;
+    border-color: transparent;
+}
+
+/* ===== Category Filters ===== */
+
+.cl-filter-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 20px 0 12px;
+    color: var(--text-primary, #173D32);
+}
+
+.cl-filter-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+}
+
+.cl-filter-list {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scrollbar-width: none;
+}
+
+.cl-filter-list::-webkit-scrollbar {
+    display: none;
+}
+
+.cl-filter-btn {
+    flex: 0 0 155px;
+    height: 42px;
+    padding: 0 10px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid var(--border-strong, #CFCBC0);
+    border-radius: 8px;
+
+    background: var(--surface-white, #FFFFFF);
+    color: var(--text-primary, #173D32);
+
+    font-family: var(--font-body, Arial, sans-serif);
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s ease;
+}
+
+.cl-filter-btn:hover {
+    background: var(--bg-ivory, #F7F4EC);
+    border-color: var(--bg-forest, #285747);
+}
+
+.cl-filter-btn.active {
+    background: var(--bg-forest-deep, #173D32);
+    border-color: var(--bg-forest-deep, #173D32);
+    color: var(--text-on-dark, #F7F4EC);
+}
+
+/* ===== Scroll Arrows ===== */
+
+.cl-arrow {
+    width: 36px;
+    height: 42px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--border-strong, #CFCBC0);
+    border-radius: 8px;
+
+    background: var(--surface-white, #FFFFFF);
+    color: var(--bg-forest-deep, #173D32);
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cl-arrow:hover {
+    background: var(--bg-forest-deep, #173D32);
+    color: #FFFFFF;
+}
+
+/* ===== Results Heading ===== */
+
+.cl-results-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.cl-results-heading h2 {
+    font-family: var(--font-display, Arial, sans-serif);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+#cl-result-count {
+    font-size: 13px;
+    color: var(--text-muted, #6A726A);
+}
+
+/* ===== Career Grid ===== */
+
+.cl-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+/* ===== Career Card ===== */
+
+.cl-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 20px;
+
+    background: var(--surface-white, #FFFFFF);
+    border: 1px solid var(--border-subtle, #E5E2D8);
+    border-radius: 14px;
+
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.25s, box-shadow 0.25s;
+}
+
+.cl-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.cl-card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* ===== Category Badge ===== */
+
+.cl-category {
+    display: inline-block;
+    padding: 5px 10px;
+
+    background: var(--bg-ivory-alt, #EFECE2);
+    color: var(--bg-forest-deep, #173D32);
+
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* ===== Match Percentage ===== */
+
+.cl-match {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--bg-forest, #285747);
+}
+
+/* ===== Career Title ===== */
+
+.cl-card h3 {
+    font-family: var(--font-display, Arial, sans-serif);
+    font-size: 19px;
+    font-weight: 800;
+    color: var(--text-primary, #173D32);
+    line-height: 1.4;
+}
+
+.cl-card p {
+    flex: 1;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-body, #46534B);
+}
+
+/* ===== Skill Tags ===== */
+
+.cl-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.cl-skill {
+    padding: 5px 9px;
+
+    background: var(--bg-ivory, #F7F4EC);
+    border: 1px solid var(--border-subtle, #E5E2D8);
+    border-radius: 6px;
+
+    font-size: 12px;
+    color: var(--text-body, #46534B);
+}
+
+/* ===== Card Buttons ===== */
+
+.cl-actions {
+    display: flex;
+    gap: 8px;
+
+    padding-top: 12px;
+    margin-top: auto;
+
+    border-top: 1px solid var(--border-subtle, #E5E2D8);
+}
+
+.cl-details-btn {
+    flex: 1;
+
+    padding: 10px 12px;
+    border: none;
+    border-radius: 8px;
+
+    background: var(--bg-forest-deep, #173D32);
+    color: #FFFFFF;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.cl-details-btn:hover {
+    background: var(--bg-forest, #285747);
+}
+
+.cl-save-btn {
+    padding: 10px 14px;
+
+    border: 1px solid var(--border-strong, #CFCBC0);
+    border-radius: 8px;
+
+    background: var(--surface-white, #FFFFFF);
+    color: var(--text-primary, #173D32);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.cl-save-btn:hover,
+.cl-save-btn.saved {
+    background: var(--bg-ivory-alt, #EFECE2);
+    border-color: var(--bg-forest, #285747);
+}
+
+/* ===== No Results ===== */
+
+.cl-empty {
+    grid-column: 1 / -1;
+
+    padding: 35px 20px;
+    text-align: center;
+
+    background: var(--surface-white, #FFFFFF);
+    border: 1px solid var(--border-subtle, #E5E2D8);
+    border-radius: 14px;
+
+    color: var(--text-muted, #6A726A);
+}
+
+/* ===== Keyboard Accessibility ===== */
+
+.cl-page button:focus-visible,
+.cl-page input:focus-visible {
+    outline: 2px solid var(--bg-forest, #285747);
+    outline-offset: 3px;
+}
+
+/* ===== Tablet ===== */
+
+@media (max-width: 1100px) {
+
+    .cl-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+}
+
+/* ===== Mobile ===== */
+
+@media (max-width: 650px) {
+
+    .cl-heading h1 {
+        font-size: 26px;
+    }
+
+    .cl-controls {
+        padding: 15px;
+    }
+
+    .cl-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cl-card {
+        padding: 16px;
+    }
+
+    .cl-filter-btn {
+        flex-basis: 140px;
+    }
+
+    .cl-results-heading h2 {
+        font-size: 19px;
+    }
+
+}
