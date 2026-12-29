@@ -2690,7 +2690,7 @@
                     <div style="font-weight:${n.read ? '500' : '700'};color:var(--bg-forest-deep);">${n.title}</div>
                     <div style="font-size:13px;color:var(--text-muted);">${n.desc} &middot; ${n.time}</div>
                   </div>
-                  ${!n.read ? `<button class="btn btn-secondary btn-sm" onclick="markRead('${n.id}')">Mark read</button>` : `<span class="pill">Read</span>`}
+                  ${!n.read ? `<button class="btn btn-secondary btn-sm" onclick="markRead('${n.id}')">Mark as read</button>` : `<span class="pill">Read</span>`}
                 </div>
               `).join('')}
             </div>
@@ -2714,6 +2714,8 @@
               </label>
             `).join('')}
           </div>
+          
+       </div>
         `;
       },
 
@@ -2724,10 +2726,36 @@
             <p style="font-size:14px;color:var(--text-muted);margin-bottom:16px;">Answers for navigating the VYORA student workspace.</p>
             <div class="faq-list" id="dash-faq-list" style="max-width:100%;"></div>
           </div>
+
+          <div class="card" style="margin-top: 24px;">
+            <span class="eyebrow">Support</span>
+            <h3 style="font-size: 19px; margin-bottom: 6px;">Didn't find your question?</h3>
+            <p style="font-size: 14px; color: var(--text-muted); margin-bottom: 16px;">
+              Submit a question below and it will be logged for our support team to review.
+            </p>
+            <form id="faq-ask-form" onsubmit="submitHelpQuestion(event)">
+              <div class="form-group">
+                <label class="form-label" for="help-question-topic">Topic</label>
+                <select class="form-control" id="help-question-topic">
+                  <option value="Account &amp; Profile">Account &amp; Profile</option>
+                  <option value="Skill Assessment">Skill Assessment</option>
+                  <option value="Career Library">Career Library</option>
+                  <option value="Practice Arena">Practice Arena</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="help-question-text">Your Question</label>
+                <textarea class="form-control" id="help-question-text" rows="3" placeholder="Type your question here..." required></textarea>
+              </div>
+              <button type="submit" class="btn btn-primary btn-sm">Ask a Question</button>
+            </form>
+            <div id="help-question-status" style="margin-top: 12px;"></div>
+            <div id="help-submitted-list" style="margin-top: 18px;"></div>
+          </div>
         `;
       }
     };
-
     /* 6. INTERACTIONS & MODALS */
     function openInfoModal(title, bodyHtml) {
       document.getElementById('modal-title').textContent = title;
@@ -3028,6 +3056,61 @@
     if (clDashEl) {
       new MutationObserver(() => { if (clDashEl.querySelector('.cl-page')) clInitialize(); })
         .observe(clDashEl, { childList: true });
+    }
+
+    function submitHelpQuestion(e) {
+      e.preventDefault();
+      const topicEl = document.getElementById('help-question-topic');
+      const textEl = document.getElementById('help-question-text');
+      const statusEl = document.getElementById('help-question-status');
+      const question = (textEl?.value || '').trim();
+      if (!question) return;
+
+      const userKey = VYORA_STATE.isDemoMode ? 'demo_workspace' : (VYORA_STATE.user?.id || 'guest');
+      const storageKey = `vyora_help_questions_${userKey}`;
+      const existing = JSON.parse(localStorage.getItem(storageKey) || '[]');
+
+      existing.unshift({
+        id: 'q_' + Date.now(),
+        topic: topicEl?.value || 'Other',
+        text: question,
+        status: 'Pending Review',
+        createdAt: new Date().toLocaleDateString()
+      });
+
+      if (!VYORA_STATE.isDemoMode) {
+        localStorage.setItem(storageKey, JSON.stringify(existing));
+      }
+
+      textEl.value = '';
+      if (statusEl) {
+        statusEl.innerHTML = `<div class="form-notice success"><strong>Question submitted!</strong> Our team will review it shortly.</div>`;
+      }
+      renderSubmittedHelpQuestions(existing);
+      showToast('Question sent to support!');
+    }
+
+    function renderSubmittedHelpQuestions(items) {
+      const listEl = document.getElementById('help-submitted-list');
+      if (!listEl) return;
+      if (!items || !items.length) {
+        listEl.innerHTML = '';
+        return;
+      }
+      listEl.innerHTML = `
+        <h4 style="font-size: 14px; font-weight: 700; color: var(--bg-forest-deep); margin-bottom: 10px;">Your Submitted Questions</h4>
+        <div style="display: grid; gap: 10px;">
+          ${items.map(item => `
+            <div style="padding: 12px; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--bg-ivory);">
+              <div style="display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 4px;">
+                <span class="pill">${item.topic}</span>
+                <span style="font-size: 11.5px; color: var(--text-muted);">${item.status} &middot; ${item.createdAt}</span>
+              </div>
+              <p style="font-size: 13.5px; color: var(--text-primary);">${item.text}</p>
+            </div>
+          `).join('')}
+        </div>
+      `;
     }
 
     let toastTimer;
