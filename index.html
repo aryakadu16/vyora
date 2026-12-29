@@ -1080,6 +1080,28 @@
     @media (max-width: 1100px) { .cl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 650px) { .cl-grid { grid-template-columns: 1fr; } .cl-heading h1 { font-size: 25px; } .cl-filter-btn { flex-basis: 140px; } }
 
+    /* --- Compact Auth Card (Removes slight scroll on Create Account) --- */
+    #view-signup.auth-view {
+      padding-top: 20px;
+      padding-bottom: 20px;
+    }
+    #view-signup .auth-card {
+      padding: 28px 32px;
+    }
+    #view-signup .auth-header {
+      margin-bottom: 18px;
+    }
+    #view-signup .form-group {
+      margin-bottom: 12px;
+    }
+    #view-signup .form-control {
+      padding-top: 9px;
+      padding-bottom: 9px;
+    }
+    #view-signup .auth-footer {
+      margin-top: 14px;
+    }
+
     @media print {
       body.dashboard-active { overflow: visible !important; height: auto !important; }
       .dashboard-shell { position: static !important; height: auto !important; overflow: visible !important; }
@@ -2075,9 +2097,8 @@
               <button type="button" class="btn btn-primary btn-sm" onclick="VYORA_ROUTER.go('signup')">Create Your Own Account</button>
             </div>
           ` : ''}
-          <div style="margin-bottom: 6px;">
+          <div style="margin-bottom: 14px;">
             <h2 style="font-size: 26px; font-weight: 800;">${greet}, <span class="editorial-accent">${studentName}</span></h2>
-            <p style="color: var(--text-muted); font-size: 14.5px;">${VYORA_STATE.user.degree || 'Add your degree in My Profile'} &middot; Target: <strong style="color:var(--bg-forest-deep);">${VYORA_STATE.user.goal || 'Not set yet'}</strong> ${VYORA_STATE.isDemoMode ? '<span class="pill" style="margin-left:6px;">Demo Data</span>' : ''}</p>
           </div>
           <div class="metrics-grid">
             <div class="card">
